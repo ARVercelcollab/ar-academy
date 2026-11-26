@@ -3,13 +3,30 @@ import { urlDePlan } from "@/lib/plan/token";
 import { cierreRecomendado } from "@/lib/plan/contenido";
 import { faseComunidad } from "@/lib/comunidad";
 import { type Candidata, elegirFicha, normalizaHandle } from "@/lib/plan/instagram";
-import { TAG_INICIO_PLAN, TAG_PLAN_SIN_PAGAR, esPagado, tarjetaSinPagar, tienePlanPagado } from "@/lib/plan/pagado";
-import { GRUPO, altaEnMailerLite, regionDe } from "@/lib/mailerlite";
+import {
+  PLAN_GRATIS,
+  TAG_INICIO_PLAN,
+  TAG_PLAN_SIN_PAGAR,
+  TAG_REVISAR_HUMANO,
+  esPagado,
+  planGratisEnGHL,
+  tarjetaSinPagar,
+  tienePlanPagado,
+} from "@/lib/plan/pagado";
+import { GRUPO, altaEnMailerLite, quitarDeGrupo, regionDe } from "@/lib/mailerlite";
+import { datosNavegador, puedeIrAMeta, solicitudPlanEnMeta } from "@/lib/meta";
 
 /**
  * Formulario del plan personalizado (/plan) → GHL.
  *
- * DESDE EL 7-11-2026 EL PLAN ES DE PAGO (10€, Carlos). Esta ruta guarda la ficha al rellenar el
+ * DESDE EL 26-11-2026 EL PLAN VUELVE A SER GRATIS (Carlos: «quiero ya quitarlo de que se cobre»;
+ * interruptor `PLAN_GRATIS` en src/lib/plan/pagado.ts). Con él, al rellenar el formulario pasa lo
+ * que pasaba antes del 7-11 (y del 7 al 26-11, al pagar): `revisar humano`, su tarjeta en la 1 ·
+ * Solicita plan (o la 6 · Comunidad si marca menos de 750 €), MailerLite «Plan personalizado» con
+ * el enlace de su plan y la solicitud en Meta (SubmitApplication, sin importe, con el mismo
+ * event_id que el píxel de /plan/gracias). Lo de abajo es cómo funciona con el plan de pago.
+ *
+ * DEL 7 AL 26-11-2026 EL PLAN FUE DE PAGO (10€, Carlos). Esta ruta guarda la ficha al rellenar el
  * formulario, marcada `plan · sin pagar` y con su tarjeta en «Plan personalizado · 0 · Sin pagar».
  * Al PAGAR, en /api/plan/pago (src/lib/plan/pagado.ts), la tarjeta pasa a la 1 (o a la 6), llegan
  * `revisar humano`, MailerLite y el evento de Meta. Una chica que no paga queda en la columna «Sin
@@ -562,19 +579,27 @@ export async function POST(req: Request) {
   // se les vuelve a poner `inicio-plan-personalizado`.
   const yaPagado = esPagado(etiquetasPrevias);
   if (yaPagado) tags.splice(tags.indexOf(TAG_INICIO_PLAN), 1);
+  else if (PLAN_GRATIS) tags.push(TAG_REVISAR_HUMANO);
   else tags.push(TAG_SIN_PAGAR);
   const ipCliente = (req.headers.get("x-forwarded-for")?.split(",")[0] || req.headers.get("x-real-ip") || "").trim();
+  // Plan gratis: lo que antes llegaba al pagar llega ahora. Lo de Meta se lee AHORA (después de
+  // responder la petición ya no está). El event_id es el que la página le pasa al píxel.
+  const gratis = PLAN_GRATIS && !yaPagado;
+  const eventId = /^[A-Za-z0-9-]{8,80}$/.test(String(b.event_id ?? "")) ? String(b.event_id) : "";
+  const navegador = datosNavegador(req, origen?.fbclid, origen?.ts);
+  const aMeta = puedeIrAMeta(req);
+  const veniaSinPagar = etiquetasPrevias.some((t) => (t || "").trim().toLowerCase() === TAG_PLAN_SIN_PAGAR);
 
   // 2 · lo demás, después de responder.
   after(async () => {
     // Si pagó mientras esto esperaba a GHL (pago con Apple Pay en segundos), no se la vuelve a
     // marcar «sin pagar» ni se le crea otra tarjeta en la 0.
-    const pagoEnMedio = !yaPagado && (await tienePlanPagado(contactId));
+    const pagoEnMedio = !PLAN_GRATIS && !yaPagado && (await tienePlanPagado(contactId));
     if (pagoEnMedio) {
       tags.splice(tags.indexOf(TAG_SIN_PAGAR), 1);
       tags.splice(tags.indexOf(TAG_INICIO_PLAN), 1);
     }
-    const sinPagar = !yaPagado && !pagoEnMedio;
+    const sinPagar = !PLAN_GRATIS && !yaPagado && !pagoEnMedio;
     // Las tres que tocan el contacto, en fila: etiquetas → plan_url → nota.
     const contacto = async () => {
       const et = await ghl("POST", `/contacts/${contactId}/tags`, { tags });
@@ -630,8 +655,40 @@ export async function POST(req: Request) {
     // Desde el 7-11 (plan de pago): su tarjeta, en «0 · Sin pagar», y en MailerLite en «Plan · sin
     // pagar», un grupo sin automatización: sigue en la lista, pero la secuencia con su plan
     // («Plan personalizado») y el evento de Meta llegan al pagar, en /api/plan/pago.
+    // Plan gratis (desde el 26-11): su tarjeta en el Plan, MailerLite «Plan personalizado» (arranca
+    // su secuencia, con el enlace de su plan; si venía de «Plan · sin pagar», sale de ahí) y Meta.
+    const altaPlanGratis = async () => {
+      let planUrl = "";
+      try {
+        planUrl = urlDePlan(contactId, cierreRecomendado(menosDe750));
+      } catch {
+        // sin PLAN_TOKEN_SECRET: entra sin el enlace
+      }
+      if (veniaSinPagar) await quitarDeGrupo(email, GRUPO.planSinPagar);
+      await altaEnMailerLite({
+        email,
+        grupo: GRUPO.plan,
+        nombre,
+        origen: "plan",
+        etapa: "lead",
+        edad: Number.isFinite(edad) ? edad : null,
+        pais: paisNombre === "Otro país" ? "" : paisNombre,
+        region: regionDe(pais),
+        ocupacion,
+        dolorPlan: limpiar(b.dolor_principal, 900),
+        planUrl,
+        consentimiento: "formulario plan",
+        ghlId: contactId,
+        ip: ipCliente,
+      });
+    };
     const r = await Promise.allSettled([
       contacto().then(() => (enSuInstagram ? undefined : revisarOtrasFichas(contactId))),
+      gratis ? planGratisEnGHL({ contactId, nombre, menosDe750, etiquetasPrevias }) : Promise.resolve(),
+      gratis ? altaPlanGratis() : Promise.resolve(),
+      gratis && aMeta
+        ? solicitudPlanEnMeta({ eventId, contactId, email, telefono, nombre, euros: 0, navegador })
+        : Promise.resolve(false),
       sinPagar ? tarjetaSinPagar(contactId, nombre) : Promise.resolve(),
       !sinPagar
         ? Promise.resolve()

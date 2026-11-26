@@ -19,10 +19,20 @@
  * quedan en console.error.
  */
 
+/**
+ * DESDE EL 26-11-2026 EL PLAN VUELVE A SER GRATIS (Carlos: «quiero ya quitarlo de que se cobre»).
+ * Con `PLAN_GRATIS` en true, /api/plan/lead hace al rellenar el formulario lo que antes pasaba al
+ * pagar (`planGratisEnGHL`, MailerLite «Plan personalizado» y la solicitud en Meta, sin importe) y
+ * /api/plan/pago no cobra. Para volver a cobrar: false aquí y `PLAN_GRATIS=false` en
+ * public/plan/index.html. Todo lo del pago se queda tal cual, sin usarse.
+ */
+export const PLAN_GRATIS = true;
+
 const API = "https://services.leadconnectorhq.com";
 const PIPELINE_PLAN = "fBlrzlgSgTbZ5mlA9lh8";
 const PIPELINE_CAPTACION = "lPD7Qhnb1Ak8Vlexzml8";
 const ETAPA_SOLICITA_PLAN = "e8d262bf-006e-4e59-93b9-3457d406b8d3";
+const ETAPA_COMUNIDAD = "4984b37b-2c14-40da-8502-72199e22a6f4"; // «6 · Menos de 750 € (ofrecer Comunidad)»
 export const ETAPA_SIN_PAGAR = "79a8fa0e-4765-4ebb-b8dd-71dbb0cf9080"; // «⚫ 0 · Sin pagar»
 
 export const TAG_PLAN_SIN_PAGAR = "plan · sin pagar";
@@ -31,7 +41,7 @@ export const TAG_INICIO_PLAN = "inicio-plan-personalizado"; // rellenó el formu
 // cambia EUROS_PLAN (src/lib/stripe.ts), cambia también aquí. esPagado reconoce cualquier precio.
 export const TAG_PLAN_PAGADO = "pagó plan personalizado 10€";
 const TAG_PLAN_PAGADO_ANTES = "plan · pagado"; // la del 7 al 14-11: se sigue reconociendo
-const TAG_REVISAR_HUMANO = "revisar humano";
+export const TAG_REVISAR_HUMANO = "revisar humano";
 const NOTA_FORMULARIO = "Formulario del plan personalizado";
 
 /** ¿Ya pagó su plan? Vale la etiqueta de ahora, la de antes y la de cualquier otro precio. */
@@ -226,5 +236,40 @@ export async function planPagadoEnGHL(p: {
     await ponerEn(id, p.nombre, etapa, p.euros);
   } catch (e) {
     console.error("plan/pagado: error inesperado", String(e).slice(0, 200));
+  }
+}
+
+/**
+ * Plan gratis (desde el 26-11): al rellenar el formulario, su tarjeta en el Plan, como antes del
+ * 7-11: la 1 · Solicita plan, o la 6 · Comunidad si marca menos de 750 € (o «todavía nada»).
+ *   · Si ya tenía tarjeta en «0 · Sin pagar» (lo rellenó estos días y no pagó), pasa a esa etapa.
+ *   · Si ya estaba en otra etapa del Plan, no se mueve: no se la devuelve atrás.
+ *   · Si una setter la lleva en Captación, su tarjeta pasa al Plan (como antes del 7-11).
+ * Fuera `plan · sin pagar` si la tenía. REGLA DURA: nunca lanza.
+ */
+export async function planGratisEnGHL(p: {
+  contactId: string;
+  nombre: string;
+  menosDe750: boolean;
+  etiquetasPrevias: string[];
+}): Promise<void> {
+  if (!process.env.GHL_TOKEN || !process.env.GHL_LOCATION_ID || !p.contactId) return;
+  try {
+    const id = p.contactId;
+    if ((p.etiquetasPrevias ?? []).some((t) => (t || "").trim().toLowerCase() === TAG_PLAN_SIN_PAGAR)) {
+      const menos = await ghl("DELETE", `/contacts/${id}/tags`, { tags: [TAG_PLAN_SIN_PAGAR] });
+      if (!menos.ok) console.error("plan/gratis: quitar «plan · sin pagar» falló", menos.status);
+    }
+    const etapa = p.menosDe750 ? ETAPA_COMUNIDAD : ETAPA_SOLICITA_PLAN;
+    const enPlan = await tarjetaAbierta(id, PIPELINE_PLAN);
+    if (enPlan) {
+      if (enPlan.pipelineStageId !== ETAPA_SIN_PAGAR) return;
+      const mv = await ghl("PUT", `/opportunities/${enPlan.id}`, { pipelineStageId: etapa });
+      if (!mv.ok) console.error("plan/gratis: sacar la tarjeta de «Sin pagar» falló", mv.status);
+      return;
+    }
+    await ponerEn(id, p.nombre, etapa);
+  } catch (e) {
+    console.error("plan/gratis: error inesperado", String(e).slice(0, 200));
   }
 }

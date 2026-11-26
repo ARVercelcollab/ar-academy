@@ -1,14 +1,18 @@
 import { NextResponse, after } from "next/server";
 import { stripe, PRECIO_PLAN, EUROS_PLAN, PAGO_PLAN } from "@/lib/stripe";
 import { datosNavegador, puedeIrAMeta, solicitudPlanEnMeta } from "@/lib/meta";
-import { fichaPorDatos, planPagadoEnGHL } from "@/lib/plan/pagado";
+import { PLAN_GRATIS, fichaPorDatos, planPagadoEnGHL } from "@/lib/plan/pagado";
 import { GRUPO, altaEnMailerLite, quitarDeGrupo, regionDe } from "@/lib/mailerlite";
 import { urlDePlan } from "@/lib/plan/token";
 import { cierreRecomendado } from "@/lib/plan/contenido";
 import { mensajeDeError } from "@/lib/stripe-errores";
 
 /**
- * El pago del plan personalizado: 10€ en un solo pago, desde el 7-11-2026 (Carlos).
+ * DESDE EL 26-11-2026 EL PLAN ES GRATIS (`PLAN_GRATIS`, src/lib/plan/pagado.ts): esta ruta no cobra.
+ * Si una pestaña abierta de antes llega hasta aquí, se le contesta que está hecho, sin tocar la
+ * tarjeta: lo del plan ya lo hizo /api/plan/lead al rellenar el formulario.
+ *
+ * El pago del plan personalizado: 10€ en un solo pago, del 7 al 26-11-2026 (Carlos).
  *
  * Ella rellena /plan entero (eso ya crea su ficha en GHL con `plan · sin pagar`, ver
  * /api/plan/lead) y al final paga aquí, sin salir de la página. La tarjeta se valida con un
@@ -31,7 +35,9 @@ export const dynamic = "force-dynamic";
 
 export function GET() {
   return NextResponse.json(
-    { euros: EUROS_PLAN, pk: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "" },
+    PLAN_GRATIS
+      ? { euros: 0, gratis: true, pk: "" }
+      : { euros: EUROS_PLAN, pk: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "" },
     { headers: { "Cache-Control": "public, max-age=60" } },
   );
 }
@@ -63,6 +69,7 @@ function origenPermitido(req: Request): boolean {
 
 export async function POST(req: Request) {
   if (!origenPermitido(req)) return NextResponse.json({ error: "origen" }, { status: 403 });
+  if (PLAN_GRATIS) return NextResponse.json({ success: true, gratis: true, euros: 0 });
 
   let b: Record<string, unknown>;
   try {

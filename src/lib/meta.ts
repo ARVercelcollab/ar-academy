@@ -248,7 +248,10 @@ export async function solicitudPlanEnMeta(d: {
     action_source: nav?.ua ? "website" : "system_generated",
     event_source_url: `${URL_BASE}/plan`,
     user_data,
-    custom_data: { content_name: "plan personalizado", currency: "EUR", value: d.euros },
+    // Con el plan gratis (desde el 26-11) va sin importe, como antes del 7-11.
+    custom_data: d.euros > 0
+      ? { content_name: "plan personalizado", currency: "EUR", value: d.euros }
+      : { content_name: "plan personalizado" },
   };
   if (d.eventId) evento.event_id = d.eventId;
   let r = await enviar({ data: [evento] });
