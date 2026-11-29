@@ -700,9 +700,9 @@ h1 .it{color:#831A36}
 <style>
 /* ══ Plan 2027 (rama plan-2027, 2026-11-29) ══════════════════════════════════
    Solo lo nuevo; el resto de la página es la publicada. */
-/* La imagen del plan en el sitio del vídeo: las tres tarjetas inclinadas del lienzo. */
-.frame.planfr{aspect-ratio:auto;background:#EEEEEE;cursor:default;padding:26px 0 20px;display:block}
-.frame.planfr::before,.frame.planfr::after{display:none}
+/* Arriba del todo, lo que reciben (como Francisco Doglio): las tres tarjetas del plan.
+   En móvil, compactas (unos 225 px de alto) para que titular y botón quepan en la primera pantalla. */
+.pmtop{display:flex;justify-content:center;margin:14px 0 6px}
 .pm{position:relative;width:350px;max-width:100%;height:262px;margin:0 auto}
 .pm *{border-radius:0}
 .pm-c{position:absolute;box-sizing:border-box;background:#fff;color:#161616;border:1px solid rgba(22,22,22,.1);display:flex;flex-direction:column;text-align:left;font-family:var(--sans);text-transform:none;letter-spacing:0}
@@ -725,8 +725,9 @@ h1 .it{color:#831A36}
 .pm-cc .ln{border-top:1px solid #e4e4e4;padding-top:8px;display:flex;flex-direction:column;gap:3px}
 .pm-cc .ln small{font-size:9.5px;color:#5c5c5c}
 .pm-cc .ln strong{font-size:11.5px;font-weight:500;line-height:1.25}
-@media(max-width:369px){.pm{transform:scale(.88);transform-origin:top center;margin-bottom:-26px}}
-@media(min-width:768px){.frame.planfr{padding:70px 0 64px}.pm{transform:scale(1.3)}}
+.pm{transform:scale(.86);transform-origin:top center;margin-bottom:-37px}
+@media(max-width:369px){.pm{transform:scale(.8);margin-bottom:-52px}}
+@media(min-width:768px){.pmtop{margin:26px 0 18px}.pm{transform:scale(1.05);margin-bottom:13px}}
 /* Esto es lo que te llega: cada parte con su imagen real del plan (capturas del plan de ejemplo,
    /plan/demo?ejemplo=1&captura=1, sin datos de nadie). En móvil, la imagen encima; en ordenador, al lado. */
 .llega{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -741,6 +742,7 @@ h1 .it{color:#831A36}
 .llega li.extra{background:#831A36;border-color:#831A36;color:#fff}
 .llega li.extra .tel{border-color:#161616;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .llega li.extra h3{color:#fff}
+.llega li.extra .num{color:#E3B25E}
 .llega li.extra p{color:rgba(255,255,255,.86) !important}
 .llega .regalo{display:inline-block;margin:0 0 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:#E3B25E;color:#161616;padding:5px 9px;font-weight:500}
 @media(min-width:768px){
@@ -748,19 +750,6 @@ h1 .it{color:#831A36}
   .llega .tel{width:200px}
   .llega h3{font-size:24px}
 }
-/* Frida, Daniela y Tatiana */
-.casos3{display:grid;gap:14px;margin:26px 0 0;text-align:left}
-@media(min-width:768px){.casos3{grid-template-columns:repeat(3,1fr)}}
-.c3{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
-.c3 .med{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:4/5;background:#161616;overflow:hidden;cursor:pointer}
-.c3 .med img{width:100%;height:100%;object-fit:cover;display:block}
-.c3 .med i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50% !important;background:#fff;display:grid;place-items:center}
-.c3 .med i::before{content:"";border-left:14px solid #161616;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
-.c3 .med iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.c3 .tx{padding:16px 18px 18px}
-.c3 small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#831A36;font-weight:500;margin-bottom:6px}
-.c3 h3{margin:0 0 6px;font-size:18px;font-weight:300;letter-spacing:-.02em;line-height:1.2;text-transform:uppercase}
-.c3 p{margin:0 !important;font-size:14.5px}
 /* La preview: franja y huecos, solo fuera del dominio de verdad */
 .pv2027,.hq{display:none}
 html.preview .pv2027{display:block;position:relative;z-index:99;background:#fff3c4;color:#5a4300;font-size:12.5px;line-height:1.4;padding:8px 14px;text-align:center;border-bottom:1px solid #ecd98a}
@@ -782,13 +771,8 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
 <header>
   <div class="halo"></div>
   <div class="wrap">
-    <h1 id="h1">Recibe tu plan 2027 <span class="it">para construir tu marca personal y que las marcas te paguen por tu imagen.</span></h1>
-    <div class="free" id="freeln">Ahora mismo es Gratis.</div>
-    <p class="lede">El mismo plan con el que trabajamos con las alumnas de mi formación de más de 2.000 €: tu hoja de ruta entera, dónde estás tú en ella y tus primeros pasos para empezar el año con el pie derecho.</p>
-    <div class="vsl">
-      <div class="vabove">Así es tu plan 2027</div>
-      <div class="frame planfr" id="vslframe" aria-label="Así es tu plan 2027: tu hoja de ruta, tu objetivo y tus primeras clases">
-        <div class="pm" aria-hidden="true">
+    <div class="pmtop" role="img" aria-label="Así es tu plan 2027: tu hoja de ruta de 10 pasos, dónde estás, tu objetivo y tus primeras clases">
+      <div class="pm" aria-hidden="true">
           <div class="pm-c pm-l"><span class="t">Tu hoja de ruta · 10 pasos</span><span>1 · Mentalidad</span><span>2 · La base de todo</span><span>3 · Organización</span><span>4 · Imagen y estilismo</span><span class="on">5 · Marca personal</span><span>6 · Oratoria</span><span class="mas">… y AR Agency</span></div>
           <div class="pm-c pm-r"><span class="t">Tus primeras clases</span>
             <div class="th"><img src="/plan/2027/carlos-marca-personal.jpg" alt="" style="object-position:70% 40%"><i><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></div><b>Tu marca personal en 2027 · con Carlos</b>
@@ -798,7 +782,10 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
             <div class="ln"><small>Tu objetivo 2027</small><strong>1.000-2.000 € al mes</strong></div>
             <div class="ln"><small>Lo que más te frena</small><strong>No sabes por dónde empezar</strong></div></div>
         </div>
-      </div>
+    </div>
+    <h1 id="h1">Recibe gratis tu plan 2027 <span class="it">para construir tu marca personal y que las marcas te paguen por tu imagen.</span></h1>
+    <p class="lede">El mismo plan con el que trabajamos con las alumnas de mi formación de más de 2.000 €: tu hoja de ruta entera, dónde estás tú en ella y tus primeros pasos para empezar el año con el pie derecho.</p>
+    <div class="vsl">
       <div class="vslcta">
         <a class="pillbtn solid big" href="#quiz">Quiero mi plan 2027</a>
         <small class="ctanote">No se requiere tarjeta · Solo tarda 2 minutos</small>
@@ -843,9 +830,9 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
       <li><figure class="tel"><img src="/plan/2027/llega-hoja-de-ruta.webp" alt="Tu hoja de ruta en el plan 2027: dónde estás, tu objetivo y cuánto se paga en cada nivel" width="480" height="928" loading="lazy" decoding="async"></figure>
         <div class="txt"><span class="num">01</span><h3>Tu hoja de ruta entera</h3><p>Los mismos pasos con los que trabajamos con las alumnas de mi mentoría, y dónde estás tú. Con tu objetivo para 2027 y cuánto se paga de verdad en cada nivel.</p></div></li>
       <li><figure class="tel"><img src="/plan/2027/llega-primeros-pasos.webp" alt="Tus primeros pasos: las clases de tu plan 2027, con la de Carlos sobre marca personal" width="480" height="928" loading="lazy" decoding="async"></figure>
-        <div class="txt"><span class="num">02</span><h3>Tus primeros pasos</h3><p>Clases pensadas para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer, con una clase de Carlos que no está en YouTube. Las ves ya, antes de nuestra llamada.</p></div></li>
+        <div class="txt"><span class="num">02</span><h3>Tus primeros pasos</h3><p>Clases pensadas para que tengas claridad para crear tu marca personal, sepas qué tienes que hacer y empieces a aplicarlo desde el primer día.</p></div></li>
       <li class="extra"><figure class="tel"><img src="/plan/2027/llega-revision.webp" alt="La revisión de tu perfil, de regalo en tu plan 2027" width="480" height="928" loading="lazy" decoding="async"></figure>
-        <div class="txt"><span class="regalo">Extra · de regalo</span><h3>La revisión de tu perfil</h3><p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos qué cambiaríamos y por qué, para que puedas trabajar con marcas según tus objetivos.</p></div></li>
+        <div class="txt"><span class="num">03</span><span class="regalo">Extra · de regalo</span><h3>La revisión de tu perfil</h3><p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos qué cambiaríamos y por qué, para que puedas trabajar con marcas según tus objetivos.</p></div></li>
     </ol>
     <div class="midcta"><a class="pillbtn solid big" href="#quiz">Quiero mi plan 2027</a><small>No se requiere tarjeta · Solo tarda 2 minutos</small></div>
   </div>
@@ -890,21 +877,12 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
     <span class="lab">Alumnas</span>
     <h2>Chicas que empezaron <span class="it">justo donde estás tú.</span></h2>
     <p>Sin contactos, sin book, sin saber por dónde se empezaba. Te dejo que te lo cuenten ellas.</p>
-    <div class="hq"><b>Pendiente de Ari:</b> que confirme cómo siguen Frida, Daniela y Tatiana, y que lo de Huda Beauty se puede decir. Ali entra aquí como «caso en directo» cuando estén sus datos y su permiso de imagen.</div>
-    <div class="casos3">
-      <article class="c3"><button class="med" type="button" data-yt="gV6qMJvgieQ" data-start="1090" aria-label="Ver la historia de Frida"><img src="/plan/2027/frida.jpg" alt="Frida, alumna de AR Academy" loading="lazy"><i></i></button>
-        <div class="tx"><small>Frida · 30 años · madre de dos · Tennessee</small><h3>Se daba cinco años.</h3><p>Creía que ya era tarde para ella. A los dos meses de empezar ya trabajaba para marcas, con sus hijos y sin haberme visto nunca en persona.</p></div></article>
-      <article class="c3"><div class="hq"><b>Hueco · foto y vídeo de Daniela:</b> su testimonio está en Drive («corregida música.mp4», en la carpeta «Daniela») y sus trabajos en la carpeta de «daniela pantene.MOV». Falta subirlo a Bunny para poder ponerlo aquí.</div>
-        <div class="tx"><small>Daniela · 22 años</small><h3>No se atrevía a grabarse en la calle.</h3><p>En cuatro meses hizo contenido para Garnier, una campaña con Pantene y su primer desfile.</p></div></article>
-      <article class="c3"><div class="hq"><b>Hueco · foto y vídeo de Tatiana:</b> su testimonio está en Drive («tatiana.mp4», en la carpeta «Tatiana»). Falta subirlo a Bunny para poder ponerlo aquí.</div>
-        <div class="tx"><small>Tatiana · 22 años · Estados Unidos</small><h3>Cuidaba niños y no se creía capaz.</h3><p>Hoy crea contenido para marcas de skincare y Huda Beauty la aceptó como embajadora.</p></div></article>
-    </div>
   </div>
   <div class="casos">
     <div class="marq" aria-hidden="true"><div class="marqtrack"><span>Sin medir 1,75</span><span>Sin agencias detrás</span><span>Sin experiencia previa</span><span>Vive de tu imagen</span><span>Monetiza tu contenido</span><span>+600 campañas</span><span>Sin medir 1,75</span><span>Sin agencias detrás</span><span>Sin experiencia previa</span><span>Vive de tu imagen</span><span>Monetiza tu contenido</span><span>+600 campañas</span></div></div>
     <div class="tira" aria-label="Casos de alumnas"><div class="tiratrack"><img src="/img/carrusel-1.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-2.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-3.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-4.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-5.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-1.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-2.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-3.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-4.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"><img src="/img/carrusel-5.jpg" alt="Alumna de AR Academy y sus mensajes" loading="lazy" width="1118" height="591"></div></div>
     <div class="casososcuro">
-      <a class="casoscta" href="#quiz">Quiero mi plan 2027 <span aria-hidden="true">&darr;</span></a>
+      <a class="casoscta" href="#quiz">Quiero mi plan personalizado <span aria-hidden="true">&darr;</span></a>
       <ul class="sinlist"><li>Sin experiencia.</li><li>Sin agencia.</li><li>Sin importar tu ciudad.</li><li>Sin cuerpo perfecto.</li></ul>
     </div>
   </div>
@@ -1024,7 +1002,7 @@ setTimeout(function(){
     }
   });
 }, 2200);
-setTimeout(function(){kinetic(document.getElementById('freeln'))},450);
+
 
 /* La franja de arriba dice lo que es verdad: el plan es gratis hasta el viernes 6-11 y pasa a ser
    de pago el sábado 7 (Carlos, 2026-11-01). Antes decía «[mes] · plazas limitadas», y el plan no
@@ -1747,15 +1725,6 @@ function mostrarPago(lead){
     });
   });
 }
-document.querySelectorAll('.c3 .med[data-yt]').forEach(function(b){
-  b.addEventListener('click',function(){
-    if(b.querySelector('iframe'))return;
-    var f=document.createElement('iframe'), st=Math.floor(+b.dataset.start||0);
-    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1'+(st>0?'&start='+st:'');
-    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title='Su historia';
-    b.appendChild(f);
-  });
-});
 draw();
 if('IntersectionObserver' in window && !RM){
   var secs=document.querySelectorAll('section');
@@ -1773,7 +1742,7 @@ if('IntersectionObserver' in window && !RM){
 }
 
 var ck=document.getElementById('ck');
-var sticky=document.getElementById('sticky'),frameEl=document.querySelector('.frame'),quizSec=document.getElementById('quiz'),formDone=false;
+var sticky=document.getElementById('sticky'),frameEl=document.querySelector('header .vslcta'),quizSec=document.getElementById('quiz'),formDone=false;
 function stickyUpd(){
   if(!sticky)return;
   var past=frameEl.getBoundingClientRect().bottom<0;
