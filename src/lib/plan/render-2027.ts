@@ -84,7 +84,7 @@ function jsPlan2027(): string {
   return js;
 }
 
-export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number } = {}): string {
+export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number; limpio?: boolean } = {}): string {
   const chips = p.chips
     .map((c, k) => `<span class="chip" style="animation-delay:${(0.15 + k * 0.1).toFixed(2)}s">${esc(c)}</span>`)
     .join("\n      ");
@@ -132,7 +132,10 @@ export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number } = {}): st
     .join("\n      ");
 
   const ini = p.ruta.find((s) => s.aqui);
-  const demo = p.demo
+  // `limpio`: sin la franja de la demostración, para sacar las capturas de la landing.
+  const demo = opts.limpio
+    ? ""
+    : p.demo
     ? `<div class="demo">Vista previa del plan 2027 · demostración: no se guarda nada ni se avisa a nadie.${
         opts.ejemplo
           ? `<br>${ETIQUETA_EJEMPLO.map((t, k) => `<a href="/plan/demo?ejemplo=${k + 1}"${opts.ejemplo === k + 1 ? ' class="on"' : ""}>${esc(t)}</a>`).join(" · ")}`

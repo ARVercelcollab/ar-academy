@@ -7,7 +7,8 @@ export const dynamic = "force-dynamic";
 /**
  * El plan 2027 de demostración, SOLO fuera de producción (previews de Vercel y `next dev`).
  *
- *   GET  /plan/demo?ejemplo=1|2|3  → uno de los tres perfiles de ejemplo (src/lib/plan/plan-2027.ts)
+ *   GET  /plan/demo?ejemplo=1|2|3  → uno de los tres perfiles de ejemplo (src/lib/plan/plan-2027.ts);
+ *                                    con &captura=1, sin franja ni huecos (para las capturas de /plan)
  *   POST /plan/demo                → el plan con las respuestas del formulario de /plan, que en la
  *                                    preview no se guardan en ningún sitio: llegan por POST (nada en
  *                                    la URL) desde /plan/gracias y se pintan.
@@ -34,8 +35,10 @@ export async function GET(req: Request) {
   if (no) return no;
   const n = parseInt(new URL(req.url).searchParams.get("ejemplo") || "1", 10);
   const k = Number.isFinite(n) && n >= 1 && n <= EJEMPLOS.length ? n : 1;
-  const plan = armarPlan2027(EJEMPLOS[k - 1], "", { previa: true, demo: true, huecos: true });
-  return new Response(renderPlan2027(plan, { ejemplo: k }), { status: 200, headers: cabeceras });
+  // ?captura=1: el ejemplo sin franja ni huecos, para las imágenes de «Esto es lo que te llega» en /plan.
+  const captura = new URL(req.url).searchParams.get("captura") === "1";
+  const plan = armarPlan2027(EJEMPLOS[k - 1], "", { previa: true, demo: true, huecos: !captura });
+  return new Response(renderPlan2027(plan, { ejemplo: k, limpio: captura }), { status: 200, headers: cabeceras });
 }
 
 const txt = (v: FormDataEntryValue | null, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");

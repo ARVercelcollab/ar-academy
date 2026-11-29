@@ -727,17 +727,27 @@ h1 .it{color:#831A36}
 .pm-cc .ln strong{font-size:11.5px;font-weight:500;line-height:1.25}
 @media(max-width:369px){.pm{transform:scale(.88);transform-origin:top center;margin-bottom:-26px}}
 @media(min-width:768px){.frame.planfr{padding:70px 0 64px}.pm{transform:scale(1.3)}}
-/* Esto es lo que te llega */
-.llega{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:ll}
-.llega li{counter-increment:ll;border:1px solid var(--line);padding:20px 22px;display:flex;gap:16px;align-items:flex-start;text-align:left}
-.llega li::before{content:"0" counter(ll);font-size:12px;font-weight:500;letter-spacing:.12em;color:#831A36;margin-top:4px;flex:none}
-.llega h3{margin:0 0 6px;font-size:19px;font-weight:300;letter-spacing:-.02em;line-height:1.2;text-transform:uppercase}
-.llega p{margin:0 !important;font-size:15px}
+/* Esto es lo que te llega: cada parte con su imagen real del plan (capturas del plan de ejemplo,
+   /plan/demo?ejemplo=1&captura=1, sin datos de nadie). En móvil, la imagen encima; en ordenador, al lado. */
+.llega{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.llega li{border:1px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:left}
+.llega .tel{margin:0;flex:none;width:210px;background:#161616;border:7px solid #161616;border-radius:28px !important;overflow:hidden;box-shadow:0 18px 40px rgba(22,22,22,.18);position:relative}
+.llega .tel::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:56px;height:14px;background:#161616;border-radius:10px !important;z-index:2}
+.llega .tel img{display:block;width:100%;height:auto;border-radius:21px !important}
+.llega .txt{width:100%}
+.llega .num{display:block;font-size:12px;font-weight:500;letter-spacing:.12em;color:#831A36;margin:0 0 6px}
+.llega h3{margin:0 0 8px;font-size:21px;font-weight:300;letter-spacing:-.02em;line-height:1.2;text-transform:uppercase}
+.llega p{margin:0 !important;font-size:15.5px}
 .llega li.extra{background:#831A36;border-color:#831A36;color:#fff}
-.llega li.extra::before{content:"+";color:#E3B25E;font-size:20px;margin-top:0}
+.llega li.extra .tel{border-color:#161616;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .llega li.extra h3{color:#fff}
 .llega li.extra p{color:rgba(255,255,255,.86) !important}
 .llega .regalo{display:inline-block;margin:0 0 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:#E3B25E;color:#161616;padding:5px 9px;font-weight:500}
+@media(min-width:768px){
+  .llega li{flex-direction:row;align-items:center;gap:36px;padding:28px 34px}
+  .llega .tel{width:200px}
+  .llega h3{font-size:24px}
+}
 /* Frida, Daniela y Tatiana */
 .casos3{display:grid;gap:14px;margin:26px 0 0;text-align:left}
 @media(min-width:768px){.casos3{grid-template-columns:repeat(3,1fr)}}
@@ -772,7 +782,7 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
 <header>
   <div class="halo"></div>
   <div class="wrap">
-    <h1 id="h1">Recibe gratis tu plan 2027 <span class="it">para construir tu marca personal y que las marcas te paguen por tu imagen.</span></h1>
+    <h1 id="h1">Recibe tu plan 2027 <span class="it">para construir tu marca personal y que las marcas te paguen por tu imagen.</span></h1>
     <div class="free" id="freeln">Ahora mismo es Gratis.</div>
     <p class="lede">El mismo plan con el que trabajamos con las alumnas de mi formación de más de 2.000 €: tu hoja de ruta entera, dónde estás tú en ella y tus primeros pasos para empezar el año con el pie derecho.</p>
     <div class="vsl">
@@ -789,7 +799,6 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
             <div class="ln"><small>Lo que más te frena</small><strong>No sabes por dónde empezar</strong></div></div>
         </div>
       </div>
-      <div class="hq"><b>Hueco:</b> aquí va el vídeo corto de Ari (60-90 s) cuando esté grabado. El de antes vendía el plan a 10 €, así que se quitó.</div>
       <div class="vslcta">
         <a class="pillbtn solid big" href="#quiz">Quiero mi plan 2027</a>
         <small class="ctanote">No se requiere tarjeta · Solo tarda 2 minutos</small>
@@ -831,9 +840,12 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
     <span class="lab">Tu plan 2027</span>
     <h2>Esto es lo que <span class="it">te llega.</span></h2>
     <ol class="llega">
-      <li><div><h3>Tu hoja de ruta entera</h3><p>Los mismos pasos con los que trabajamos con las alumnas de mi mentoría, y dónde estás tú. Con tu objetivo para 2027 y cuánto se paga de verdad en cada nivel.</p></div></li>
-      <li><div><h3>Tus primeros pasos</h3><p>Clases pensadas para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer, con una clase de Carlos que no está en YouTube. Las ves ya, antes de nuestra llamada.</p></div></li>
-      <li class="extra"><div><span class="regalo">Extra · de regalo</span><h3>La revisión de tu perfil</h3><p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos qué cambiaríamos y por qué, para que puedas trabajar con marcas según tus objetivos.</p></div></li>
+      <li><figure class="tel"><img src="/plan/2027/llega-hoja-de-ruta.webp" alt="Tu hoja de ruta en el plan 2027: dónde estás, tu objetivo y cuánto se paga en cada nivel" width="480" height="928" loading="lazy" decoding="async"></figure>
+        <div class="txt"><span class="num">01</span><h3>Tu hoja de ruta entera</h3><p>Los mismos pasos con los que trabajamos con las alumnas de mi mentoría, y dónde estás tú. Con tu objetivo para 2027 y cuánto se paga de verdad en cada nivel.</p></div></li>
+      <li><figure class="tel"><img src="/plan/2027/llega-primeros-pasos.webp" alt="Tus primeros pasos: las clases de tu plan 2027, con la de Carlos sobre marca personal" width="480" height="928" loading="lazy" decoding="async"></figure>
+        <div class="txt"><span class="num">02</span><h3>Tus primeros pasos</h3><p>Clases pensadas para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer, con una clase de Carlos que no está en YouTube. Las ves ya, antes de nuestra llamada.</p></div></li>
+      <li class="extra"><figure class="tel"><img src="/plan/2027/llega-revision.webp" alt="La revisión de tu perfil, de regalo en tu plan 2027" width="480" height="928" loading="lazy" decoding="async"></figure>
+        <div class="txt"><span class="regalo">Extra · de regalo</span><h3>La revisión de tu perfil</h3><p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos qué cambiaríamos y por qué, para que puedas trabajar con marcas según tus objetivos.</p></div></li>
     </ol>
     <div class="midcta"><a class="pillbtn solid big" href="#quiz">Quiero mi plan 2027</a><small>No se requiere tarjeta · Solo tarda 2 minutos</small></div>
   </div>
