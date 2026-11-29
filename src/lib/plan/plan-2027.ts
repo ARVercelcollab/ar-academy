@@ -46,9 +46,11 @@ export const VIDEO_ARI_2027 = "";
 // módulo de marca personal. Vacío: en montaje.
 export const VIDEO_CARLOS_2027 = "";
 
-// ── Las miniaturas de las clases: un fotograma propio de cada vídeo, sin la portada de YouTube ──
-// (Carlos, 29-11: «que no parezcan de YouTube»). Están en public/plan/2027/clases/{id}.webp; el vídeo se
-// sigue viendo en YouTube, dentro de la página. Encima va nuestra etiqueta: clase, título y duración.
+// ── Las imágenes de las clases ──────────────────────────────────────────────────────────────
+// En el plan que recibe cada chica, la portada de YouTube de cada vídeo con el play grande en el centro,
+// como en YouTube (Carlos, 29-11). Solo en las capturas de la cabecera de /plan (`captura=1`), donde nada
+// debe parecer YouTube, va un fotograma limpio del vídeo con nuestra etiqueta encima: están en
+// public/plan/2027/clases/{id}.webp.
 export const FOTOGRAMA_CLASE = new Set([
   "pGJ-HgohR-8", // Reprogramar tu mente
   "yf1uPBwX3gg", // Cómo ser modelo profesional desde cero
@@ -76,6 +78,13 @@ export const TITULO_CORTO: Record<string, string> = {
   "PWlRaa5xLs8": "Mónica: nunca es tarde para empezar",
   "LwOLf5d-TX8": "Laura: de no hacerse fotos en la calle a desfilar",
   "7S7mD0gX4iM": "Posar como modelo profesional",
+};
+
+// En las capturas de la cabecera, la clase de posado lleva una foto profesional de Ari en vez de un
+// fotograma (Carlos, 29-11: «una foto de Ari que se vea muy bien»). Para cambiarla basta con sustituir
+// ese webp (640×360, recorte 16:9 de cara y hombros) y volver a sacar la captura de la izquierda.
+export const FOTO_CAPTURA: Record<string, string> = {
+  "7S7mD0gX4iM": "/plan/2027/clases/posado-ari.webp",
 };
 
 // La clase de posado de Ari, en «Tus primeros pasos» después de la de Carlos (Carlos, 29-11: «que se
