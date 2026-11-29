@@ -36,7 +36,7 @@ const CSS = `<style>
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--n);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 .w{max-width:560px;margin:0 auto;padding:0 20px}
-.pv{position:sticky;top:0;z-index:50;background:#fff3c4;color:#5a4300;font-size:12.5px;line-height:1.35;padding:8px 16px;text-align:center;border-bottom:1px solid #ecd98a}
+.pv{position:relative;z-index:50;background:#fff3c4;color:#5a4300;font-size:12.5px;line-height:1.35;padding:8px 16px;text-align:center;border-bottom:1px solid #ecd98a}
 .pv a{color:inherit;font-weight:600}
 .pv .ej{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
 .pv .ej a{border:1px solid #d7bf5c;border-radius:999px;padding:3px 9px;text-decoration:none;font-weight:500;background:#fff8dc}
@@ -79,7 +79,7 @@ blockquote{margin:0 0 14px;font-size:16.5px;line-height:1.45;font-style:italic;c
 .mont{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 .mont img{width:100%;height:100%;object-fit:cover;object-position:70% 40%;display:block;opacity:.8}
 .mont .hq{position:absolute;left:10px;right:10px;bottom:10px}
-.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--n);background:var(--o);border-radius:999px;padding:2px 8px;margin-top:4px}
+.pill{display:inline-block;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--n);background:var(--o);border-radius:999px;padding:2px 8px;margin-top:4px}
 ol.ruta{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ruta details{border-radius:10px}
 .ruta summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:14.5px;color:var(--g1);border-radius:10px}
