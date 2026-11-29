@@ -47,6 +47,36 @@ export const VIDEO_ARI_2027 = "";
 // módulo de marca personal. Vacío: en montaje.
 export const VIDEO_CARLOS_2027 = "";
 
+// ── Las miniaturas de las clases: un fotograma propio de cada vídeo, sin la portada de YouTube ──
+// (Carlos, 29-11: «que no parezcan de YouTube»). Están en public/plan/2027/clases/{id}.webp; el vídeo se
+// sigue viendo en YouTube, dentro de la página. Encima va nuestra etiqueta: clase, título y duración.
+export const FOTOGRAMA_CLASE = new Set([
+  "pGJ-HgohR-8", // Reprogramar tu mente
+  "yf1uPBwX3gg", // Cómo ser modelo profesional desde cero
+  "Rt9QCiGn90Q", // Sin marca personal no hay carrera
+  "xlgModVDtgM", // El trabajo mejor pagado
+  "lCrUKF0oWdQ", // Cuánto gana una modelo
+  "oP92cnKRY64", // Mar
+  "gV6qMJvgieQ", // Frida
+  "Y579S4qK0BY", // Alba
+  "RW784i33ILU", // Kim
+  "PWlRaa5xLs8", // Mónica
+  "LwOLf5d-TX8", // Laura
+]);
+export const TITULO_CORTO: Record<string, string> = {
+  "pGJ-HgohR-8": "Reprogramar tu mente",
+  "yf1uPBwX3gg": "Cómo ser modelo profesional, empezando de cero",
+  "Rt9QCiGn90Q": "Sin marca personal no hay carrera",
+  "xlgModVDtgM": "El trabajo mejor pagado del modelaje",
+  "lCrUKF0oWdQ": "Cuánto gana una modelo, de la que empieza a la profesional",
+  "oP92cnKRY64": "Mar: el paso a paso para vivir del modelaje",
+  "gV6qMJvgieQ": "Frida: ser madre y tener 30 años no la frenó",
+  "Y579S4qK0BY": "Alba: de no atreverse a modelar a cobrar por su imagen",
+  "RW784i33ILU": "Kim: de cero a trabajar con marcas y desfilar",
+  "PWlRaa5xLs8": "Mónica: nunca es tarde para empezar",
+  "LwOLf5d-TX8": "Laura: de no hacerse fotos en la calle a desfilar",
+};
+
 // ── Opciones literales de las preguntas nuevas (public/plan/index.html, `var S`) ───────────────
 export const MARCAS = {
   nunca: "Nunca",
@@ -506,7 +536,7 @@ export function armarPlan2027(
       etiqueta: "Solo en tu plan",
       porQueTitulo: "Por qué:",
       porQue:
-        "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas. Esta clase no está en YouTube.",
+        "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
       hueco: !VIDEO_CARLOS_2027,
       imagen: "/plan/2027/carlos-marca-personal.jpg",
     },

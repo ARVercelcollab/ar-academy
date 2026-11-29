@@ -1,7 +1,7 @@
 import { CSS_PLAN } from "./plantilla-css";
 import { CSS_EXTRA, JS_PLAN, esc } from "./render";
 import type { Plan2027 } from "./plan-2027";
-import { ETIQUETA_EJEMPLO } from "./plan-2027";
+import { ETIQUETA_EJEMPLO, FOTOGRAMA_CLASE, TITULO_CORTO } from "./plan-2027";
 
 /**
  * El plan 2027 con el MISMO diseño que la página del plan de producción (render.ts): su CSS, su
@@ -26,6 +26,12 @@ function seg(s: unknown): number {
 
 function mmss(s: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+// Fotograma propio si lo hay (FOTOGRAMA_CLASE); si no, la miniatura de YouTube como último recurso.
+function miniatura(yt: string): string {
+  if (FOTOGRAMA_CLASE.has(yt)) return `<img src="/plan/2027/clases/${esc(yt)}.webp" alt="" loading="lazy" width="640" height="360">`;
+  return `<img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy">`;
 }
 
 function mayuscula(s: string): string {
@@ -59,6 +65,17 @@ const CSS_2027 = `<style>
 .premio .cta-wrap{margin-top:26px}
 .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;color:#6b4e00;padding:10px 12px;font-size:12.5px;line-height:1.4;margin:12px 0 0;text-transform:none;letter-spacing:0}
 .clf .hq{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;margin:0}
+/* Las tarjetas de clase con nuestra etiqueta (no la portada de YouTube) y un play discreto */
+.clf img{opacity:1}
+.clf .dur{display:none}
+.clet{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 78px);background:#fff;color:var(--tx);padding:8px 11px 9px;font-size:13.5px;line-height:1.25;font-weight:400;letter-spacing:-.005em;text-transform:none;box-shadow:0 6px 18px rgba(22,22,22,.18)}
+.clet small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--vino);font-weight:500;margin-bottom:3px}
+.clf .play{position:absolute;right:12px;bottom:12px;width:42px;height:42px;background:rgba(255,255,255,.92);z-index:2}
+.clf .play::before{border-left-width:11px;border-top-width:6.5px;border-bottom-width:6.5px;margin-left:3px}
+.clf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.28),transparent);z-index:1;pointer-events:none}
+.clb2{display:flex;gap:14px;align-items:flex-start;padding:14px 16px 15px}
+.clb2 .clwhy{padding:0;flex:1}
+.rv .clf .play{width:42px;height:42px}
 .cl.hueco .clf{cursor:default}
 .cl.hueco .clf .play{display:none}
 .demo{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#161616;color:#fff;font-size:12px;text-align:center;padding:8px 12px;letter-spacing:.02em;line-height:1.5}
@@ -114,9 +131,7 @@ header,#ruta,#revision,#paraquien,footer,.rp{display:none!important}
 #clases h2,#clases .wrap>p,#clases .prog{display:none!important}
 .cls{gap:12px}
 .cl{opacity:1!important;transform:none!important}
-.cl .clwhy{display:none}
-.clb{padding:10px 12px}
-.clb h3{font-size:14px}
+.cl .clb2{display:none}
 </style>`,
   niveles: `<style>
 header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
@@ -164,14 +179,15 @@ export function renderPlan2027(
   const clases = p.clases
     .map((c, k) => {
       const hueco = !!c.hueco;
-      const img = hueco
-        ? `<img src="${esc(c.imagen || "")}" alt="" loading="lazy" style="object-position:70% 40%">`
-        : `<img src="https://i.ytimg.com/vi/${esc(c.yt)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.onerror()" onerror="this.onerror=this.onload=null;this.src=this.src.replace('maxresdefault','sddefault')">`;
+      const img = c.imagen
+        ? `<img src="${esc(c.imagen)}" alt="" loading="lazy" style="object-position:70% 40%">`
+        : miniatura(c.yt);
       const marca = hueco && p.huecos ? `<span class="hq"><b>Hueco:</b> vídeo en montaje, con los puntos clave de las clases de marca personal.</span>` : "";
+      const titulo = TITULO_CORTO[c.yt] || c.titulo;
+      const dur = c.etiqueta.replace(/^Clase · /, "");
       return `<article class="cl${hueco ? " hueco" : ""}" data-cl="${k}" data-yt="${hueco ? "" : esc(c.yt)}" data-start="${seg(c.start)}">
-        <div class="clf">${img}<div class="play" aria-hidden="true"></div><span class="dur">${esc(c.etiqueta)}</span>${marca}</div>
-        <div class="clb"><span class="tag2">Clase ${k + 1}</span><h3>${esc(c.titulo)}</h3><button class="vw" aria-label="Marcar como vista">✓</button></div>
-        <p class="clwhy"><b>${esc(c.porQueTitulo)}</b> ${esc(c.porQue)}</p>
+        <div class="clf">${img}<span class="clet"><small>Clase ${k + 1} · ${esc(dur)}</small>${esc(titulo)}</span><div class="play" aria-hidden="true"></div>${marca}</div>
+        <div class="clb2"><p class="clwhy"><b>${esc(c.porQueTitulo)}</b> ${esc(c.porQue)}</p><button class="vw" aria-label="Marcar como vista">✓</button></div>
       </article>`;
     })
     .join("\n      ");
@@ -258,8 +274,8 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
     <div class="niv">
       <small>Cuánto se paga de verdad en cada nivel</small>
       <div class="rv" id="rv">
-        <div class="clf" data-yt="${esc(p.videoNiveles.yt)}"><img src="https://i.ytimg.com/vi/${esc(p.videoNiveles.yt)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.onerror()" onerror="this.onerror=this.onload=null;this.src=this.src.replace('maxresdefault','sddefault')"><div class="play" aria-hidden="true"></div></div>
-        <div class="rvt"><small>Te lo cuento en esta clase · toca un nivel y empieza ahí</small><h3>${esc(p.videoNiveles.titulo)}</h3></div>
+        <div class="clf" data-yt="${esc(p.videoNiveles.yt)}">${miniatura(p.videoNiveles.yt)}<span class="clet"><small>Clase · 9 min</small>${esc(TITULO_CORTO[p.videoNiveles.yt] || p.videoNiveles.titulo)}</span><div class="play" aria-hidden="true"></div></div>
+        <div class="rvt"><small>Te lo cuento en esta clase · toca un nivel y empieza ahí</small></div>
       </div>
       <div class="caps"><ol>
         ${niveles}
