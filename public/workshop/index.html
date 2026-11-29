@@ -1474,6 +1474,7 @@ addEventListener('scroll',stickyUpd,{passive:true});
 function leerConsent(){var m=document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/);return m?decodeURIComponent(m[1]):null}
 function setConsent(v){document.cookie='cookie_consent='+v+'; path=/; max-age=31536000; SameSite=Lax'}
 function cargarPixel(){
+  if(!/(^|\.)ariannyrivasacademy\.com$/.test(location.hostname))return;  // nunca en una preview de Vercel ni en local
   if(window.fbq)return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;

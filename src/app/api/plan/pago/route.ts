@@ -70,6 +70,8 @@ function origenPermitido(req: Request): boolean {
 export async function POST(req: Request) {
   if (!origenPermitido(req)) return NextResponse.json({ error: "origen" }, { status: 403 });
   if (PLAN_GRATIS) return NextResponse.json({ success: true, gratis: true, euros: 0 });
+  // Fuera de producción no se cobra ni se escribe nada (preview del plan 2027).
+  if (process.env.VERCEL_ENV !== "production") return NextResponse.json({ error: "preview" }, { status: 403 });
 
   let b: Record<string, unknown>;
   try {

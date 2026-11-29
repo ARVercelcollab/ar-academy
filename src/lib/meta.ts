@@ -142,6 +142,11 @@ export function cuerpoCompra(c: Compra) {
 type Envio = { ok: boolean; status: number; texto: string; reintentable: boolean };
 
 async function enviar(cuerpo: unknown): Promise<Envio> {
+  // Fuera de producción (previews de Vercel y `next dev`) no sale nada hacia Meta: una prueba no
+  // puede ensuciar los datos del píxel (rama plan-2027, 2026-11-29).
+  if (process.env.VERCEL_ENV !== "production") {
+    return { ok: false, status: 0, texto: "fuera de producción", reintentable: false };
+  }
   const pixel = process.env.META_PIXEL_ID;
   const token = process.env.META_CAPI_TOKEN;
   if (!pixel || !token) return { ok: false, status: 0, texto: "sin configurar", reintentable: false };

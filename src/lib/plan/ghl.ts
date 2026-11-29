@@ -16,6 +16,16 @@ export const CAMPO = {
   objetivo_ingresos: "KEy5615AVTdYDoTLHVLv",
 } as const;
 
+// Las preguntas nuevas del plan 2027 (5, 6 y 7) y el código del mensaje de WhatsApp. Sus campos
+// todavía NO existen en GHL: hasta que se creen y se pongan aquí sus ids, se quedan vacíos y el plan
+// sale sin ellos (sin la cita de la pregunta 7, por ejemplo). Rama plan-2027, 2026-11-29.
+export const CAMPO_2027 = {
+  experiencia_marcas: "",
+  tiempo_semana: "",
+  conseguir_2027: "",
+  codigo_plan: "",
+} as const;
+
 export type Ficha = {
   id: string;
   nombre: string; // solo el nombre de pila
@@ -26,6 +36,11 @@ export type Ficha = {
   ingresos: string;
   objetivo: string;
   tags: string[];
+  // Plan 2027 (vacías si no se preguntaron o si el campo aún no existe en GHL)
+  marcas?: string;
+  tiempo?: string;
+  texto2027?: string;
+  codigo?: string;
 };
 
 async function ghl(metodo: string, ruta: string, cuerpo?: unknown) {
@@ -85,6 +100,10 @@ export async function leerFicha(contactId: string): Promise<Ficha | null> {
     ingresos: v(CAMPO.ingresos_actuales),
     objetivo: v(CAMPO.objetivo_ingresos),
     tags: ((c.tags as string[] | undefined) || []).map(String),
+    marcas: CAMPO_2027.experiencia_marcas ? v(CAMPO_2027.experiencia_marcas) : "",
+    tiempo: CAMPO_2027.tiempo_semana ? v(CAMPO_2027.tiempo_semana) : "",
+    texto2027: CAMPO_2027.conseguir_2027 ? v(CAMPO_2027.conseguir_2027) : "",
+    codigo: CAMPO_2027.codigo_plan ? v(CAMPO_2027.codigo_plan) : "",
   };
 }
 
