@@ -1,6 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { urlDePlan } from "@/lib/plan/token";
 import { CAMPO_2027 } from "@/lib/plan/ghl";
+import { TAG_PLAN_2027 } from "@/lib/plan/version";
 import { cierreRecomendado } from "@/lib/plan/contenido";
 import { faseComunidad } from "@/lib/comunidad";
 import { type Candidata, elegirFicha, normalizaHandle } from "@/lib/plan/instagram";
@@ -510,6 +511,9 @@ export async function POST(req: Request) {
   const tp = tagPais(pais, paisNombre);
   if (tp) tags.push(tp);
   if (canal) tags.push(`origen · ${canal}`);
+  // El formulario del plan 2027 (manda version: "2027"): su enlace enseña el plan 2027. Sin esta
+  // etiqueta, el plan de antes (src/lib/plan/version.ts). Va con las demás, por el endpoint que suma.
+  if (limpiar(b.version, 10) === "2027") tags.push(TAG_PLAN_2027);
 
   const [nom, ...resto] = nombre.split(/\s+/);
   const ig = limpiar(b.instagram, 80).replace(/^@/, "");

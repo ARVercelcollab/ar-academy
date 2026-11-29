@@ -36,10 +36,9 @@ import {
  *   - de extra, como un premio, la revisión de su perfil por WhatsApp: ni oferta del mes ni precios.
  * El diseño es el de la página del plan de producción (render-2027.ts parte de render.ts).
  *
- * Hasta que Carlos dé el OK, en producción se sigue sirviendo el plan de antes
- * (PLAN_2027_EN_PRODUCCION). En las previews de Vercel se ve este.
+ * Quién ve este plan y quién el de antes: src/lib/plan/version.ts. Es por contacto, con la etiqueta
+ * `plan 2027` que pone el formulario nuevo; los planes de antes no cambian nunca.
  */
-export const PLAN_2027_EN_PRODUCCION = false;
 
 // El vídeo de Ari de arriba del plan (Bunny). Vacío: todavía no está grabado.
 export const VIDEO_ARI_2027 = "";
@@ -62,6 +61,7 @@ export const FOTOGRAMA_CLASE = new Set([
   "RW784i33ILU", // Kim
   "PWlRaa5xLs8", // Mónica
   "LwOLf5d-TX8", // Laura
+  "7S7mD0gX4iM", // Después de esta clase sabrás posar como modelo profesional (Ari posando)
 ]);
 export const TITULO_CORTO: Record<string, string> = {
   "pGJ-HgohR-8": "Reprogramar tu mente",
@@ -75,6 +75,15 @@ export const TITULO_CORTO: Record<string, string> = {
   "RW784i33ILU": "Kim: de cero a trabajar con marcas y desfilar",
   "PWlRaa5xLs8": "Mónica: nunca es tarde para empezar",
   "LwOLf5d-TX8": "Laura: de no hacerse fotos en la calle a desfilar",
+  "7S7mD0gX4iM": "Posar como modelo profesional",
+};
+
+// La clase de posado de Ari, en «Tus primeros pasos» después de la de Carlos (Carlos, 29-11: «que se
+// vea alguien enseñando, alguna clase de posando»). Del canal de Ari, 8:22.
+export const CLASE_POSADO = {
+  yt: "7S7mD0gX4iM",
+  titulo: "Después de esta clase sabrás POSAR como MODELO PROFESIONAL",
+  etiqueta: "Clase · 8 min",
 };
 
 // ── Opciones literales de las preguntas nuevas (public/plan/index.html, `var S`) ───────────────
@@ -539,6 +548,11 @@ export function armarPlan2027(
         "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
       hueco: !VIDEO_CARLOS_2027,
       imagen: "/plan/2027/carlos-marca-personal.jpg",
+    },
+    {
+      ...CLASE_POSADO,
+      porQueTitulo: "Por qué:",
+      porQue: "para que empieces a practicar delante de la cámara desde el primer día. La técnica es el paso 8 de tu hoja de ruta, y aquí ves cómo se trabaja.",
     },
     {
       ...elegido.clase,

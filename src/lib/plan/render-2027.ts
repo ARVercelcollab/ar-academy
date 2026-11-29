@@ -127,9 +127,11 @@ header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
 </style>`,
   pasos: `<style>
 header,#ruta,#revision,#paraquien,footer,.rp{display:none!important}
-#clases{padding:22px 0 10px}
-#clases h2,#clases .wrap>p,#clases .prog{display:none!important}
-.cls{gap:12px}
+#clases{padding:26px 0 10px}
+#clases h2,#clases .wrap>p{display:none!important}
+#clases .prog{margin:0 0 16px}
+.cls{gap:16px}
+.cls .cl:nth-child(n+4){display:none!important}
 .cl{opacity:1!important;transform:none!important}
 .cl .clb2{display:none}
 </style>`,

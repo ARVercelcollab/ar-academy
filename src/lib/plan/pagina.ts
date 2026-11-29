@@ -3,7 +3,8 @@ import { leerFicha } from "./ghl";
 import { armarPlan } from "./contenido";
 import { renderPlan, esc } from "./render";
 import { SUBIDA_COMUNIDAD } from "@/lib/comunidad";
-import { PLAN_2027_EN_PRODUCCION, armarPlan2027 } from "./plan-2027";
+import { armarPlan2027 } from "./plan-2027";
+import { usarPlan2027 } from "./version";
 import { renderPlan2027 } from "./render-2027";
 
 // Hasta el 30-11, todas ven el cierre del workshop y la Comunidad, también con el enlace de la
@@ -49,10 +50,10 @@ export async function servirPlan(req: Request, token: string, cierre: "formacion
     cierre = "comunidad";
   }
   try {
-    // El plan 2027: en las previews de Vercel siempre; en producción, cuando Carlos dé el OK
-    // (PLAN_2027_EN_PRODUCCION, src/lib/plan/plan-2027.ts). Hasta entonces, el de antes.
+    // El plan 2027 solo para las que rellenaron el formulario nuevo (etiqueta `plan 2027`); los planes
+    // de antes, igual que siempre (src/lib/plan/version.ts). En las previews, siempre el 2027.
     const produccion = process.env.VERCEL_ENV === "production";
-    if (PLAN_2027_EN_PRODUCCION || !produccion) {
+    if (usarPlan2027(ficha.tags, produccion)) {
       const html2027 = renderPlan2027(armarPlan2027(ficha, token, { previa, demo: false, huecos: !produccion }));
       return new Response(html2027, { status: 200, headers: cabeceras });
     }
