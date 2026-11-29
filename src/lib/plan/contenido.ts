@@ -330,9 +330,9 @@ function claseObjetivo(ko: ClaveObjetivo | null): Clase {
 
 // ── Por PROBLEMA ──────────────────────────────────────────────────────────────
 // dijo: si sabemos qué problema marcó (si no, el contenido es el de «empezar», sin darlo por dicho).
-type Ctx = { dijo: boolean; ko: ClaveObjetivo | null; caso: CasoElegido };
+export type Ctx = { dijo: boolean; ko: ClaveObjetivo | null; caso: CasoElegido };
 
-type BloqueProblema = {
+export type BloqueProblema = {
   h1: [string, string];
   chip: string;
   citaRespuesta: string;
@@ -350,7 +350,7 @@ function pasoCaso(ctx: Ctx): Paso {
   return { t: "Escucha a alguien que empezó donde tú", p: CASOS[ctx.caso.k].semana };
 }
 
-const POR_PROBLEMA: Record<ClaveProblema, BloqueProblema> = {
+export const POR_PROBLEMA: Record<ClaveProblema, BloqueProblema> = {
   empezar: {
     h1: ["se acabó", "adivinar."],
     chip: "«No sé por dónde empezar»",
@@ -511,8 +511,8 @@ const POR_PROBLEMA: Record<ClaveProblema, BloqueProblema> = {
 // ── Por OBJETIVO ──────────────────────────────────────────────────────────────
 // {cn} = el número de la clase de «cuánto gana una modelo» en su plan (la 2, o la 1 si su
 // problema es «colaboraciones»). No se promete ninguna cifra: las dice Ari en la clase.
-type BloqueObjetivo = { chip: string; titulo: [string, string]; parrafos: string[] };
-const POR_OBJETIVO: Record<ClaveObjetivo, BloqueObjetivo> = {
+export type BloqueObjetivo = { chip: string; titulo: [string, string]; parrafos: string[] };
+export const POR_OBJETIVO: Record<ClaveObjetivo, BloqueObjetivo> = {
   extra: {
     chip: "Quiere un ingreso extra",
     titulo: ["Un ingreso extra,", "sin dejar lo tuyo."],

@@ -1,7 +1,6 @@
 import type { Ficha } from "./ghl";
 import {
   C,
-  CASOS,
   MENTE,
   OBJETIVO,
   OCUPACION,
@@ -9,14 +8,13 @@ import {
   PISTAS_OCUPACION,
   PISTAS_PROBLEMA,
   POR_OCUPACION,
+  POR_PROBLEMA,
   PROBLEMA,
-  START_OBJETIVO,
   caso,
   clave,
   cuantoGana,
   elegirCaso,
   type CasoElegido,
-  type ClaveCaso,
   type ClaveObjetivo,
   type ClaveOcupacion,
   type ClaveProblema,
@@ -31,9 +29,12 @@ import {
  *     personal en el 5 (negocio.md §2bis), y la salida a AR Agency;
  *   - tres preguntas nuevas: la 5 (marcas), la 6 (tiempo) y la 7, un párrafo con sus palabras que
  *     sale citado en el plan y que, por palabras, cambia el caso o añade una clase (sin IA);
- *   - los primeros pasos van por semanas: mente, la clase de Carlos (solo en el plan), una chica
- *     que empezó donde ella y una clase por lo que contó;
- *   - el cierre es la revisión de su perfil por WhatsApp: ni oferta del mes ni precios.
+ *   - una sola sección, «Tu hoja de ruta entera», con su objetivo 2027 y cuánto se paga en cada nivel
+ *     (Carlos, 29-11: sin «Dónde estás» ni «A dónde vas» por separado);
+ *   - «Tus primeros pasos», sin semanas: la mente, la clase de Carlos (solo en el plan), una chica
+ *     que empezó donde ella y una clase por lo que contó, para verlas antes de la llamada;
+ *   - de extra, como un premio, la revisión de su perfil por WhatsApp: ni oferta del mes ni precios.
+ * El diseño es el de la página del plan de producción (render-2027.ts parte de render.ts).
  *
  * Hasta que Carlos dé el OK, en producción se sigue sirviendo el plan de antes
  * (PLAN_2027_EN_PRODUCCION). En las previews de Vercel se ve este.
@@ -42,7 +43,8 @@ export const PLAN_2027_EN_PRODUCCION = false;
 
 // El vídeo de Ari de arriba del plan (Bunny). Vacío: todavía no está grabado.
 export const VIDEO_ARI_2027 = "";
-// La clase de Carlos «Tu marca personal en 2027», montada con fragmentos del módulo. Vacío: en montaje.
+// La clase de Carlos «Tu marca personal en 2027» (id de YouTube, oculto), montada con fragmentos del
+// módulo de marca personal. Vacío: en montaje.
 export const VIDEO_CARLOS_2027 = "";
 
 // ── Opciones literales de las preguntas nuevas (public/plan/index.html, `var S`) ───────────────
@@ -76,41 +78,36 @@ const PISTAS_TIEMPO: [RegExp, ClaveTiempo][] = [
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
 export type Video2027 = { yt: string; start?: number; titulo: string; etiqueta: string };
-export type Semana = {
-  n: number;
-  etiqueta: string; // «Semana 1 · 6 min»
-  titulo: string;
-  porQue: string;
-  video?: Video2027; // sin vídeo: hueco (la clase de Carlos, mientras se monta)
-  soloEnTuPlan?: boolean;
-  imagen?: string;
-};
+/** Una clase de «Tus primeros pasos», con la forma de las de producción (render.ts). */
+export type Clase2027 = Video2027 & { porQueTitulo: string; porQue: string; hueco?: boolean; imagen?: string };
+export type Nivel = { s: number; nombre: string; cifras: string; suyo: boolean };
 export type Paso2027 = {
-  n: number;
+  n: string;
   nombre: string;
   porQue: string;
   mentora: string;
   clase?: { texto: string; yt: string; start?: number };
   aqui: boolean;
   destacado: boolean;
+  entraTodoElMundo: boolean;
+  final?: boolean;
 };
-export type CasoMini = { nombre: string; linea: string; video: Video2027 };
 export type Plan2027 = {
   token: string;
-  previa: boolean; // vista de la setter: no cuenta como abierto
+  previa: boolean; // vista de la setter o demostración: no cuenta como abierto
   demo: boolean; // plan de demostración (preview): sin token ni avisos
-  huecos: boolean; // enseña lo que falta (vídeos sin grabar, caso de Ali)
+  huecos: boolean; // enseña lo que falta (vídeos sin grabar)
   nombre: string;
-  cita: string;
-  citaEsSuya: boolean; // el párrafo de la pregunta 7 (si no, la opción que marcó en la 3)
+  h1: [string, string];
   chips: string[];
+  cita: string;
+  citaRespuesta: string;
   pasoInicio: number;
-  donde: { titulo: [string, string]; parrafos: string[] };
-  objetivo: { cifra: string; linea: string; parrafos: string[]; clase: Video2027 & { porQue: string }; salida: string };
+  objetivo: { cifra: string; linea: string; parrafos: string[] };
+  niveles: Nivel[];
+  videoNiveles: Video2027;
   ruta: Paso2027[];
-  salida: { porQue: string; clase: { texto: string; yt: string } };
-  semanas: Semana[];
-  otrosCasos: CasoMini[];
+  clases: Clase2027[];
   waRevision: string;
   videoAri: string;
   codigo: string;
@@ -125,41 +122,9 @@ function normal(v: string): string {
     .trim();
 }
 
-// ── 01 · Dónde estás, por problema, con la numeración de la hoja de ruta de 2027 ─────────────────
-const DONDE: Record<ClaveProblema, { titulo: [string, string]; parrafos: string[]; inicio: number }> = {
-  empezar: {
-    titulo: ["Hiciste lo más difícil", "en el orden equivocado."],
-    inicio: 1,
-    parrafos: [
-      "Has mirado, has probado cosas sueltas, y de tanto intento sin respuesta a lo mejor has llegado a pensar que esto no es para ti.",
-      "Mira lo que pasa sin que nadie te lo diga: **casi todo el mundo empieza por las fotos y la pasarela**, que son el paso 8 de 10. Lo que hace que las marcas te paguen va antes: la cabeza, la base, tu imagen y tu marca personal. No fallaste tú. Falló el orden.",
-    ],
-  },
-  marca: {
-    titulo: ["Imagen ya tienes.", "Falta que se entienda."],
-    inicio: 5,
-    parrafos: [
-      "Haces trabajos, o estás cerca, pero cobras lo que te ofrecen y no lo que vale lo que haces. No es falta de talento: es que todavía no está claro, ni para ti ni para las marcas, **qué te hace distinta.**",
-      "Eso tiene nombre: **marca personal.** Es el paso 5 de tu hoja de ruta, y casi nadie llega a él porque se queda en las fotos, creyendo que con mejores fotos le van a pagar más. No funciona así: **pagan más a quien saben por qué contratar.**",
-    ],
-  },
-  negociar: {
-    titulo: ["Te escriben.", "Ahora toca cobrar bien."],
-    inicio: 9,
-    parrafos: [
-      "Te llegan propuestas, y eso es lo que la mayoría todavía no consigue. Pero cuando llega una, dudas: cuánto pedir, qué incluye, qué pasa con los derechos de uso, si aceptar un canje. Y por miedo a perderla, dices que sí a lo primero.",
-      "Eso es el paso 9, **técnicas de casting:** presentarte, que te contraten, **cobrar bien y estar protegida legalmente.** Y casi nadie te lo cuenta entero.",
-    ],
-  },
-  colaboraciones: {
-    titulo: ["Colaboras a veces.", "Falta que sea siempre."],
-    inicio: 5,
-    parrafos: [
-      "Te sale un trabajo, luego nada durante semanas, y vuelta a empezar. No es mala suerte: es que tus colaboraciones dependen de que alguien te encuentre, y no de **un sistema que haga que te encuentren.**",
-      "Ese sistema son tres pasos de tu hoja de ruta: **marca personal (5), redes sociales (7) y UGC (10).** Cuando están en orden, las marcas empiezan a llegar, y puedes elegir con quién trabajar.",
-    ],
-  },
-};
+// ── La hoja de ruta entera (Carlos, 29-11: en vez de «Dónde estás» y «A dónde vas») ─────────────
+// Dónde está ella, según lo que marcó en la pregunta 3, con la numeración de The Perfect Model.
+const INICIO: Record<ClaveProblema, number> = { empezar: 1, marca: 5, negociar: 9, colaboraciones: 5 };
 
 const LINEA_MARCAS: Record<ClaveMarcas, { chip: string; linea: string }> = {
   nunca: {
@@ -171,123 +136,144 @@ const LINEA_MARCAS: Record<ClaveMarcas, { chip: string; linea: string }> = {
     linea: "Ya has colaborado con marcas a cambio de producto. **El siguiente paso es que te paguen.**",
   },
   alguna: {
-    chip: "Alguna marca ya te ha pagado",
+    chip: "Alguna marca ya le ha pagado",
     linea: "Alguna marca ya te ha pagado. **Ahora toca que no sea algo puntual.**",
   },
   regular: {
-    chip: "Ya cobras de marcas",
+    chip: "Ya cobra de marcas",
     linea: "Ya cobras de marcas con regularidad. **Ahora toca cobrar más y elegir con quién.**",
   },
 };
 
-const LINEA_TIEMPO: Record<ClaveTiempo, string> = {
-  menos2:
-    "Me dijiste que le puedes dedicar **menos de 2 horas a la semana.** Se puede empezar así: lo importante no es cuántas horas, es no saltarte el orden.",
-  de2a5:
-    "Me dijiste que le puedes dedicar **de 2 a 5 horas a la semana.** Es suficiente para avanzar paso a paso, si las usas en lo que toca.",
-  de5a10:
-    "Me dijiste que le puedes dedicar **de 5 a 10 horas a la semana.** Con ese tiempo, y siguiendo el orden, vas a pasos agigantados.",
-  mas10:
-    "Me dijiste que le puedes dedicar **más de 10 horas a la semana.** Tienes algo que muchas no tienen: tiempo de verdad. Úsalo en el orden correcto.",
+const LINEA_TIEMPO: Record<ClaveTiempo, { chip: string; linea: string }> = {
+  menos2: {
+    chip: "Menos de 2 h a la semana",
+    linea: "Le puedes dedicar **menos de 2 horas a la semana.** Se puede empezar así: lo importante no es cuántas horas, es no saltarte el orden.",
+  },
+  de2a5: {
+    chip: "De 2 a 5 h a la semana",
+    linea: "Le puedes dedicar **de 2 a 5 horas a la semana.** Es suficiente para avanzar paso a paso, si las usas en lo que toca.",
+  },
+  de5a10: {
+    chip: "De 5 a 10 h a la semana",
+    linea: "Le puedes dedicar **de 5 a 10 horas a la semana.** Con ese tiempo, y siguiendo el orden, vas a pasos agigantados.",
+  },
+  mas10: {
+    chip: "Más de 10 h a la semana",
+    linea: "Le puedes dedicar **más de 10 horas a la semana.** Tienes algo que muchas no tienen: tiempo de verdad. Úsalo en el orden correcto.",
+  },
 };
 
-const CHIP_OCUPACION: Record<ClaveOcupacion, string> = {
-  vive: "Ya vives de tu imagen",
-  colabora: "Trabajas y ya colaboras",
-  cero: "Trabajas y empiezas de cero",
-  estudia: "Estudias",
-  nada: "Puedes dedicarle tiempo",
-};
+const CIFRA: Record<ClaveObjetivo, string> = { extra: "De 1.000 € a 2.000 €", fuente: "De 2.000 € a 5.000 €", todo: "Más de 5.000 €" };
 
-// ── 02 · A dónde vas ──────────────────────────────────────────────────────────
-const CIFRA: Record<ClaveObjetivo, string> = { extra: "1.000-2.000 €", fuente: "2.000-5.000 €", todo: "Más de 5.000 €" };
-const POR_QUE_CUANTO: Record<ClaveObjetivo, string> = {
-  extra: "Te la dejo en el nivel de la que empieza, y justo después viene el de la que ya tiene experiencia: ahí ves qué hace falta para dar el salto.",
-  fuente: "Te la dejo en el nivel de la modelo con experiencia, y después viene el de la profesional: ahí ves qué separa una de otra.",
-  todo: "Te la dejo en el nivel de la profesional. Justo después vienen los derechos de imagen, que es donde está ese nivel.",
-};
+// Cuánto se paga de verdad en cada nivel: SOLO cifras ya publicadas, ninguna nueva. Es una propuesta
+// pendiente del OK de Carlos y Ari (decisiones.md, «las dos escalas de tarifa no cuadran»):
+//   · las dos primeras, del vídeo público de Ari «La verdad sobre cuánto gana una modelo» (lCrUKF0oWdQ);
+//   · la tercera, de los briefs reales que ya enseña /plan (una jornada de 719,48 € + 20 %).
+// Cada nivel abre ese vídeo en su capítulo (1:50, 2:54 y 3:35).
+function niveles(ko: ClaveObjetivo | null): Nivel[] {
+  const suyo = ko === "extra" ? 0 : ko === "fuente" ? 1 : ko === "todo" ? 2 : -1;
+  return [
+    {
+      s: 110,
+      nombre: "La que empieza",
+      cifras: "E-commerce, de 80 a 200 € · marcas pequeñas, de 100 a 300 € · UGC, de 50 a 150 €",
+      suyo: suyo === 0,
+    },
+    { s: 174, nombre: "La que ya tiene experiencia", cifras: "De 200 a 500 € la jornada", suyo: suyo === 1 },
+    {
+      s: 215,
+      nombre: "La profesional, con agencia",
+      cifras: "En los briefs reales que nos llegan, una jornada en torno a 700 €, y los derechos de imagen aparte",
+      suyo: suyo === 2,
+    },
+  ];
+}
 
-// ── 03 · La hoja de ruta de The Perfect Model (negocio.md §2bis) ────────────────────────────────
+// Los 10 pasos de The Perfect Model (negocio.md §2bis) y la salida a AR Agency.
 function ruta(inicio: number, kc: ClaveOcupacion | null): Paso2027[] {
   const organiza = kc ? POR_OCUPACION[kc].organiza : "con todo lo que ya tienes encima.";
-  const pasos: Omit<Paso2027, "aqui" | "destacado">[] = [
+  const pasos: Omit<Paso2027, "aqui" | "destacado" | "entraTodoElMundo">[] = [
     {
-      n: 1,
+      n: "01",
       nombre: "Mentalidad",
       porQue: "La cabeza antes que la técnica. Sin esto, cada silencio se convierte en un veredicto sobre ti, y ya sabes cómo acaba eso.",
       mentora: "Con **Arianny** y **Flor Caminero**",
       clase: { texto: "La mentalidad que necesitas para triunfar como modelo · 1 h", yt: "DOq5-LsbM7s" },
     },
     {
-      n: 2,
+      n: "02",
       nombre: "La base de todo",
       porQue: "Las bases de todo el programa: cómo funciona el sector por dentro y lo que tienes que saber antes de presentarte en ningún sitio.",
-      mentora: "",
+      mentora: "Con **Arianny**",
     },
     {
-      n: 3,
+      n: "03",
       nombre: "Organización",
       porQue: `Aquí es donde tus ganas se convierten en calendario: tu tiempo, ordenado para que el plan se cumpla, ${organiza}`,
       mentora: "Con **Victoria Poggioli**",
       clase: { texto: "¿Cómo definir tus metas y objetivos? · desde el 7:58", yt: "Y7Qs_G8TRX0", start: 478 },
     },
     {
-      n: 4,
+      n: "04",
       nombre: "Asesoría de imagen y estilismo",
       porQue: "Quién eres tú delante de una cámara, antes de ponerte delante de una. Tu imagen habla antes de que tú lo hagas.",
       mentora: "Con **Jazmín Pérez**",
-      clase: { texto: "Mentoría de estilismo para modelos · 11 min", yt: "SprugSv8TZQ" },
+      clase: { texto: "Tu imagen está a nivel de Prada? · 11 min", yt: "SprugSv8TZQ" },
     },
     {
-      n: 5,
+      n: "05",
       nombre: "Marca personal",
       porQue: "Que las marcas te encuentren a ti, confíen en ti y te paguen más por ello. Aquí se construye.",
       mentora: "Con **Carlos Correa**",
       clase: { texto: "Cómo construir tu marca personal como modelo desde cero · 44 min", yt: "PHyImmNq_oE" },
     },
     {
-      n: 6,
+      n: "06",
       nombre: "Oratoria",
       porQue: "Comunicar bien en castings, eventos y redes. De esto dependen tus relaciones, tus contactos y tus oportunidades.",
       mentora: "Con **Angélica Triana**",
     },
     {
-      n: 7,
+      n: "07",
       nombre: "Redes sociales",
       porQue: "Todo lo anterior, llevado a tu contenido: perder el miedo a la cámara, crear, editar, publicar. Es donde miran las marcas.",
       mentora: "Con **Pierina Alves**",
       clase: { texto: "Pierina Alves: ¿se puede vivir de las redes y el UGC? · 75 min", yt: "f2sdsrpO1C0" },
     },
     {
-      n: 8,
+      n: "08",
       nombre: "Pasarela y fotopose",
       porQue: "La técnica. Es donde casi todas empiezan, con un book por delante y los pasos de antes sin hacer. Ahora sí le toca.",
       mentora: "Con **Arianny** y **Mili Wirtz**",
       clase: { texto: "Domina la pasarela con estos pasos · 6 min", yt: "uxNjzq3DRrg" },
     },
     {
-      n: 9,
+      n: "09",
       nombre: "Técnicas de casting",
       porQue: "Presentarte, que te contraten, cobrar bien y estar protegida legalmente. Lo que casi nadie te cuenta, contado entero.",
       mentora: "Con **Arianny** y **Mili Wirtz**",
       clase: { texto: "Errores que te hacen perder un casting (y cómo evitarlos) · 10 min", yt: "M5yvR_AKbUo" },
     },
     {
-      n: 10,
+      n: "10",
       nombre: "UGC",
       porQue: "Otra vía de cobrar de las marcas, cada vez más pedida.",
       mentora: "Con **Pierina Alves**",
       clase: { texto: "¿Por qué las marcas usan más a creadoras UGC que a influencers? · desde el 8:15", yt: "7V3QsgfGKV8", start: 495 },
     },
+    {
+      n: "AR",
+      nombre: "La salida: AR Agency",
+      porQue:
+        "Cuando el equipo se cerciora de que estás formada y preparada, nuestra agencia internacional te representa: castings de campaña, revistas, pasarela, contenido. **Y durante todo el camino, acompañada por el equipo.**",
+      mentora: "Nuestra **agencia internacional** · te representamos nosotros",
+      clase: { texto: "Agencia de modelos sin estereotipos, ¿existe? · 14 min", yt: "C8eHs2rVncc" },
+      final: true,
+    },
   ];
-  return pasos.map((p) => ({ ...p, aqui: p.n === inicio, destacado: p.n === 5 }));
+  return pasos.map((p) => ({ ...p, aqui: p.n === String(inicio).padStart(2, "0"), destacado: p.n === "05", entraTodoElMundo: p.n === "08" }));
 }
-
-const SALIDA = {
-  porQue:
-    "Cuando el equipo se cerciora de que estás formada y preparada, nuestra agencia internacional te representa: castings de campaña, revistas, pasarela, contenido. **Y durante todo el camino, acompañada por el equipo.**",
-  clase: { texto: "Agencia de modelos sin estereotipos, ¿existe? · 14 min", yt: "C8eHs2rVncc" },
-};
 
 // ── La pregunta 7: reglas por palabras (propuesta-plan-2027.md §4) ────────────────────────────
 // Si salen varias, gana la primera de la tabla. Sin ninguna, el plan se arma como siempre.
@@ -450,29 +436,6 @@ function claseDelProblema(kp: ClaveProblema, dijo: boolean): { base: Video2027; 
   }
 }
 
-// Más chicas que empezaron donde ella (sin repetir la de la semana 3).
-const LINEA_CASO: Partial<Record<ClaveCaso, [string, string]>> = {
-  frida: ["Frida", "Madre de dos, con 30 años. Dejó de esconder la cara y empezaron a llamarla marcas."],
-  kim: ["Kim", "Empezó de cero y muy insegura con las redes. Hoy le escriben marcas y fotógrafos."],
-  monica: ["Mónica", "Empezó con 37 años. Hoy es modelo y crea contenido UGC para marcas."],
-  laura: ["Laura", "No podía hacerse fotos en la calle. Hoy desfila, y lo compagina con su trabajo."],
-  alba: ["Alba", "No se atrevía ni a modelar. A la tercera colaboración ya le pagaron."],
-  mar: ["Mar", "Llegó con cero experiencia y siguió una hoja de ruta, paso a paso."],
-};
-
-function otrosCasos(elegido: ClaveCaso, edad: number | null): CasoMini[] {
-  const orden: ClaveCaso[] =
-    edad !== null && edad >= 30 ? ["frida", "monica", "kim", "laura", "alba", "mar"] : ["frida", "kim", "alba", "laura", "mar", "monica"];
-  return orden
-    .filter((k) => k !== elegido)
-    .slice(0, 3)
-    .map((k) => {
-      const c = CASOS[k];
-      const [nombre, linea] = LINEA_CASO[k] as [string, string];
-      return { nombre, linea, video: { yt: c.yt, start: c.start, titulo: c.titulo, etiqueta: c.etiqueta } };
-    });
-}
-
 export const WA_NUM = "34722655343"; // +34 722 65 53 43 — el número de AR Academy en GHL
 
 /** Lo que hace falta para armarlo: la ficha de GHL o las respuestas del formulario (demo). */
@@ -490,90 +453,72 @@ export function armarPlan2027(
   const ko = ro?.k ?? null;
   const kc = rc?.k ?? null;
   const edad = typeof f.edad === "number" && Number.isFinite(f.edad) ? Math.round(f.edad) : null;
+  const bp = POR_PROBLEMA[kp];
 
   const texto = (f.texto2027 || "").replace(/\s+/g, " ").trim();
   const regla = reglaDe(texto, edad, ko);
 
-  // La cita: su párrafo de la pregunta 7, tal cual. Si no lo hay, la opción de la 3, solo si es
-  // letra por letra una de las opciones: nunca se le pone en la boca algo que no dijo.
+  // «Esto me lo contaste tú»: su párrafo de la pregunta 7, tal cual. Si no lo hay, la opción de la 3,
+  // solo si es letra por letra una de las opciones: nunca se le pone en la boca algo que no dijo.
   const cita = texto ? (texto.length > 600 ? texto.slice(0, 597).replace(/\s+\S*$/, "") + "…" : texto) : rp?.exacta ? PROBLEMA[kp] : "";
+  const citaRespuesta = texto
+    ? "Gracias por contármelo. **Todo lo que viene ahora está construido sobre lo que me contaste.**"
+    : cita
+      ? bp.citaRespuesta
+      : "";
 
   const pais = f.pais && !/^otro/i.test(f.pais) ? f.pais.replace(/^Resto de Europa$/, "Europa") : "";
   const chips = [
-    kc ? CHIP_OCUPACION[kc] : "",
-    rm ? LINEA_MARCAS[rm.k].chip : "",
-    rt ? `${TIEMPO[rt.k]} a la semana` : "",
     pais,
     edad !== null && edad >= 10 && edad <= 99 ? `${edad} años` : "",
+    kc ? POR_OCUPACION[kc].chip : "",
+    rp ? bp.chip : "",
+    rm ? LINEA_MARCAS[rm.k].chip : "",
+    rt ? LINEA_TIEMPO[rt.k].chip : "",
   ].filter(Boolean);
 
-  const d = DONDE[kp];
-  const donde = {
-    titulo: d.titulo,
-    parrafos: [...d.parrafos, rm ? LINEA_MARCAS[rm.k].linea : "", rt ? LINEA_TIEMPO[rt.k] : ""].filter(Boolean),
-  };
-
-  const cuanto = cuantoGana(ko ? START_OBJETIVO[ko] : 0);
   const objetivo = {
-    cifra: ko ? CIFRA[ko] : "Tu meta",
-    linea: "al mes con tu imagen y tu marca personal en 2027",
+    cifra: ko ? CIFRA[ko] : "",
+    linea: "al mes con tu imagen y tu marca personal",
     parrafos: [
       kc ? POR_OCUPACION[kc].linea : "",
-      ko === "todo"
-        ? "Ese nivel existe: campañas, derechos de uso, contratos con marcas, representación. Pero no se llega saltando pasos ni de un día para otro: se llega con **una marca que las marcas reconocen y alguien que negocie por ti.**"
-        : "No te voy a prometer una cifra, porque depende de ti: de tu constancia y del tiempo que le dediques. Lo que sí te digo es que **ese mercado existe.** En esta clase te cuento cuánto se paga en cada nivel.",
+      rm ? LINEA_MARCAS[rm.k].linea : "",
+      rt ? LINEA_TIEMPO[rt.k].linea : "",
+      "No te voy a prometer una cifra, porque depende de ti: de tu constancia y del tiempo que le dediques. Lo que sí te enseño es **cuánto se paga de verdad en cada nivel**, para que tu meta tenga los pies en la tierra:",
     ].filter(Boolean),
-    clase: {
-      yt: cuanto.yt,
-      start: cuanto.start,
-      titulo: cuanto.titulo,
-      etiqueta: cuanto.etiqueta,
-      porQue: ko ? POR_QUE_CUANTO[ko] : "Para que sepas cuánto se paga en cada nivel, de la que empieza a la profesional, antes de ponerte una meta.",
-    },
-    salida: "Y al final del camino está la salida: **AR Agency, nuestra agencia internacional,** que representa a las alumnas cuando están preparadas.",
   };
+  const cuanto = cuantoGana(0);
 
-  // Semana 3: el caso de la regla de la pregunta 7; si no, el de siempre (por edad, ocupación y problema).
+  // Tus primeros pasos (sin semanas): para tener claridad antes de la llamada.
   const elegido = regla.caso ?? elegirCaso(kp, ko, kc, edad);
-  const casoBase = CASOS[elegido.k];
-  const claseExtra = regla.clase ?? claseDelProblema(kp, !!rp);
-
-  const semanas: Semana[] = [
+  const extra = regla.clase ?? claseDelProblema(kp, !!rp);
+  const clases: Clase2027[] = [
     {
-      n: 1,
-      etiqueta: "Semana 1 · 6 min",
-      titulo: "Reprogramar tu mente",
-      porQue: "La cabeza va antes que la técnica. Es el paso 1 de tu hoja de ruta, y el que casi todas se saltan.",
-      video: { yt: MENTE.yt, titulo: MENTE.titulo, etiqueta: MENTE.etiqueta },
+      yt: MENTE.yt,
+      titulo: MENTE.titulo,
+      etiqueta: MENTE.etiqueta,
+      porQueTitulo: "Por qué la primera:",
+      porQue: "la cabeza va antes que la técnica. Es el paso 1 de tu hoja de ruta, y el que casi todas se saltan.",
     },
     {
-      n: 2,
-      etiqueta: "Semana 2 · con Carlos",
-      titulo: "Tu marca personal en 2027",
+      yt: VIDEO_CARLOS_2027,
+      titulo: "Tu marca personal en 2027 · con Carlos",
+      etiqueta: "Solo en tu plan",
+      porQueTitulo: "Por qué:",
       porQue:
-        "Lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas. Esta clase no está en YouTube.",
-      video: VIDEO_CARLOS_2027 ? { yt: VIDEO_CARLOS_2027, titulo: "Tu marca personal en 2027", etiqueta: "Clase · con Carlos" } : undefined,
-      soloEnTuPlan: true,
+        "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas. Esta clase no está en YouTube.",
+      hueco: !VIDEO_CARLOS_2027,
       imagen: "/plan/2027/carlos-marca-personal.jpg",
     },
     {
-      n: 3,
-      etiqueta: `Semana 3 · ${regla.casoEtiqueta ?? "Una chica que empezó donde tú"}`,
-      titulo: casoBase.titulo,
-      porQue: elegido.clase.porQue,
-      video: { yt: casoBase.yt, start: casoBase.start, titulo: casoBase.titulo, etiqueta: casoBase.etiqueta },
+      ...elegido.clase,
+      porQueTitulo: regla.casoEtiqueta ? `${regla.casoEtiqueta}:` : elegido.clase.porQueTitulo,
     },
-    {
-      n: 4,
-      etiqueta: `Semana 4 · ${claseExtra.etiqueta}`,
-      titulo: claseExtra.base.titulo,
-      porQue: claseExtra.porQue,
-      video: claseExtra.base,
-    },
+    { ...extra.base, porQueTitulo: `${extra.etiqueta}:`, porQue: extra.porQue },
   ];
 
   const codigo = (f.codigo || "").replace(/\D/g, "").slice(0, 6);
-  const msgRevision = `Hola Ari, ya vi mi plan 2027 y quiero que revisemos mi perfil${codigo ? ` (código ${codigo})` : ""}`;
+  const msgRevision = `Hola Ari, ya vi mi plan 2027 y quiero la revisión de mi perfil${codigo ? ` (código ${codigo})` : ""}`;
 
   return {
     token,
@@ -581,16 +526,16 @@ export function armarPlan2027(
     demo: opts.demo,
     huecos: opts.huecos,
     nombre: f.nombre || "",
-    cita,
-    citaEsSuya: !!texto,
+    h1: bp.h1,
     chips,
-    pasoInicio: d.inicio,
-    donde,
+    cita,
+    citaRespuesta,
+    pasoInicio: INICIO[kp],
     objetivo,
-    ruta: ruta(d.inicio, kc),
-    salida: SALIDA,
-    semanas,
-    otrosCasos: otrosCasos(elegido.k, edad),
+    niveles: niveles(ko),
+    videoNiveles: { yt: cuanto.yt, titulo: cuanto.titulo, etiqueta: "Clase · 9 min" },
+    ruta: ruta(INICIO[kp], kc),
+    clases,
     waRevision: `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msgRevision)}`,
     videoAri: VIDEO_ARI_2027,
     codigo,

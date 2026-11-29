@@ -1,11 +1,16 @@
-import type { Plan2027, Video2027 } from "./plan-2027";
+import { CSS_PLAN } from "./plantilla-css";
+import { CSS_EXTRA, JS_PLAN, esc } from "./render";
+import type { Plan2027 } from "./plan-2027";
 import { ETIQUETA_EJEMPLO } from "./plan-2027";
-import { esc } from "./render";
 
 /**
- * El HTML del plan 2027 (tablero F del lienzo, validado por Carlos el 27-11). Página sola, sin el
- * píxel de Meta ni banner de cookies: la URL lleva su token. Todo lo que viene de ella pasa por
- * `esc`. Los textos nuestros llevan **negrita** y [[cursiva en vino]].
+ * El plan 2027 con el MISMO diseño que la página del plan de producción (render.ts): su CSS, su
+ * cabecera, sus tarjetas de clase, su ruta y su guion. Lo que cambia es el contenido (Carlos, 29-11):
+ *   01 · Tu hoja de ruta entera: los 10 pasos de la mentoría, «estás aquí», su objetivo 2027 y cuánto
+ *        se paga de verdad en cada nivel (en vez de «Dónde estás» y «A dónde vas»);
+ *   02 · Tus primeros pasos: clases para tener claridad, para verlas antes de la llamada (sin semanas);
+ *   03 · Extra: la revisión de su perfil, en otro color, como un premio;
+ *   y «Para quién no es», como en producción.
  */
 
 function rico(s: string): string {
@@ -19,284 +24,248 @@ function seg(s: unknown): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-const WA_ICO =
-  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>';
-
-// Una clase de YouTube que se abre ahí mismo al pulsarla.
-function video(v: Video2027, extra = ""): string {
-  return `<button class="yt" type="button" data-yt="${esc(v.yt)}" data-start="${seg(v.start)}" aria-label="Ver: ${esc(v.titulo)}">
-      <img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="pl">${PLAY}</span>${extra}
-    </button>`;
+function mmss(s: number): string {
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-const CSS = `<style>
-*{box-sizing:border-box}
-:root{--n:#161616;--v:#831a36;--o:#e3b25e;--os:#fbf5ea;--g1:#2b2b2b;--g2:#4a4a4a;--g3:#5c5c5c;--l:#e4e4e4;--wa:#1f7a44}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--n);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.w{max-width:560px;margin:0 auto;padding:0 20px}
-.pv{position:relative;z-index:50;background:#fff3c4;color:#5a4300;font-size:12.5px;line-height:1.35;padding:8px 16px;text-align:center;border-bottom:1px solid #ecd98a}
-.pv a{color:inherit;font-weight:600}
-.pv .ej{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
-.pv .ej a{border:1px solid #d7bf5c;border-radius:999px;padding:3px 9px;text-decoration:none;font-weight:500;background:#fff8dc}
-.pv .ej a.on{background:#5a4300;color:#fff;border-color:#5a4300}
-.hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;color:#6b4e00;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.4}
-.hd{background:var(--n);color:#eee;padding:22px 0 26px}
-.logo{display:block;font-size:17px;font-weight:500;letter-spacing:-.02em;line-height:.95;color:#fff}
-.eb{display:block;margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--o)}
-h1{margin:10px 0 16px;font-size:clamp(32px,9vw,44px);line-height:.98;font-weight:500;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
-h1 em,h2 .it,.it{font-style:italic;font-weight:300;color:var(--o)}
-h2 .it{color:var(--v)}
-.va{position:relative;height:210px;border-radius:16px;overflow:hidden;background:#000}
-.va img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;opacity:.92}
-.va .vl{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;background:var(--n);color:#fff;border-radius:999px;padding:6px 10px}
-.va .hq{position:absolute;left:12px;right:12px;top:12px}
-.va .bp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--v);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.va iframe,.va video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.s{padding:30px 0;border-bottom:1px solid var(--l)}
-.lab{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--v);margin-bottom:12px}
-h2{margin:18px 0 10px;font-size:26px;line-height:1.05;font-weight:500;letter-spacing:-.03em;text-transform:uppercase}
-p{margin:0 0 12px;color:var(--g1)}
-p b{font-weight:600;color:var(--n)}
-.k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);margin:0 0 8px}
-blockquote{margin:0 0 14px;font-size:16.5px;line-height:1.45;font-style:italic;color:var(--g1);background:#f4f4f4;border-radius:12px;padding:14px 16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
-.chip{font-size:12px;font-weight:500;border:1px solid #d9d9d9;border-radius:999px;padding:6px 11px}
-.big{display:block;font-size:clamp(40px,12vw,52px);font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:4px}
-.big+.sub{display:block;font-size:15px;color:var(--g2);margin:6px 0 16px}
-.card{border:1px solid var(--l);border-radius:14px;overflow:hidden;margin:14px 0}
-.card .ct{padding:12px 14px}
-.card small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g3);margin-bottom:3px}
-.card h3{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.3}
-.card p{font-size:14px;margin:0;color:var(--g2)}
-.card.oro{border:1.5px solid var(--o);background:var(--os)}
-.yt{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
-.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
-.yt .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--v);color:#fff;display:flex;align-items:center;justify-content:center}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.yt:focus-visible{outline:2px solid var(--v);outline-offset:2px}
-.mont{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
-.mont img{width:100%;height:100%;object-fit:cover;object-position:70% 40%;display:block;opacity:.8}
-.mont .hq{position:absolute;left:10px;right:10px;bottom:10px}
-.pill{display:inline-block;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--n);background:var(--o);border-radius:999px;padding:2px 8px;margin-top:4px}
-ol.ruta{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.ruta details{border-radius:10px}
-.ruta summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:14.5px;color:var(--g1);border-radius:10px}
-.ruta summary::-webkit-details-marker{display:none}
-.ruta summary::after{content:"+";font-weight:300;font-size:18px;line-height:1;color:var(--g3)}
-.ruta details[open] summary::after{content:"–"}
-.ruta .aqui summary{background:var(--v);color:#fff;font-weight:600}
-.ruta .aqui summary::after{color:#fff}
-.ruta .tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;background:#fff;color:var(--v);border-radius:999px;padding:3px 8px;margin-left:auto}
-.ruta .oro{border:1.5px solid var(--o);background:var(--os)}
-.ruta .oro summary{font-weight:700}
-.ruta .oro small{display:block;font-size:12.5px;font-weight:400;color:var(--g3)}
-.ruta .sal{border-top:1px solid var(--l);border-radius:0;margin-top:4px}
-.ruta .sal summary{font-weight:600}
-.ruta .det{padding:4px 12px 14px}
-.ruta .det p{font-size:14px;color:var(--g2);margin:0 0 8px}
-.ruta .men{font-size:13px;color:var(--g3);margin:0 0 10px}
-.ruta .det .yt{border-radius:10px}
-.ruta .ct2{font-size:13px;font-weight:600;margin:8px 0 0}
-.sem .ct{display:flex;flex-direction:column;gap:2px}
-.casos{display:grid;gap:10px;margin-top:12px}
-.casos .card{margin:0}
-.fin{margin:26px 20px 30px;background:var(--n);color:#eee;border-radius:20px;padding:22px 20px}
-.fin .lab{color:var(--o)}
-.fin p.t{margin:0 0 10px;font-size:22px;line-height:1.1;font-weight:500;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
-.fin p{color:#c9c9c9;font-size:14.5px}
-.bwa{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;background:var(--wa);color:#fff;text-decoration:none;font-size:15px;font-weight:600;margin-top:14px}
-.bwa:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(min-width:600px){.fin{max-width:520px;margin:30px auto 36px}}
-footer{padding:22px 20px 40px;text-align:center;font-size:11.5px;line-height:1.8;color:#8a8a8a}
-footer a{color:inherit}
+function mayuscula(s: string): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+// Lo que la plantilla de producción no trae: el objetivo, la marca del paso 5, la revisión de
+// regalo, los huecos de la preview y la franja de la demostración.
+const CSS_2027 = `<style>
+.obj{margin:30px 0 8px;border:1px solid var(--line);padding:22px 22px 20px}
+.obj small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--vino);font-weight:500;margin-bottom:10px;text-transform:uppercase}
+.obj .cifra{display:block;font-size:clamp(30px,8vw,44px);line-height:1.02;letter-spacing:-.03em;font-weight:300;text-transform:uppercase}
+.obj .cifra+span{display:block;font-size:14.5px;color:var(--tx-2);margin-top:6px}
+.niv{margin:22px 0 0}
+.niv>small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--tx-3);font-weight:500;margin-bottom:8px;text-transform:uppercase}
+.niv .cap{align-items:flex-start}
+.niv .capn b{display:block;color:var(--tx);font-weight:500;margin-bottom:2px}
+.niv .fuente{font-size:12px;color:var(--tx-3) !important;margin:10px 0 0}
+.mptag{display:inline-flex;align-items:center;margin:0 0 10px;font-size:9.5px;letter-spacing:.14em;color:var(--tx);background:var(--oro);padding:5px 9px;font-weight:500;text-transform:uppercase}
+.st.aqui .stn{background:var(--vino);color:#fff;border-color:var(--vino)}
+.premio{background:var(--vino);color:#fff;padding:64px 0}
+.premio .lab{color:var(--oro)}
+.premio h2{color:#fff}
+.premio h2 .it{color:var(--oro)}
+.premio p{color:rgba(255,255,255,.86)}
+.premio p b{color:#fff}
+.premio .regalo{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font-size:10.5px;letter-spacing:.16em;color:var(--tx);background:var(--oro);padding:6px 10px;font-weight:500;text-transform:uppercase}
+.premio ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.premio li{display:flex;gap:10px;font-size:15.5px;color:rgba(255,255,255,.9)}
+.premio li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--oro)}
+.premio .cta-wrap{margin-top:26px}
+.hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;color:#6b4e00;padding:10px 12px;font-size:12.5px;line-height:1.4;margin:12px 0 0;text-transform:none;letter-spacing:0}
+.clf .hq{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;margin:0}
+.cl.hueco .clf{cursor:default}
+.cl.hueco .clf .play{display:none}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#161616;color:#fff;font-size:12px;text-align:center;padding:8px 12px;letter-spacing:.02em;line-height:1.5}
+.demo a{color:#fff;margin:0 6px}
+.demo a.on{color:var(--oro)}
 </style>`;
 
+// El guion de producción con cuatro cambios: la franja dice «Tu plan 2027»; el paso «hot» del mini
+// mapa es el 8 (pasarela y fotopose, en la numeración de 2027); la clase de Carlos, mientras se monta,
+// no abre reproductor; y el vídeo de los niveles avisa como «clase», no como «hoja de ruta».
+function jsPlan2027(): string {
+  const cambios: [string, string][] = [
+    ["'Plan personalizado · preparado para '", "'Tu plan 2027 · preparado para '"],
+    ["if(m===7)b.className='hot';if(m===ini&&m!==7)b.className='st1';", "if(m===8)b.className='hot';if(m===ini&&m!==8)b.className='st1';"],
+    ["function abre(){ embed(", "function abre(){ if(!c.dataset.yt)return; embed("],
+    ["embed(rv,rv.dataset.yt,s,'ruta')", "embed(rv,rv.dataset.yt,s,'clase')"],
+  ];
+  let js = JS_PLAN;
+  for (const [a, b] of cambios) {
+    if (!js.includes(a)) throw new Error(`render-2027: el guion de producción cambió (${a.slice(0, 40)}…)`);
+    js = js.replace(a, b);
+  }
+  return js;
+}
+
 export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number } = {}): string {
-  const nombre = p.nombre ? esc(p.nombre) : "";
+  const chips = p.chips
+    .map((c, k) => `<span class="chip" style="animation-delay:${(0.15 + k * 0.1).toFixed(2)}s">${esc(c)}</span>`)
+    .join("\n      ");
 
-  const barraDemo = p.demo
-    ? `<div class="pv"><b>Vista previa del plan 2027</b> · plan de demostración: no se guarda nada ni se avisa a nadie.${
-        opts.ejemplo
-          ? `<div class="ej">${ETIQUETA_EJEMPLO.map(
-              (t, k) => `<a href="/plan/demo?ejemplo=${k + 1}"${opts.ejemplo === k + 1 ? ' class="on"' : ""}>${esc(t)}</a>`,
-            ).join("")}</div>`
-          : ""
-      }</div>`
-    : "";
-
-  const videoAri = p.videoAri
-    ? `<div class="va" id="va" data-bunny="${esc(p.videoAri)}"><img src="/plan/2027/ari-backstage.jpg" alt="Arianny Rivas"><button class="bp" type="button" aria-label="Ver el vídeo de Ari">${PLAY}</button><span class="vl">Ari te explica tu plan · 1 min</span></div>`
-    : p.huecos
-      ? `<div class="va"><img src="/plan/2027/ari-backstage.jpg" alt="Arianny Rivas"><span class="hq"><b>Hueco:</b> aquí va el vídeo de Ari explicando el plan (30-60 s). Todavía no está grabado.</span><span class="vl">Ari te explica tu plan · 1 min</span></div>`
-      : "";
-
-  const cita = p.cita
-    ? `<p class="k">${p.citaEsSuya ? "Esto es lo que me contaste" : "Esto me lo contaste tú"}</p>
-    <blockquote>«${esc(p.cita)}»</blockquote>`
-    : "";
-
-  const chips = p.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("");
+  const niveles = p.niveles
+    .map(
+      (n) =>
+        `<li><button class="cap" data-start="${seg(n.s)}"><span class="capt">${mmss(seg(n.s))}</span><span class="capn"><b>${esc(n.nombre)}</b>${esc(n.cifras)}${n.suyo ? "<em>Por aquí va tu objetivo</em>" : ""}</span></button></li>`,
+    )
+    .join("\n        ");
 
   const ruta = p.ruta
     .map((st) => {
-      const cls = [st.aqui ? "aqui" : "", st.destacado && !st.aqui ? "oro" : ""].filter(Boolean).join(" ");
-      const sub = st.destacado ? `<small>Donde las marcas empiezan a pagarte más</small>` : "";
-      const tag = st.aqui ? `<span class="tag">ESTÁS AQUÍ</span>` : "";
-      const clase = st.clase
-        ? `<p class="ct2">Una clase abierta de este paso:</p>${video({ yt: st.clase.yt, start: st.clase.start, titulo: st.clase.texto, etiqueta: "" })}<p class="men" style="margin-top:6px">${esc(st.clase.texto)}</p>`
+      const cls = ["st", st.aqui ? "aqui" : "", st.entraTodoElMundo ? "you" : "", st.final ? "final" : ""].filter(Boolean).join(" ");
+      const tags =
+        (st.aqui ? `<span class="starttag">Estás aquí</span> ` : "") +
+        (st.destacado ? `<span class="mptag">Donde las marcas empiezan a pagarte más</span> ` : "") +
+        (st.entraTodoElMundo ? `<span class="youtag">Por aquí entra casi todo el mundo</span>` : "") +
+        (st.final ? `<span class="starttag">La salida</span>` : "");
+      const chip = st.clase
+        ? `<button class="cchip" data-yt="${esc(st.clase.yt)}" data-start="${seg(st.clase.start)}" data-t="${esc(st.clase.texto)}">${esc(st.clase.texto)}</button>`
         : "";
-      return `<li><details class="${cls}"${st.aqui ? " open" : ""}><summary><span>${st.n} · ${esc(st.nombre)}${st.aqui ? "" : sub}</span>${tag}</summary>
-        <div class="det">${st.aqui && st.destacado ? `<p><b>Donde las marcas empiezan a pagarte más.</b></p>` : ""}<p>${rico(st.porQue)}</p>${st.mentora ? `<p class="men">${rico(st.mentora)}</p>` : ""}${clase}</div></details></li>`;
+      return `<div class="${cls}" data-big="${esc(st.n)}"><span class="stn">${esc(st.n)}</span>
+        ${tags}
+        <h3>${esc(st.nombre)}</h3>
+        <p class="stwhy">${rico(st.porQue)}</p>
+        <div class="strow">${st.mentora ? `<span class="mchip">${rico(st.mentora)}</span>` : ""}${chip}</div>${chip ? '\n        <div class="stplayer"><div class="clf"></div></div>' : ""}
+      </div>`;
     })
     .join("\n      ");
 
-  const salida = `<li><details class="sal"><summary><span>Salida: representación con AR Agency</span></summary>
-        <div class="det"><p>${rico(p.salida.porQue)}</p>${video({ yt: p.salida.clase.yt, titulo: p.salida.clase.texto, etiqueta: "" })}<p class="men" style="margin-top:6px">${esc(p.salida.clase.texto)}</p></div></details></li>`;
-
-  const semanas = p.semanas
-    .map((s) => {
-      const media = s.video
-        ? video(s.video)
-        : `<div class="mont"><img src="${esc(s.imagen || "")}" alt="Carlos explica marca personal">${
-            p.huecos
-              ? `<span class="hq"><b>Hueco:</b> vídeo en montaje, con los puntos clave de las clases de marca personal.</span>`
-              : ""
-          }</div>`;
-      return `<div class="card sem${s.soloEnTuPlan ? " oro" : ""}">${media}<div class="ct"><small>${esc(s.etiqueta)}</small><h3>${esc(s.titulo)}</h3>${
-        s.soloEnTuPlan ? `<span class="pill">SOLO EN TU PLAN</span>` : ""
-      }<p>${rico(s.porQue)}</p></div></div>`;
+  const clases = p.clases
+    .map((c, k) => {
+      const hueco = !!c.hueco;
+      const img = hueco
+        ? `<img src="${esc(c.imagen || "")}" alt="" loading="lazy" style="object-position:70% 40%">`
+        : `<img src="https://i.ytimg.com/vi/${esc(c.yt)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.onerror()" onerror="this.onerror=this.onload=null;this.src=this.src.replace('maxresdefault','sddefault')">`;
+      const marca = hueco && p.huecos ? `<span class="hq"><b>Hueco:</b> vídeo en montaje, con los puntos clave de las clases de marca personal.</span>` : "";
+      return `<article class="cl${hueco ? " hueco" : ""}" data-cl="${k}" data-yt="${hueco ? "" : esc(c.yt)}" data-start="${seg(c.start)}">
+        <div class="clf">${img}<div class="play" aria-hidden="true"></div><span class="dur">${esc(c.etiqueta)}</span>${marca}</div>
+        <div class="clb"><span class="tag2">Clase ${k + 1}</span><h3>${esc(c.titulo)}</h3><button class="vw" aria-label="Marcar como vista">✓</button></div>
+        <p class="clwhy"><b>${esc(c.porQueTitulo)}</b> ${esc(c.porQue)}</p>
+      </article>`;
     })
-    .join("\n    ");
-
-  const casos = p.otrosCasos
-    .map(
-      (c) =>
-        `<div class="card">${video(c.video)}<div class="ct"><small>${esc(c.video.etiqueta)}</small><h3>${esc(c.nombre)}</h3><p>${esc(c.linea)}</p></div></div>`,
-    )
     .join("\n      ");
-  const ali = p.huecos
-    ? `<div class="hq"><b>Hueco · caso en directo:</b> Ali. Falta confirmar sus datos y su permiso de imagen.</div>`
-    : "";
 
-  const datosJS = JSON.stringify({ t: p.token, previa: p.previa || p.demo }).replace(/</g, "\\u003c");
+  const ini = p.ruta.find((s) => s.aqui);
+  const demo = p.demo
+    ? `<div class="demo">Vista previa del plan 2027 · demostración: no se guarda nada ni se avisa a nadie.${
+        opts.ejemplo
+          ? `<br>${ETIQUETA_EJEMPLO.map((t, k) => `<a href="/plan/demo?ejemplo=${k + 1}"${opts.ejemplo === k + 1 ? ' class="on"' : ""}>${esc(t)}</a>`).join(" · ")}`
+          : ""
+      }</div>`
+    : p.previa
+      ? '<div class="previa">Vista previa de la setter · no cuenta como abierto</div>'
+      : "";
+
+  const datosJS = JSON.stringify({ t: p.token, nombre: p.nombre, previa: p.previa || p.demo, cierre: "", nclases: p.clases.length }).replace(
+    /</g,
+    "\\u003c",
+  );
 
   return `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${nombre ? `El plan 2027 de ${nombre}` : "Tu plan 2027"} · AR Academy</title>
+<title>${p.nombre ? `El plan 2027 de ${esc(p.nombre)}` : "Tu plan 2027"} · AR Academy</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#161616">
+<meta name="theme-color" content="#831A36">
 <meta property="og:title" content="Tu plan 2027 · AR Academy">
 <meta property="og:description" content="Preparado con lo que me contaste. Léelo con calma.">
+<meta property="og:image" content="https://www.ariannyrivasacademy.com/plan/og-plan-10-junto.jpg">
 <link rel="icon" href="/plan/icono-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/plan/icono-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..500&display=swap" rel="stylesheet">
-${CSS}
+<link rel="stylesheet" href="https://use.typekit.net/cbv1cvv.css">
+${CSS_PLAN}
+${CSS_EXTRA}
+${CSS_2027}
 </head>
 <body>
-${barraDemo}
-<header class="hd"><div class="w">
-  <span class="logo">AR<br>Academy</span>
-  <span class="eb">Preparado con lo que me contaste</span>
-  <h1>${nombre ? `El plan 2027 de <em>${nombre}.</em>` : `Tu plan <em>2027.</em>`}</h1>
-  ${videoAri}
-</div></header>
-
-<section class="s"><div class="w">
-  <span class="lab">01 · Dónde estás</span>
-  ${cita}
-  <div class="chips">${chips}</div>
-  <h2>${esc(p.donde.titulo[0])} <span class="it">${esc(p.donde.titulo[1])}</span></h2>
-  ${p.donde.parrafos.map((x) => `<p>${rico(x)}</p>`).join("\n  ")}
-</div></section>
-
-<section class="s"><div class="w">
-  <span class="lab">02 · A dónde vas</span>
-  <span class="big">${esc(p.objetivo.cifra)}</span><span class="sub">${esc(p.objetivo.linea)}</span>
-  ${p.objetivo.parrafos.map((x) => `<p>${rico(x)}</p>`).join("\n  ")}
-  <div class="card">${video(p.objetivo.clase)}<div class="ct"><small>${esc(p.objetivo.clase.etiqueta)}</small><h3>${esc(p.objetivo.clase.titulo)}</h3><p>${esc(p.objetivo.clase.porQue)}</p></div></div>
-  <p>${rico(p.objetivo.salida)}</p>
-</div></section>
-
-<section class="s"><div class="w">
-  <span class="lab">03 · Tu hoja de ruta</span>
-  <p>Así trabajamos con las alumnas de la formación. Cada paso existe porque el anterior lo hizo posible. Toca cada paso para ver de qué va, con quién se hace y una clase abierta.</p>
-  <ol class="ruta">
-      ${ruta}
-      ${salida}
-  </ol>
-</div></section>
-
-<section class="s"><div class="w">
-  <span class="lab">04 · Tus primeros pasos</span>
-  <p>Míralos antes de que acabe el año, para empezar 2027 con el pie derecho. Uno por semana.</p>
-  ${semanas}
-</div></section>
-
-<section class="s"><div class="w">
-  <span class="lab">05 · Ellas empezaron donde tú</span>
-  <p>Chicas que estaban donde estás tú, contado por ellas.</p>
-  <div class="casos">
-      ${casos}
-      ${ali}
+<div class="rp"><i id="rp"></i></div>
+<div class="tickbar"><div class="tickrow" id="tick"></div></div>
+<header>
+  <div class="halo"></div>
+  <div class="wrap">
+    <span class="lab">Tu plan 2027 · preparado para ti · léelo con calma</span>
+    <h1 id="h1">${p.nombre ? esc(p.nombre) + ", " + esc(p.h1[0]) : esc(mayuscula(p.h1[0]))} <span class="it">${esc(p.h1[1])}</span></h1>
+    <div class="chips">
+      ${chips}
+    </div>${
+      p.cita
+        ? `
+    <div class="said">
+      <small>Esto me lo contaste tú</small>
+      <p>«${esc(p.cita)}»</p>
+      <p class="saidr">${rico(p.citaRespuesta)}</p>
+    </div>`
+        : ""
+    }${
+      p.huecos && !p.videoAri
+        ? `
+    <span class="hq"><b>Hueco:</b> aquí va el vídeo de Ari explicando el plan (30-60 s). Todavía no está grabado.</span>`
+        : ""
+    }
   </div>
-</div></section>
-
-<div class="fin">
-  <span class="lab">06 · Tu siguiente paso</span>
-  <p class="t">¿Miramos tu perfil juntas?</p>
-  <p>Una llamada de 10-15 minutos, gratis: tu foto, tu bio, tus fotos y para qué trabajos encajas.</p>
-  <a class="bwa" href="${esc(p.waRevision)}" target="_blank" rel="noopener" id="rev">${WA_ICO}Pedir mi revisión por WhatsApp</a>
-</div>
-
-<section class="s" style="border-bottom:0"><div class="w">
-  <span class="lab">Para quién no es</span>
-  <p>Si lo que buscas es hacerte famosa rápido y sin trabajar, este no es tu sitio y prefiero decírtelo ya.</p>
-  <p><b>Aquí no filtramos por altura ni por talla. Filtramos por compromiso.</b> Es lo único que no puedo poner yo por ti.</p>
-</div></section>
-
+</header>
+<section class="top-line">
+  <div class="wrap">
+    <span class="lab">01 · Tu hoja de ruta entera</span>
+    <h2>Los mismos pasos con los que trabajamos <span class="it">con las alumnas de mi mentoría.</span></h2>
+    <p>No es un temario. Es la secuencia que siguen mis alumnas, en este orden, y cada paso existe porque el anterior lo hizo posible. Te marco dónde estás tú.</p>
+    <div class="mini" id="mini" aria-label="Los 10 pasos del camino"></div>
+    <div class="minicap"><span><b>Paso ${p.pasoInicio}</b> · estás aquí${ini ? ` (${esc(ini.nombre.toLowerCase())})` : ""}</span><span><b>Paso 8</b> · por aquí entra casi todo el mundo</span></div>
+    ${
+      p.objetivo.cifra
+        ? `<div class="obj"><small>Tu objetivo 2027</small><span class="cifra">${esc(p.objetivo.cifra)}</span><span>${esc(p.objetivo.linea)}</span></div>`
+        : ""
+    }
+    ${p.objetivo.parrafos.map((x) => `<p>${rico(x)}</p>`).join("\n    ")}
+    <div class="niv">
+      <small>Cuánto se paga de verdad en cada nivel</small>
+      <div class="rv" id="rv">
+        <div class="clf" data-yt="${esc(p.videoNiveles.yt)}"><img src="https://i.ytimg.com/vi/${esc(p.videoNiveles.yt)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.onerror()" onerror="this.onerror=this.onload=null;this.src=this.src.replace('maxresdefault','sddefault')"><div class="play" aria-hidden="true"></div></div>
+        <div class="rvt"><small>Te lo cuento en esta clase · toca un nivel y empieza ahí</small><h3>${esc(p.videoNiveles.titulo)}</h3></div>
+      </div>
+      <div class="caps"><ol>
+        ${niveles}
+      </ol></div>
+      <p class="fuente">Las dos primeras cifras son las que cuento en el vídeo. La tercera sale de los briefs reales de castings que nos llegan a la agencia. Cambian según la marca, el uso de la imagen y el país.</p>
+    </div>
+    <div class="route" id="route">
+      <div class="rline"><i id="rl"></i></div>
+      ${ruta}
+    </div>
+  </div>
+</section>
+<section class="top-line" id="clases">
+  <div class="wrap">
+    <span class="lab">02 · Tus primeros pasos</span>
+    <h2>Para que tengas claridad. <span class="it">Antes de nuestra llamada.</span></h2>
+    <p>Clases pensadas para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer. Míralas antes de nuestra llamada: así, cuando hablemos, ya sabes de qué va cada cosa.</p>
+    <div class="prog"><span>Has visto <b id="pc">0 de ${p.clases.length}</b></span><span class="mbar"><i id="pb"></i></span></div>
+    <div class="cls">
+      ${clases}
+    </div>
+  </div>
+</section>
+<section class="premio" id="revision">
+  <div class="wrap">
+    <span class="lab">03 · Extra · solo para ti</span>
+    <span class="regalo">De regalo</span>
+    <h2>La revisión <span class="it">de tu perfil.</span></h2>
+    <p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos <b>qué cambiaríamos y por qué</b>, para que puedas trabajar con marcas según tus objetivos.</p>
+    <ul>
+      <li>Tu foto de perfil y tu bio</li>
+      <li>Tus fotos: cuáles le sirven a una marca y cuáles no</li>
+      <li>Para qué trabajos encajas, según lo que me contaste</li>
+    </ul>
+    <div class="cta-wrap">
+      <a class="pillbtn big full btnwa" id="revbtn" href="${esc(p.waRevision)}" target="_blank" rel="noopener">Pedir la revisión de mi perfil por WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section class="top-line">
+  <div class="wrap">
+    <span class="lab">Para quién no es</span>
+    <h2>Esto no es <span class="it">para todas.</span></h2>
+    <p>Si lo que buscas es hacerte famosa rápido y sin trabajar, este no es tu sitio y prefiero decírtelo ya.</p>
+    <p><b>Aquí no filtramos por altura ni por talla. Filtramos por compromiso.</b> Es lo único que no puedo poner yo por ti.</p>
+  </div>
+</section>
 <footer>
   AR Academy · la academia sin estereotipos<br>
   Página privada · solo tuya · no aparece en buscadores<br>
   <a href="/plan#legal">Privacidad</a> · <a href="/plan#legal">Aviso legal</a> · <a href="/plan#legal">Cookies</a>
 </footer>
+${demo}
 <script>window.__PLAN=${datosJS};</script>
-<script>(function(){
-var P=window.__PLAN||{};
-function avisa(ev,yt){
-  if(P.previa||!P.t)return;
-  var body=JSON.stringify({t:P.t,ev:ev,yt:yt||''});
-  try{ if(navigator.sendBeacon){navigator.sendBeacon('/api/plan/evento',new Blob([body],{type:'application/json'}));return} }catch(e){}
-  try{ fetch('/api/plan/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}) }catch(e){}
-}
-setTimeout(function(){ if(document.visibilityState!=='hidden') avisa('abierto'); },2500);
-document.querySelectorAll('.yt').forEach(function(b){
-  b.addEventListener('click',function(){
-    if(b.querySelector('iframe'))return;
-    var f=document.createElement('iframe'), s=Math.floor(+b.dataset.start||0);
-    /* La página no manda «de dónde vienes» (no-referrer), pero el reproductor de YouTube lo exige
-       («Error 153»): al iframe solo le llega el dominio, nunca la URL con el token. */
-    f.referrerPolicy='strict-origin-when-cross-origin';
-    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1'+(s>0?'&start='+s:'');
-    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title='Clase';
-    b.appendChild(f); avisa('clase',b.dataset.yt);
-  });
-});
-var va=document.getElementById('va');
-if(va&&va.dataset.bunny){
-  va.querySelector('.bp').addEventListener('click',function(){
-    var v=document.createElement('video'); v.controls=true; v.autoplay=true; v.playsInline=true;
-    v.src='https://vz-171fc963-c2a.b-cdn.net/'+va.dataset.bunny+'/play_720p.mp4';
-    va.appendChild(v); avisa('clase','ari-2027');
-  });
-}
-})();</script>
+<script>${jsPlan2027()}</script>
 </body>
 </html>`;
 }
