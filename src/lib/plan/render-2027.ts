@@ -84,7 +84,52 @@ function jsPlan2027(): string {
   return js;
 }
 
-export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number; limpio?: boolean } = {}): string {
+// Vistas para las capturas de la cabecera de /plan (solo con /plan/demo?captura=1&vista=…): cada una
+// deja en una pantalla de móvil una parte del plan de verdad, compactada.
+const CSS_VISTA: Record<"hoja" | "pasos" | "niveles", string> = {
+  hoja: `<style>
+header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
+#ruta{padding:22px 0 10px}
+#ruta h2,#ruta .wrap>p,#ruta .mini,#ruta .minicap,#ruta .niv{display:none!important}
+#ruta .obj{margin:4px 0 16px;padding:14px 18px}
+#ruta .obj .cifra{font-size:30px}
+.route{margin-top:4px;padding-left:44px}
+.rline{left:16px}
+.st{padding:0 0 13px!important;opacity:1!important;transform:none!important}
+.st::before{display:none!important}
+.st .stwhy,.st .strow,.st .stplayer{display:none!important}
+.stn{left:-44px;width:32px;height:32px;font-size:10px}
+.st h3{font-size:16px;margin:0;line-height:32px}
+.st .starttag{margin:0 8px 0 0;font-size:8.5px;padding:3px 7px;float:right;position:relative;top:7px}
+.st.final .starttag,.st .youtag{display:none!important}
+.st.you .stn{background:#fff;color:var(--tx-2);border-color:var(--line-2)}
+.st.mp{display:flex;flex-direction:column;align-items:flex-start}
+.st.mp h3{order:1;font-weight:500}
+.st.mp .mptag{order:2;margin:-3px 0 0;font-size:8.5px;padding:3px 7px}
+.st.mp .stn{background:var(--oro);border-color:var(--oro);color:var(--tx)}
+</style>`,
+  pasos: `<style>
+header,#ruta,#revision,#paraquien,footer,.rp{display:none!important}
+#clases{padding:22px 0 10px}
+#clases h2,#clases .wrap>p,#clases .prog{display:none!important}
+.cls{gap:12px}
+.cl{opacity:1!important;transform:none!important}
+.cl .clwhy{display:none}
+.clb{padding:10px 12px}
+.clb h3{font-size:14px}
+</style>`,
+  niveles: `<style>
+header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
+#ruta{padding:22px 0 10px}
+#ruta h2,#ruta .wrap>p,#ruta .mini,#ruta .minicap,#ruta .obj,.route{display:none!important}
+#ruta .niv{margin-top:0}
+</style>`,
+};
+
+export function renderPlan2027(
+  p: Plan2027,
+  opts: { ejemplo?: number; limpio?: boolean; vista?: "hoja" | "pasos" | "niveles" } = {},
+): string {
   const chips = p.chips
     .map((c, k) => `<span class="chip" style="animation-delay:${(0.15 + k * 0.1).toFixed(2)}s">${esc(c)}</span>`)
     .join("\n      ");
@@ -98,7 +143,7 @@ export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number; limpio?: b
 
   const ruta = p.ruta
     .map((st) => {
-      const cls = ["st", st.aqui ? "aqui" : "", st.entraTodoElMundo ? "you" : "", st.final ? "final" : ""].filter(Boolean).join(" ");
+      const cls = ["st", st.aqui ? "aqui" : "", st.destacado ? "mp" : "", st.entraTodoElMundo ? "you" : "", st.final ? "final" : ""].filter(Boolean).join(" ");
       const tags =
         (st.aqui ? `<span class="starttag">Estás aquí</span> ` : "") +
         (st.destacado ? `<span class="mptag">Donde las marcas empiezan a pagarte más</span> ` : "") +
@@ -168,6 +213,7 @@ export function renderPlan2027(p: Plan2027, opts: { ejemplo?: number; limpio?: b
 ${CSS_PLAN}
 ${CSS_EXTRA}
 ${CSS_2027}
+${opts.vista ? CSS_VISTA[opts.vista] : ""}
 </head>
 <body>
 <div class="rp"><i id="rp"></i></div>
@@ -196,7 +242,7 @@ ${CSS_2027}
     }
   </div>
 </header>
-<section class="top-line">
+<section class="top-line" id="ruta">
   <div class="wrap">
     <span class="lab">01 · Tu hoja de ruta entera</span>
     <h2>Los mismos pasos con los que trabajamos <span class="it">con las alumnas de mi mentoría.</span></h2>
@@ -253,7 +299,7 @@ ${CSS_2027}
     </div>
   </div>
 </section>
-<section class="top-line">
+<section class="top-line" id="paraquien">
   <div class="wrap">
     <span class="lab">Para quién no es</span>
     <h2>Esto no es <span class="it">para todas.</span></h2>

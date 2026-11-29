@@ -700,56 +700,41 @@ h1 .it{color:#831A36}
 <style>
 /* ══ Plan 2027 (rama plan-2027, 2026-11-29) ══════════════════════════════════
    Solo lo nuevo; el resto de la página es la publicada. */
-/* Arriba del todo, lo que reciben (como Francisco Doglio): las tres tarjetas del plan.
-   En móvil, compactas (unos 225 px de alto) para que titular y botón quepan en la primera pantalla. */
-.pmtop{display:flex;justify-content:center;margin:14px 0 6px}
-.pm{position:relative;width:350px;max-width:100%;height:262px;margin:0 auto}
-.pm *{border-radius:0}
-.pm-c{position:absolute;box-sizing:border-box;background:#fff;color:#161616;border:1px solid rgba(22,22,22,.1);display:flex;flex-direction:column;text-align:left;font-family:var(--sans);text-transform:none;letter-spacing:0}
-.pm-c .t{font-size:8.5px;font-weight:500;letter-spacing:.14em;color:#831A36;text-transform:uppercase}
-.pm-l{left:0;top:34px;width:148px;height:196px;padding:12px;transform:rotate(-7deg);gap:7px;box-shadow:0 16px 38px rgba(22,22,22,.22)}
-.pm-l span{font-size:9.5px;color:#4a4a4a}
-.pm-l .on{font-weight:500;color:#fff;background:#831A36;padding:3px 6px}
-.pm-l .mas{color:#868686}
-.pm-r{right:0;top:34px;width:148px;height:196px;padding:12px;transform:rotate(7deg);gap:6px;box-shadow:0 16px 38px rgba(22,22,22,.22)}
-.pm-r .th{position:relative;height:58px;overflow:hidden;background:#161616}
-.pm-r .th img{width:100%;height:100%;object-fit:cover;display:block}
-.pm-r .th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50% !important;background:#831A36;display:flex;align-items:center;justify-content:center}
-.pm-r b{font-size:9px;font-weight:500;line-height:1.2}
-.pm-cc{left:50%;top:0;width:196px;min-height:244px;transform:translateX(-50%);padding:16px;gap:10px;box-shadow:0 24px 56px rgba(22,22,22,.30)}
-.pm-cc .h{font-size:14.5px;font-weight:300;letter-spacing:-.03em;line-height:1;text-transform:uppercase;white-space:nowrap}
-.pm-cc .h em{font-style:italic;color:#831A36}
-.pm-cc .rg{display:flex;align-items:center;gap:10px}
-.pm-cc .rg small{display:block;font-size:9.5px;color:#5c5c5c}
-.pm-cc .rg strong{font-size:14px;font-weight:500}
-.pm-cc .ln{border-top:1px solid #e4e4e4;padding-top:8px;display:flex;flex-direction:column;gap:3px}
-.pm-cc .ln small{font-size:9.5px;color:#5c5c5c}
-.pm-cc .ln strong{font-size:11.5px;font-weight:500;line-height:1.25}
-.pm{transform:scale(.86);transform-origin:top center;margin-bottom:-37px}
-@media(max-width:369px){.pm{transform:scale(.8);margin-bottom:-52px}}
-@media(min-width:768px){.pmtop{margin:26px 0 18px}.pm{transform:scale(1.05);margin-bottom:13px}}
-/* Esto es lo que te llega: cada parte con su imagen real del plan (capturas del plan de ejemplo,
-   /plan/demo?ejemplo=1&captura=1, sin datos de nadie). En móvil, la imagen encima; en ordenador, al lado. */
-.llega{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.llega li{border:1px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:left}
-.llega .tel{margin:0;flex:none;width:210px;background:#161616;border:7px solid #161616;border-radius:28px !important;overflow:hidden;box-shadow:0 18px 40px rgba(22,22,22,.18);position:relative}
-.llega .tel::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:56px;height:14px;background:#161616;border-radius:10px !important;z-index:2}
-.llega .tel img{display:block;width:100%;height:auto;border-radius:21px !important}
-.llega .txt{width:100%}
+/* Arriba del todo, lo que reciben (como Francisco Doglio): tres capturas REALES del plan de ejemplo
+   (/plan/demo?ejemplo=1&captura=1&vista=hoja|pasos|niveles), en marcos de móvil y en abanico. En el
+   centro, la hoja de ruta con su objetivo; detrás, los primeros pasos y cuánto se paga por nivel. */
+.fan{position:relative;height:286px;max-width:360px;margin:10px auto 8px}
+.fan-brillo{position:absolute;left:50%;top:52%;width:330px;height:250px;transform:translate(-50%,-50%);border-radius:50% !important;
+  background:radial-gradient(closest-side,rgba(131,26,54,.22),rgba(227,178,94,.16) 58%,rgba(227,178,94,0) 100%);filter:blur(16px);z-index:0}
+.ph{position:absolute;margin:0;background:#161616;border:5px solid #161616;border-radius:22px !important;overflow:hidden;
+  box-shadow:0 24px 48px rgba(22,22,22,.30),0 6px 14px rgba(22,22,22,.18)}
+.ph img{display:block;width:100%;height:auto;border-radius:17px !important}
+.ph::after{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:34%;height:8px;background:#161616;border-radius:8px !important}
+.ph-c{z-index:3;left:50%;top:4px;width:126px;transform:translateX(-50%)}
+.ph-l{z-index:1;left:calc(50% - 148px);top:34px;width:104px;transform:rotate(-8deg)}
+.ph-r{z-index:1;left:calc(50% + 44px);top:34px;width:104px;transform:rotate(8deg)}
+@media(max-width:359px){.fan{transform:scale(.9);transform-origin:top center;margin-bottom:-22px}}
+@media(min-width:768px){
+  .fan{height:308px;max-width:520px;margin:14px auto 6px}
+  .fan-brillo{width:480px;height:300px}
+  .ph{border-width:6px;border-radius:24px !important}
+  .ph img{border-radius:18px !important}
+  .ph-c{width:136px}
+  .ph-l{left:calc(50% - 178px);top:36px;width:116px}
+  .ph-r{left:calc(50% + 62px);top:36px;width:116px}
+}
+/* Esto es lo que te llega: tres tarjetas de texto; la tercera, de regalo y en vino. */
+.llega{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.llega li{border:1px solid var(--line);padding:22px 24px;text-align:left}
 .llega .num{display:block;font-size:12px;font-weight:500;letter-spacing:.12em;color:#831A36;margin:0 0 6px}
 .llega h3{margin:0 0 8px;font-size:21px;font-weight:300;letter-spacing:-.02em;line-height:1.2;text-transform:uppercase}
 .llega p{margin:0 !important;font-size:15.5px}
 .llega li.extra{background:#831A36;border-color:#831A36;color:#fff}
-.llega li.extra .tel{border-color:#161616;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.llega li.extra h3{color:#fff}
 .llega li.extra .num{color:#E3B25E}
+.llega li.extra h3{color:#fff}
 .llega li.extra p{color:rgba(255,255,255,.86) !important}
 .llega .regalo{display:inline-block;margin:0 0 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:#E3B25E;color:#161616;padding:5px 9px;font-weight:500}
-@media(min-width:768px){
-  .llega li{flex-direction:row;align-items:center;gap:36px;padding:28px 34px}
-  .llega .tel{width:200px}
-  .llega h3{font-size:24px}
-}
+@media(min-width:768px){.llega li{padding:26px 30px}.llega h3{font-size:24px}}
 /* La preview: franja y huecos, solo fuera del dominio de verdad */
 .pv2027,.hq{display:none}
 html.preview .pv2027{display:block;position:relative;z-index:99;background:#fff3c4;color:#5a4300;font-size:12.5px;line-height:1.4;padding:8px 14px;text-align:center;border-bottom:1px solid #ecd98a}
@@ -771,20 +756,14 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
 <header>
   <div class="halo"></div>
   <div class="wrap">
-    <div class="pmtop" role="img" aria-label="Así es tu plan 2027: tu hoja de ruta de 10 pasos, dónde estás, tu objetivo y tus primeras clases">
-      <div class="pm" aria-hidden="true">
-          <div class="pm-c pm-l"><span class="t">Tu hoja de ruta · 10 pasos</span><span>1 · Mentalidad</span><span>2 · La base de todo</span><span>3 · Organización</span><span>4 · Imagen y estilismo</span><span class="on">5 · Marca personal</span><span>6 · Oratoria</span><span class="mas">… y AR Agency</span></div>
-          <div class="pm-c pm-r"><span class="t">Tus primeras clases</span>
-            <div class="th"><img src="/plan/2027/carlos-marca-personal.jpg" alt="" style="object-position:70% 40%"><i><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></div><b>Tu marca personal en 2027 · con Carlos</b>
-            <div class="th"><img src="/plan/2027/ari-mykonos.jpg" alt=""><i><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></div><b>Cómo posar para marcas · con Ari</b></div>
-          <div class="pm-c pm-cc"><span class="t">Tu plan 2027</span><span class="h">Se acabó <em>adivinar.</em></span>
-            <div class="rg"><svg width="52" height="52" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="#eeeeee" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#831A36" stroke-width="6" stroke-dasharray="15 151" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="12" font-weight="600" fill="#161616">1/10</text></svg><div><small>Estás aquí</small><strong>Mentalidad</strong></div></div>
-            <div class="ln"><small>Tu objetivo 2027</small><strong>1.000-2.000 € al mes</strong></div>
-            <div class="ln"><small>Lo que más te frena</small><strong>No sabes por dónde empezar</strong></div></div>
-        </div>
+    <div class="fan" role="img" aria-label="Así es tu plan 2027: tu hoja de ruta con tu objetivo, tus primeros pasos y cuánto se paga en cada nivel">
+      <div class="fan-brillo" aria-hidden="true"></div>
+      <figure class="ph ph-l" aria-hidden="true"><img src="/plan/2027/cabecera-pasos.webp" alt="" width="440" height="953" decoding="async"></figure>
+      <figure class="ph ph-r" aria-hidden="true"><img src="/plan/2027/cabecera-niveles.webp" alt="" width="440" height="953" decoding="async"></figure>
+      <figure class="ph ph-c" aria-hidden="true"><img src="/plan/2027/cabecera-hoja.webp" alt="" width="440" height="953" decoding="async" fetchpriority="high"></figure>
     </div>
     <h1 id="h1">Recibe gratis tu plan 2027 <span class="it">para construir tu marca personal y que las marcas te paguen por tu imagen.</span></h1>
-    <p class="lede">El mismo plan con el que trabajamos con las alumnas de mi formación de más de 2.000 €: tu hoja de ruta entera, dónde estás tú en ella y tus primeros pasos para empezar el año con el pie derecho.</p>
+    <p class="lede">El mismo plan que hacemos con las alumnas de mi formación de más de 2.000 €: tu hoja de ruta y tus primeros pasos para empezar el 2027 con todo.</p>
     <div class="vsl">
       <div class="vslcta">
         <a class="pillbtn solid big" href="#quiz">Quiero mi plan 2027</a>
@@ -827,12 +806,9 @@ html.preview .hq{display:block;border:1.5px dashed #c79a2b;background:#fff8e6;co
     <span class="lab">Tu plan 2027</span>
     <h2>Esto es lo que <span class="it">te llega.</span></h2>
     <ol class="llega">
-      <li><figure class="tel"><img src="/plan/2027/llega-hoja-de-ruta.webp" alt="Tu hoja de ruta en el plan 2027: dónde estás, tu objetivo y cuánto se paga en cada nivel" width="480" height="928" loading="lazy" decoding="async"></figure>
-        <div class="txt"><span class="num">01</span><h3>Tu hoja de ruta entera</h3><p>Los mismos pasos con los que trabajamos con las alumnas de mi mentoría, y dónde estás tú. Con tu objetivo para 2027 y cuánto se paga de verdad en cada nivel.</p></div></li>
-      <li><figure class="tel"><img src="/plan/2027/llega-primeros-pasos.webp" alt="Tus primeros pasos: las clases de tu plan 2027, con la de Carlos sobre marca personal" width="480" height="928" loading="lazy" decoding="async"></figure>
-        <div class="txt"><span class="num">02</span><h3>Tus primeros pasos</h3><p>Clases pensadas para que tengas claridad para crear tu marca personal, sepas qué tienes que hacer y empieces a aplicarlo desde el primer día.</p></div></li>
-      <li class="extra"><figure class="tel"><img src="/plan/2027/llega-revision.webp" alt="La revisión de tu perfil, de regalo en tu plan 2027" width="480" height="928" loading="lazy" decoding="async"></figure>
-        <div class="txt"><span class="num">03</span><span class="regalo">Extra · de regalo</span><h3>La revisión de tu perfil</h3><p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos qué cambiaríamos y por qué, para que puedas trabajar con marcas según tus objetivos.</p></div></li>
+      <li><div class="txt"><span class="num">01</span><h3>Tu hoja de ruta entera</h3><p>Los mismos pasos con los que trabajamos con las alumnas de mi mentoría, y dónde estás tú. Con tu objetivo para 2027 y cuánto se paga de verdad en cada nivel.</p></div></li>
+      <li><div class="txt"><span class="num">02</span><h3>Tus primeros pasos</h3><p>Clases pensadas para que tengas claridad para crear tu marca personal, sepas qué tienes que hacer y empieces a aplicarlo desde el primer día.</p></div></li>
+      <li class="extra"><div class="txt"><span class="num">03</span><span class="regalo">Extra · de regalo</span><h3>La revisión de tu perfil</h3><p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos qué cambiaríamos y por qué, para que puedas trabajar con marcas según tus objetivos.</p></div></li>
     </ol>
     <div class="midcta"><a class="pillbtn solid big" href="#quiz">Quiero mi plan 2027</a><small>No se requiere tarjeta · Solo tarda 2 minutos</small></div>
   </div>

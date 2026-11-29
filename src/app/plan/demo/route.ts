@@ -38,7 +38,10 @@ export async function GET(req: Request) {
   // ?captura=1: el ejemplo sin franja ni huecos, para las imágenes de «Esto es lo que te llega» en /plan.
   const captura = new URL(req.url).searchParams.get("captura") === "1";
   const plan = armarPlan2027(EJEMPLOS[k - 1], "", { previa: true, demo: true, huecos: !captura });
-  return new Response(renderPlan2027(plan, { ejemplo: k, limpio: captura }), { status: 200, headers: cabeceras });
+  // &vista=hoja|pasos|niveles: una parte del plan en una pantalla de móvil (las capturas de la cabecera).
+  const v = new URL(req.url).searchParams.get("vista");
+  const vista = captura && (v === "hoja" || v === "pasos" || v === "niveles") ? v : undefined;
+  return new Response(renderPlan2027(plan, { ejemplo: k, limpio: captura, vista }), { status: 200, headers: cabeceras });
 }
 
 const txt = (v: FormDataEntryValue | null, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");

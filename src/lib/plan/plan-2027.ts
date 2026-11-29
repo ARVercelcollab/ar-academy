@@ -552,7 +552,7 @@ export const EJEMPLOS: Ficha[] = [
     ocupacion: OCUPACION.cero,
     dolor: PROBLEMA.empezar,
     ingresos: "Menos de 750 €",
-    objetivo: OBJETIVO.extra,
+    objetivo: OBJETIVO.fuente, // el de las capturas de la cabecera de /plan (Carlos, 29-11)
     tags: [],
     marcas: MARCAS.nunca,
     tiempo: TIEMPO.de2a5,
