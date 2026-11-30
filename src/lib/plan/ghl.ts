@@ -24,6 +24,9 @@ export const CAMPO_2027 = {
   tiempo_semana: "AnycZpv9ev8H7Y1o48A8", // Plan 2027 · Tiempo a la semana (contact.plan_2027__tiempo_a_la_semana)
   conseguir_2027: "zkLWlh3Ui2isGQSWq2lK", // Plan 2027 · Qué quiere conseguir en 2027 (contact.plan_2027__qu_quiere_conseguir_en_2027)
   codigo_plan: "CxSaAWQ4E16nsBXgcPo4", // Plan 2027 · Código (contact.plan_2027__cdigo)
+  // El texto con su enlace para el workflow de WhatsApp (src/lib/plan/whatsapp-2027.ts). Lo escribe
+  // /api/plan/lead junto a plan_url; en GHL: {{contact.plan_2027__mensaje_whatsapp}}.
+  mensaje_whatsapp: "BjfLqS9JwgjhXde0m8DW", // Plan 2027 · Mensaje WhatsApp
 } as const;
 
 export type Ficha = {

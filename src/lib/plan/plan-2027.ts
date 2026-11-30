@@ -175,7 +175,7 @@ function normal(v: string): string {
 
 // ── La hoja de ruta entera (Carlos, 29-11: en vez de «Dónde estás» y «A dónde vas») ─────────────
 // Dónde está ella, según lo que marcó en la pregunta 3, con la numeración de The Perfect Model.
-const INICIO: Record<ClaveProblema, number> = { empezar: 1, marca: 5, negociar: 9, colaboraciones: 5 };
+export const INICIO: Record<ClaveProblema, number> = { empezar: 1, marca: 5, negociar: 9, colaboraciones: 5 };
 
 const LINEA_MARCAS: Record<ClaveMarcas, { chip: string; linea: string }> = {
   nunca: {
