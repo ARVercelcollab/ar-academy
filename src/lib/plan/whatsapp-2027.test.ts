@@ -103,6 +103,28 @@ test("la cita es la 7, o la 6 si la 7 está vacía; las reglas miran las dos", (
   assert.notEqual(caso(c), caso(c6));
 });
 
+test("caso: a la que ya vive de su imagen o ingresa 1.500 € o más, Mar, antes que las reglas de palabras", () => {
+  const opts = { previa: true, demo: true, huecos: false };
+  const caso = (p: ReturnType<typeof armarPlan2027>) => p.clases[p.clases.length - 1];
+  // Ejemplo 3, Lucía: ya vive de ello.
+  const lucia = caso(armarPlan2027(EJEMPLOS[2], "", opts));
+  assert.equal(lucia.yt, "oP92cnKRY64");
+  assert.equal(lucia.porQueTitulo, "Hasta dónde se puede llegar:");
+  assert.ok(lucia.porQue.startsWith("ya generas ingresos con tu imagen"));
+  // Empieza de cero pero ingresa 1.500 € o más, y habla de vergüenza (la regla daría Laura o Kim): Mar.
+  const v = EJEMPLOS[0];
+  for (const ingresos of ["Entre 1.500 € y 3.000 €", "Entre 3.000 € y 5.000 €", "Más de 5.000 €"]) {
+    assert.equal(caso(armarPlan2027({ ...v, ingresos }, "", opts)).yt, "oP92cnKRY64", ingresos);
+  }
+  // Por debajo de 1.500 € y sin vivir de ello, las reglas de siempre.
+  for (const ingresos of ["Menos de 750 €", "Entre 750 € y 1.500 €"]) {
+    assert.notEqual(caso(armarPlan2027({ ...v, ingresos }, "", opts)).yt, "oP92cnKRY64", ingresos);
+  }
+  // Nunca Alba a quien ya genera ingresos (Alba sale por «negociar»).
+  const negocia = armarPlan2027({ ...EJEMPLOS[1], dolor: PROBLEMA.negociar, ingresos: "Más de 5.000 €" }, "", opts);
+  assert.notEqual(caso(negocia).yt, "Y579S4qK0BY");
+});
+
 // ── La ruta, con fetch simulado ──────────────────────────────────────────────────────────────────
 type Llamada = { metodo: string; url: string; cuerpo: Record<string, unknown> | null };
 

@@ -92,6 +92,22 @@ export const FOTO_CAPTURA: Record<string, string> = {
   "7S7mD0gX4iM": "/plan/2027/clases/posado-ari.webp",
 };
 
+// ── El caso de las que ya generan ingresos (Carlos, 30-11) ─────────────────────────────────────────
+// Pregunta 1 «…ya vivo de ello» o pregunta 2 de 1.500 € en adelante.
+const INGRESOS_ALTOS = ["Entre 1.500 € y 3.000 €", "Entre 3.000 € y 5.000 €", "Más de 5.000 €"];
+export function yaGeneraIngresos(kc: ClaveOcupacion | null, ingresos: string): boolean {
+  return kc === "vive" || INGRESOS_ALTOS.includes((ingresos || "").replace(/\s+/g, " ").trim());
+}
+// Mar, con lo que ya está publicado: su vídeo (oP92cnKRY64: de cero experiencia a la Mercedes-Benz
+// Fashion Week de Madrid en 6 meses, fichada por cuatro agencias) y Vogue (el plan de antes, render.ts).
+// Miriam, para las que hablan de contenido, no tiene vídeo suyo en el canal (solo la nombra Ari en
+// otros): cuando lo haya, va aquí.
+const CASO_AVANZADA = caso(
+  "mar",
+  "ya generas ingresos con tu imagen, así que te dejo a una de las que más lejos han llegado. Mar empezó sin experiencia y en seis meses estaba desfilando en la Mercedes-Benz Fashion Week de Madrid; la han fichado cuatro agencias y ha salido en Vogue. Fíjate en cómo dio cada paso.",
+  "Hasta dónde se puede llegar:",
+);
+
 // La tarjeta de la clase de Carlos (sin id: se pone VIDEO_CARLOS_2027).
 const CLASE_CARLOS: Clase2027 = {
   yt: "",
@@ -542,7 +558,10 @@ export function armarPlan2027(
   const cuanto = cuantoGana(0);
 
   // Tus primeros pasos (sin semanas): para tener claridad antes de la llamada.
-  const elegido = regla.caso ?? elegirCaso(kp, ko, kc, edad);
+  // A la que ya vive de su imagen o ya ingresa 1.500 € o más, un caso de los mejores, nunca una que esté
+  // empezando (Carlos, 30-11). Va antes que las reglas de palabras.
+  const avanzada = yaGeneraIngresos(kc, f.ingresos);
+  const elegido = avanzada ? CASO_AVANZADA : (regla.caso ?? elegirCaso(kp, ko, kc, edad));
   const extra = regla.clase ?? claseDelProblema(kp, !!rp);
   const clases: Clase2027[] = [
     {
@@ -559,7 +578,7 @@ export function armarPlan2027(
     { ...extra.base, porQueTitulo: `${extra.etiqueta}:`, porQue: extra.porQue },
     {
       ...elegido.clase,
-      porQueTitulo: regla.casoEtiqueta ? `${regla.casoEtiqueta}:` : elegido.clase.porQueTitulo,
+      porQueTitulo: !avanzada && regla.casoEtiqueta ? `${regla.casoEtiqueta}:` : elegido.clase.porQueTitulo,
     },
   ];
 
