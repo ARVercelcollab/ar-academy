@@ -217,9 +217,9 @@ const CIFRA: Record<ClaveObjetivo, string> = { extra: "De 1.000 € a 2.000 €"
 // mucho más»). SOLO cifras ya publicadas, pendientes del OK de Carlos:
 //   · para empezar y con experiencia, del vídeo público de Ari «La verdad sobre cuánto gana una modelo»
 //     (lCrUKF0oWdQ): 1:50 y 2:54;
-//   · campañas, de los castings reales que enseña la landing de /plan: jornadas de 450-500 €, 600 € y
-//     719,48-899,35 €; derechos de 550 €, 1.700 € y 2.700 €. Abre el vídeo en el 3:35, donde Ari habla
-//     de campañas y derechos de imagen.
+//   · campañas, la cifra que decidió Carlos (30-11): de 450 € (los castings que enseña /plan) a 5.000 €
+//     (el vídeo, 3:35: «campañas publicitarias de 1.000 a 5.000 €»), y los derechos aparte. Sin sumar
+//     jornada y derechos. Abre el vídeo en el 3:35.
 // «Por aquí va tu objetivo», según lo que marcó en la pregunta del objetivo.
 function niveles(ko: ClaveObjetivo | null): Nivel[] {
   const suyo = ko === "extra" ? 0 : ko === "fuente" ? 1 : ko === "todo" ? 2 : -1;
@@ -234,8 +234,7 @@ function niveles(ko: ClaveObjetivo | null): Nivel[] {
     {
       s: 215,
       nombre: "Campañas publicitarias",
-      cifras: "En castings reales, la jornada de 450 a 900 €, y los derechos de imagen aparte, de 550 a 2.700 €",
-      ejemplo: "Ejemplo: protagonista de campaña, 719 € la jornada + 2.700 € de derechos, en un día.",
+      cifras: "De 450 a 5.000 € la jornada, según lo que haya que hacer. Y los derechos de imagen, aparte.",
       suyo: suyo === 2,
     },
   ];

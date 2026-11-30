@@ -325,7 +325,7 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
         ${niveles}
       </ol></div>
       <p class="dep">Depende del trabajo que elijas: lo que más paga son las campañas, y casi nadie sabe que los derechos de imagen se cobran aparte.</p>
-      <p class="fuente">Las cifras para empezar y con experiencia son las que cuento en el vídeo. Las de campañas salen de castings reales que nos llegan a la agencia. Cambian según la marca, el uso de la imagen y el país.</p>
+      <p class="fuente">Las cifras para empezar y con experiencia son las que cuento en el vídeo. Las de campañas, de castings reales que nos llegan a la agencia y de lo que cuento en el vídeo. Cambian según la marca, el uso de la imagen y el país.</p>
     </div>
   </div>
 </section>
