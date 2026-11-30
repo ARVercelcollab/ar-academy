@@ -1,16 +1,17 @@
 import { CSS_PLAN } from "./plantilla-css";
 import { CSS_EXTRA, JS_PLAN, esc } from "./render";
 import type { Plan2027 } from "./plan-2027";
-import { ETIQUETA_EJEMPLO, FOTO_CAPTURA, FOTOGRAMA_CLASE, TITULO_CORTO } from "./plan-2027";
+import { ETIQUETA_EJEMPLO, WA_NUM, FOTO_CAPTURA, FOTOGRAMA_CLASE, TITULO_CORTO, clasesCaptura2027 } from "./plan-2027";
 
 /**
  * El plan 2027 con el MISMO diseño que la página del plan de producción (render.ts): su CSS, su
  * cabecera, sus tarjetas de clase, su ruta y su guion. Lo que cambia es el contenido (Carlos, 29-11):
- *   01 · Tu hoja de ruta entera: los 10 pasos de la mentoría, «estás aquí», su objetivo 2027 y cuánto
- *        se paga de verdad según el trabajo (en vez de «Dónde estás» y «A dónde vas»);
- *   02 · Tus primeros pasos: clases para tener claridad, para verlas antes de la llamada (sin semanas);
- *   03 · Extra: la revisión de su perfil, en otro color, como un premio;
- *   y «Para quién no es», como en producción.
+ * El ORDEN es el del plan de antes (Carlos, 30-11):
+ *   01 · Dónde estás y tu objetivo: el mini mapa, su objetivo 2027 y cuánto se paga según el trabajo;
+ *   02 · Tus primeras clases: la mentalidad, una clase por lo que pidió y una alumna como ella;
+ *   03 · Tu hoja de ruta entera: el vídeo de la hoja de ruta de Ari y los 10 pasos con sus clases;
+ *   04 · De regalo: la revisión de su perfil, en vino;
+ *   05 · Tu siguiente paso: el cierre del plan de antes, con el mensaje por WhatsApp.
  */
 
 function rico(s: string): string {
@@ -119,6 +120,11 @@ function jsPlan2027(): string {
     ["if(m===7)b.className='hot';if(m===ini&&m!==7)b.className='st1';", "if(m===8)b.className='hot';if(m===ini&&m!==8)b.className='st1';"],
     ["function abre(){ embed(", "function abre(){ if(!c.dataset.yt)return; embed("],
     ["embed(rv,rv.dataset.yt,s,'ruta')", "embed(rv,rv.dataset.yt,s,'clase')"],
+    // El vídeo de la hoja de ruta de Ari, antes de los 10 pasos.
+    [
+      "var wam=document.getElementById('wamsg')",
+      "var rh=document.querySelector('#rvh .clf');if(rh){rh.setAttribute('role','button');rh.setAttribute('tabindex','0');rh.setAttribute('aria-label','Ver el vídeo de la hoja de ruta');var abreRH=function(){ if(!rh.querySelector('iframe')) embed(rh,rh.dataset.yt,0,'ruta'); };rh.addEventListener('click',abreRH);rh.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();abreRH();} });}\nvar wam=document.getElementById('wamsg')",
+    ],
   ];
   let js = JS_PLAN;
   for (const [a, b] of cambios) {
@@ -128,15 +134,23 @@ function jsPlan2027(): string {
   return js;
 }
 
+// El cierre del plan de antes (render.ts, cierre de la formación), tal cual: la frase y el mensaje.
+const WA_FRASE = "¡QUIERO ACCEDER!";
+const WA_RESTO =
+  "Arianny, ya vi mi plan y la hoja de ruta, y estoy comprometida y lista para trabajar de la mano contigo y con tu equipo. ¿Hay una plaza disponible para mí este mes?";
+
 // Vistas para las capturas de la cabecera de /plan (solo con /plan/demo?captura=1&vista=…): cada una
 // deja en una pantalla de móvil una parte del plan de verdad, compactada.
 const CSS_VISTA: Record<"hoja" | "pasos" | "niveles", string> = {
   hoja: `<style>
-header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
-#ruta{padding:22px 0 10px}
-#ruta h2,#ruta .wrap>p,#ruta .mini,#ruta .minicap,#ruta .niv{display:none!important}
-#ruta .obj{margin:4px 0 16px;padding:14px 18px}
-#ruta .obj .cifra{font-size:30px}
+header,#clases,#revision,#acceso,footer,.rp{display:none!important}
+#donde{padding:22px 0 0}
+#donde h2,#donde .wrap>p,#donde .mini,#donde .minicap,#donde .niv{display:none!important}
+#donde .obj{margin:4px 0 16px;padding:14px 18px}
+#donde .obj .cifra{font-size:30px}
+#ruta{padding:0 0 10px;border-top:0!important}
+#ruta::before,#ruta::after{display:none!important}
+#ruta .lab,#ruta h2,#ruta .wrap>p,#rvh{display:none!important}
 .route{margin-top:4px;padding-left:44px}
 .rline{left:16px}
 .st{padding:0 0 13px!important;opacity:1!important;transform:none!important}
@@ -153,19 +167,19 @@ header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
 .st.mp .stn{background:var(--oro);border-color:var(--oro);color:var(--tx)}
 </style>`,
   pasos: `<style>
-header,#ruta,#revision,#paraquien,footer,.rp{display:none!important}
+header,#donde,#ruta,#revision,#acceso,footer,.rp{display:none!important}
 #clases{padding:26px 0 10px}
 #clases h2,#clases .wrap>p{display:none!important}
 #clases .prog{margin:0 0 16px}
 .cls{gap:16px}
-.cls .cl:nth-child(n+3){display:none!important}
 .cl{opacity:1!important;transform:none!important}
+.cl .clb2{display:none}
 </style>`,
   niveles: `<style>
-header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
-#ruta{padding:22px 0 10px}
-#ruta h2,#ruta .wrap>p,#ruta .mini,#ruta .minicap,#ruta .obj,.route{display:none!important}
-#ruta .niv{margin-top:0}
+header,#clases,#ruta,#revision,#acceso,footer,.rp{display:none!important}
+#donde{padding:22px 0 10px}
+#donde h2,#donde .wrap>p,#donde .mini,#donde .minicap,#donde .obj{display:none!important}
+#donde .niv{margin-top:0}
 </style>`,
 };
 
@@ -204,7 +218,8 @@ export function renderPlan2027(
     })
     .join("\n      ");
 
-  const clases = p.clases
+  // En la captura de la izquierda de la cabecera de /plan, sus tres tarjetas (Carlos, mentalidad, posado).
+  const clases = (opts.vista === "pasos" ? clasesCaptura2027() : p.clases)
     .map((c, k) => {
       const hueco = !!c.hueco;
       const img = c.imagen
@@ -287,11 +302,11 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
     }
   </div>
 </header>
-<section class="top-line" id="ruta">
+<section class="top-line" id="donde">
   <div class="wrap">
-    <span class="lab">01 · Tu hoja de ruta entera</span>
-    <h2>Los mismos pasos con los que trabajamos <span class="it">con las alumnas de mi mentoría.</span></h2>
-    <p>No es un temario. Es la secuencia que siguen mis alumnas, en este orden, y cada paso existe porque el anterior lo hizo posible. Te marco dónde estás tú.</p>
+    <span class="lab">01 · Dónde estás y tu objetivo</span>
+    <h2>Dónde estás hoy <span class="it">y a dónde vas en 2027.</span></h2>
+    <p>Estos son los 10 pasos con los que trabajamos con las alumnas de mi mentoría. Te marco dónde estás tú.</p>
     <div class="mini" id="mini" aria-label="Los 10 pasos del camino"></div>
     <div class="minicap"><span><b>Paso ${p.pasoInicio}</b> · estás aquí${ini ? ` (${esc(ini.nombre.toLowerCase())})` : ""}</span><span><b>Paso 8</b> · por aquí entra casi todo el mundo</span></div>
     ${
@@ -312,16 +327,12 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
       <p class="dep">Depende del trabajo que elijas: lo que más paga son las campañas, y casi nadie sabe que los derechos de imagen se cobran aparte.</p>
       <p class="fuente">Las cifras para empezar y con experiencia son las que cuento en el vídeo. Las de campañas salen de castings reales que nos llegan a la agencia. Cambian según la marca, el uso de la imagen y el país.</p>
     </div>
-    <div class="route" id="route">
-      <div class="rline"><i id="rl"></i></div>
-      ${ruta}
-    </div>
   </div>
 </section>
 <section class="top-line" id="clases">
   <div class="wrap">
-    <span class="lab">02 · Tus primeros pasos</span>
-    <h2>Para que tengas claridad. <span class="it">Antes de nuestra llamada.</span></h2>
+    <span class="lab">02 · Tus primeras clases</span>
+    <h2>Empieza por aquí. <span class="it">Hoy.</span></h2>
     <p>Clases pensadas para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer. Míralas antes de nuestra llamada: así, cuando hablemos, ya sabes de qué va cada cosa.</p>
     <div class="prog"><span>Has visto <b id="pc">0 de ${p.clases.length}</b></span><span class="mbar"><i id="pb"></i></span></div>
     <div class="cls">
@@ -329,28 +340,46 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
     </div>
   </div>
 </section>
-<section class="premio" id="revision">
+<section class="top-line" id="ruta">
   <div class="wrap">
-    <span class="lab">03 · Extra · solo para ti</span>
-    <span class="regalo">De regalo</span>
-    <h2>La revisión <span class="it">de tu perfil.</span></h2>
-    <p>Una llamada donde revisamos tu Instagram y tu perfil, y te decimos <b>qué cambiaríamos y por qué</b>, para que puedas trabajar con marcas según tus objetivos.</p>
-    <ul>
-      <li>Tu foto de perfil y tu bio</li>
-      <li>Tus fotos: cuáles le sirven a una marca y cuáles no</li>
-      <li>Para qué trabajos encajas, según lo que me contaste</li>
-    </ul>
-    <div class="cta-wrap">
-      <a class="pillbtn big full btnwa" id="revbtn" href="${esc(p.waRevision)}" target="_blank" rel="noopener">Pedir la revisión de mi perfil por WhatsApp</a>
+    <span class="lab">03 · Tu hoja de ruta entera</span>
+    <h2>Los mismos pasos con los que trabajamos <span class="it">con las alumnas de mi mentoría.</span></h2>
+    <p>Esta es la hoja de ruta que sigo con mis alumnas en la academia, y hemos comprobado que funciona. Aquí abajo te dejo clases de cada paso para que lo tengas muy claro.</p>
+    <div class="rv" id="rvh">
+      <div class="clf" data-yt="${esc(p.videoRuta.yt)}">${miniatura(p.videoRuta.yt, !!opts.limpio)}<div class="play" aria-hidden="true"></div></div>
+      <div class="rvt"><small>La hoja de ruta · contada por mí</small><h3>${esc(p.videoRuta.titulo)}</h3></div>
+    </div>
+    <div class="route" id="route">
+      <div class="rline"><i id="rl"></i></div>
+      ${ruta}
     </div>
   </div>
 </section>
-<section class="top-line" id="paraquien">
+<section class="premio" id="revision">
   <div class="wrap">
-    <span class="lab">Para quién no es</span>
-    <h2>Esto no es <span class="it">para todas.</span></h2>
-    <p>Si lo que buscas es hacerte famosa rápido y sin trabajar, este no es tu sitio y prefiero decírtelo ya.</p>
-    <p><b>Aquí no filtramos por altura ni por talla. Filtramos por compromiso.</b> Es lo único que no puedo poner yo por ti.</p>
+    <span class="lab">04 · De regalo</span>
+    <span class="regalo">De regalo</span>
+    <h2>La revisión <span class="it">de tu perfil.</span></h2>
+    <p>Revisamos tu perfil y tus fotos: cuáles le sirven a una marca y cuáles no, y para qué trabajos encajas según lo que me contaste.</p>
+    <div class="cta-wrap">
+      <a class="pillbtn big full btnwa" id="revbtn" href="${esc(p.waRevision)}" target="_blank" rel="noopener">Si todavía no has pedido tu revisión, agéndala aquí</a>
+    </div>
+  </div>
+</section>
+<section class="top-line" id="acceso">
+  <div class="wrap">
+    <span class="lab">05 · Tu siguiente paso</span>
+    <h2>Si estás lista, <span class="it">da el paso.</span></h2>
+    <p>Si has visto todo esto y te hace sentido, ya sabes cómo trabajamos. Con esta hoja de ruta preparamos a cada alumna en todas sus facetas para que sea una profesional excelente, no solo como modelo o creadora, sino en todas las áreas de su vida. Y le abrimos un abanico de oportunidades en marcas, castings, pasarelas y contenido.</p>
+    <p>Si tienes claro que quieres trabajar con nosotros: cada mes abrimos <b>un número limitado de plazas</b> en <b>The Perfect Model</b>, nuestro programa más avanzado, para trabajar conmigo y con mi equipo, acompañada de principio a fin. No trabajamos con todo el mundo, solo con chicas comprometidas y decididas.</p>
+    <div class="wa">
+      <small>Si estás lista para empezar, envíame este mensaje por WhatsApp</small>
+      <p><span id="wamsg" data-w="${esc(WA_FRASE)}"></span><span class="caret"></span></p>
+      <p class="wa2">${esc(WA_RESTO)}</p>
+    </div>
+    <div class="cta-wrap">
+      <a class="pillbtn big full btnwa" id="wabtn" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent(WA_FRASE + " " + WA_RESTO)}" target="_blank" rel="noopener">Enviar mi mensaje por WhatsApp</a>
+    </div>
   </div>
 </section>
 <footer>

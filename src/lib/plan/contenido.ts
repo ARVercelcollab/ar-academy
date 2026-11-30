@@ -679,7 +679,7 @@ export const CASO_POR_PROBLEMA: Partial<Record<ClaveProblema, Caso>> = {};
 // escrito, en todos los planes. El vídeo de la oferta no va en el plan: se
 // manda aparte a quien ya quiere entrar. Oculto en YouTube, 18:28. Los capítulos salen de su
 // transcripción; cada uno arranca un par de segundos antes de que ella empiece la frase.
-const VIDEO_RUTA: VideoRuta = {
+export const VIDEO_RUTA: VideoRuta = {
   yt: "a5wyV3hVgu8",
   titulo: "LOS PASOS EXACTOS PARA VIVIR DEL MODELAJE EN 2026 / 2027",
   etiqueta: "Vídeo · 18 min",

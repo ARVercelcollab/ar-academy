@@ -706,10 +706,11 @@ h1 .it{color:#831A36}
 .fan{position:relative;height:286px;max-width:360px;margin:10px auto 8px}
 .fan-brillo{position:absolute;left:50%;top:52%;width:330px;height:250px;transform:translate(-50%,-50%);border-radius:50% !important;
   background:radial-gradient(closest-side,rgba(131,26,54,.22),rgba(227,178,94,.16) 58%,rgba(227,178,94,0) 100%);filter:blur(16px);z-index:0}
-.ph{position:absolute;margin:0;background:#161616;border:5px solid #161616;border-radius:22px !important;overflow:hidden;
-  box-shadow:0 24px 48px rgba(22,22,22,.30),0 6px 14px rgba(22,22,22,.18)}
+/* Marco de iPhone actual, de borde fino (Carlos, 30-11: la mitad o menos que antes). */
+.ph{position:absolute;margin:0;background:#161616;border:2px solid #161616;border-radius:19px !important;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(22,22,22,.35),0 24px 48px rgba(22,22,22,.30),0 6px 14px rgba(22,22,22,.18)}
 .ph img{display:block;width:100%;height:auto;border-radius:17px !important}
-.ph::after{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:34%;height:8px;background:#161616;border-radius:8px !important}
+.ph::after{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:28%;height:6px;background:#161616;border-radius:6px !important}
 .ph-c{z-index:3;left:50%;top:4px;width:126px;transform:translateX(-50%)}
 .ph-l{z-index:1;left:calc(50% - 148px);top:34px;width:104px;transform:rotate(-8deg)}
 .ph-r{z-index:1;left:calc(50% + 44px);top:34px;width:104px;transform:rotate(8deg)}
@@ -717,8 +718,9 @@ h1 .it{color:#831A36}
 @media(min-width:768px){
   .fan{height:308px;max-width:520px;margin:14px auto 6px}
   .fan-brillo{width:480px;height:300px}
-  .ph{border-width:6px;border-radius:24px !important}
-  .ph img{border-radius:18px !important}
+  .ph{border-width:2.5px;border-radius:21px !important}
+  .ph img{border-radius:18.5px !important}
+  .ph::after{top:5px;height:7px}
   .ph-c{width:136px}
   .ph-l{left:calc(50% - 178px);top:36px;width:116px}
   .ph-r{left:calc(50% + 62px);top:36px;width:116px}

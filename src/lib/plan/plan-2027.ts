@@ -12,6 +12,7 @@ import {
   PROBLEMA,
   caso,
   clave,
+  VIDEO_RUTA,
   cuantoGana,
   elegirCaso,
   type CasoElegido,
@@ -90,6 +91,29 @@ export const FOTO_CAPTURA: Record<string, string> = {
   "7S7mD0gX4iM": "/plan/2027/clases/posado-ari.webp",
 };
 
+// La tarjeta de la clase de Carlos (sin id: se pone VIDEO_CARLOS_2027).
+const CLASE_CARLOS: Clase2027 = {
+  yt: "",
+  titulo: "Tu marca personal en 2027 · con Carlos",
+  etiqueta: "Solo en tu plan",
+  porQueTitulo: "Por qué:",
+  porQue:
+    "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
+  imagen: "/plan/2027/carlos-marca-personal.jpg",
+};
+
+// Las tres tarjetas de la captura de la izquierda de la cabecera de /plan (Carlos, 30-11: «súper
+// importante» que salga la de Carlos; debajo, la mentalidad y la de posar con la foto de estudio de
+// Ari). SOLO para esa captura: en el plan, la de Carlos no sale hasta que tenga vídeo y la de posado
+// ya no va.
+export function clasesCaptura2027(): Clase2027[] {
+  return [
+    CLASE_CARLOS,
+    { ...MENTE, porQueTitulo: "Por qué la primera:" },
+    { ...CLASE_POSADO, porQueTitulo: "Por qué:", porQue: "" },
+  ];
+}
+
 // La clase de posado de Ari, en «Tus primeros pasos» después de la de Carlos (Carlos, 29-11: «que se
 // vea alguien enseñando, alguna clase de posando»). Del canal de Ari, 8:22.
 export const CLASE_POSADO = {
@@ -157,6 +181,7 @@ export type Plan2027 = {
   objetivo: { cifra: string; linea: string; parrafos: string[] };
   niveles: Nivel[];
   videoNiveles: Video2027;
+  videoRuta: Video2027; // la hoja de ruta contada por Ari (la del plan de antes), antes de los 10 pasos
   ruta: Paso2027[];
   clases: Clase2027[];
   waRevision: string;
@@ -557,29 +582,14 @@ export function armarPlan2027(
       porQue: "la cabeza va antes que la técnica. Es el paso 1 de tu hoja de ruta, y el que casi todas se saltan.",
     },
     // La de Carlos, solo cuando tenga vídeo (VIDEO_CARLOS_2027): mientras tanto no sale.
-    ...(VIDEO_CARLOS_2027
-      ? [
-          {
-            yt: VIDEO_CARLOS_2027,
-            titulo: "Tu marca personal en 2027 · con Carlos",
-            etiqueta: "Solo en tu plan",
-            porQueTitulo: "Por qué:",
-            porQue:
-              "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
-            imagen: "/plan/2027/carlos-marca-personal.jpg",
-          },
-        ]
-      : []),
-    {
-      ...CLASE_POSADO,
-      porQueTitulo: "Por qué:",
-      porQue: "para que empieces a practicar delante de la cámara desde el primer día. La técnica es el paso 8 de tu hoja de ruta, y aquí ves cómo se trabaja.",
-    },
+    ...(VIDEO_CARLOS_2027 ? [{ ...CLASE_CARLOS, yt: VIDEO_CARLOS_2027 }] : []),
+    // Una clase por lo que pidió o contó, y después una alumna que empezó donde ella (Carlos, 30-11:
+    // el orden del plan de antes; sin la de posado).
+    { ...extra.base, porQueTitulo: `${extra.etiqueta}:`, porQue: extra.porQue },
     {
       ...elegido.clase,
       porQueTitulo: regla.casoEtiqueta ? `${regla.casoEtiqueta}:` : elegido.clase.porQueTitulo,
     },
-    { ...extra.base, porQueTitulo: `${extra.etiqueta}:`, porQue: extra.porQue },
   ];
 
   const codigo = (f.codigo || "").replace(/\D/g, "").slice(0, 6);
@@ -599,6 +609,7 @@ export function armarPlan2027(
     objetivo,
     niveles: niveles(ko),
     videoNiveles: { yt: cuanto.yt, titulo: cuanto.titulo, etiqueta: "Clase · 9 min" },
+    videoRuta: { yt: VIDEO_RUTA.yt, titulo: VIDEO_RUTA.titulo, etiqueta: VIDEO_RUTA.etiqueta },
     ruta: ruta(INICIO[kp], kc),
     clases,
     waRevision: `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msgRevision)}`,
