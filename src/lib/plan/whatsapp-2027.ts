@@ -5,7 +5,7 @@ import { INICIO } from "./plan-2027";
  * Lo que deja preparado /api/plan/lead en la ficha de GHL de cada chica que rellena el quiz del plan
  * 2027, para el workflow que contesta a su WhatsApp «quiero recibir mi plan 2027» (Carlos, 30-11):
  *   1. la etiqueta del audio de Ari que le toca (`plan 2027 · audio N`);
- *   2. el texto con su enlace, en el campo «Plan 2027 · Mensaje WhatsApp»
+ *   2. el texto (sin el enlace, que va en otro mensaje), en el campo «Plan 2027 · Mensaje WhatsApp»
  *      ({{contact.plan_2027__mensaje_whatsapp}}).
  * Las dos salen de sus respuestas, tal cual llegan del formulario. Pruebas: whatsapp-2027.test.ts.
  */
@@ -60,10 +60,10 @@ export function pasoDeInicio2027(dolor: string): string {
 /**
  *   {nombre}, aquí tienes tu plan 2027 🤍
  *   Tu objetivo: {objetivo}. Y empiezas por {paso de inicio}.
- *   {enlace}
- * Si falta el objetivo o el paso, la línea del medio no va; el nombre y el enlace van siempre.
+ * Sin el enlace: el workflow lo manda después, en su propio mensaje ({{contact.plan_url}}; Carlos, 30-11).
+ * Si falta el objetivo o el paso, la segunda línea no va.
  */
-export function mensajeWhatsApp2027(d: { nombre: string; objetivo: string; dolor: string; url: string }): string {
+export function mensajeWhatsApp2027(d: { nombre: string; objetivo: string; dolor: string }): string {
   const nombre = (d.nombre || "").trim().split(/\s+/)[0] || "";
   const saludo = nombre
     ? `${nombre.charAt(0).toLocaleUpperCase("es")}${nombre.slice(1)}, aquí tienes tu plan 2027 🤍`
@@ -72,5 +72,5 @@ export function mensajeWhatsApp2027(d: { nombre: string; objetivo: string; dolor
   const objetivo = ko ? META[ko] : "";
   const paso = pasoDeInicio2027(d.dolor);
   const medio = objetivo && paso ? `Tu objetivo: ${objetivo}. Y empiezas por ${paso}.` : "";
-  return [saludo, medio, d.url].filter(Boolean).join("\n");
+  return [saludo, medio].filter(Boolean).join("\n");
 }

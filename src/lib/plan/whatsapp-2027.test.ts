@@ -13,7 +13,6 @@ import { OBJETIVO, OCUPACION, PROBLEMA } from "./contenido";
 import { EJEMPLOS, armarPlan2027 } from "./plan-2027";
 import { audio2027, mensajeWhatsApp2027, pasoDeInicio2027, tagAudio2027 } from "./whatsapp-2027";
 
-const URL_PRUEBA = "https://www.ariannyrivasacademy.com/plan/PRUEBA";
 
 test("audio 5: solo si ya vive de ello (pregunta 1), pase lo que pase en la 3", () => {
   assert.equal(audio2027({ ocupacion: OCUPACION.vive, dolor: PROBLEMA.empezar }), 5);
@@ -40,29 +39,29 @@ test("la etiqueta del audio", () => {
 
 test("el mensaje de los tres planes de ejemplo", () => {
   const msg = (k: number) =>
-    mensajeWhatsApp2027({ nombre: EJEMPLOS[k].nombre, objetivo: EJEMPLOS[k].objetivo, dolor: EJEMPLOS[k].dolor, url: URL_PRUEBA });
+    mensajeWhatsApp2027({ nombre: EJEMPLOS[k].nombre, objetivo: EJEMPLOS[k].objetivo, dolor: EJEMPLOS[k].dolor });
   assert.equal(
     msg(0),
-    `Valentina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la mentalidad.\n${URL_PRUEBA}`,
+    `Valentina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la mentalidad.`,
   );
   assert.equal(
     msg(1),
-    `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.\n${URL_PRUEBA}`,
+    `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
   );
   assert.equal(
     msg(2),
-    `Lucía, aquí tienes tu plan 2027 🤍\nTu objetivo: más de 5.000 € al mes con tu imagen. Y empiezas por las técnicas de casting.\n${URL_PRUEBA}`,
+    `Lucía, aquí tienes tu plan 2027 🤍\nTu objetivo: más de 5.000 € al mes con tu imagen. Y empiezas por las técnicas de casting.`,
   );
 });
 
-test("sin objetivo, sin la línea del medio; el nombre y el enlace van siempre", () => {
+test("sin objetivo, solo la primera línea; nunca lleva el enlace", () => {
   assert.equal(
-    mensajeWhatsApp2027({ nombre: "maría josé", objetivo: "", dolor: PROBLEMA.empezar, url: URL_PRUEBA }),
-    `María, aquí tienes tu plan 2027 🤍\n${URL_PRUEBA}`,
+    mensajeWhatsApp2027({ nombre: "maría josé", objetivo: "", dolor: PROBLEMA.empezar }),
+    `María, aquí tienes tu plan 2027 🤍`,
   );
   assert.equal(
-    mensajeWhatsApp2027({ nombre: "", objetivo: OBJETIVO.extra, dolor: "", url: URL_PRUEBA }),
-    `Aquí tienes tu plan 2027 🤍\nTu objetivo: de 1.000 € a 2.000 € al mes con tu imagen. Y empiezas por la mentalidad.\n${URL_PRUEBA}`,
+    mensajeWhatsApp2027({ nombre: "", objetivo: OBJETIVO.extra, dolor: "" }),
+    `Aquí tienes tu plan 2027 🤍\nTu objetivo: de 1.000 € a 2.000 € al mes con tu imagen. Y empiezas por la mentalidad.`,
   );
 });
 
@@ -73,7 +72,7 @@ test("el objetivo es el mismo texto que META en /plan, empezando en minúscula",
   const pares = [...bloque[1].matchAll(/"([^"]+)":"([^"]+)"/g)];
   assert.equal(pares.length, 3);
   for (const [, opcion, texto] of pares) {
-    const m = mensajeWhatsApp2027({ nombre: "A", objetivo: opcion, dolor: PROBLEMA.empezar, url: URL_PRUEBA });
+    const m = mensajeWhatsApp2027({ nombre: "A", objetivo: opcion, dolor: PROBLEMA.empezar });
     assert.ok(m.includes(`Tu objetivo: ${texto.charAt(0).toLowerCase()}${texto.slice(1)}.`), m);
   }
 });
@@ -196,7 +195,7 @@ test("ruta: el quiz 2027 deja la etiqueta del audio y el mensaje junto a plan_ur
   );
   assert.ok(put, "no se escribió plan_url");
   const campos = put.cuerpo!.customFields as { id: string; value: string }[];
-  const planUrl = campos.find((c) => c.id === "tNATA2ZlyZ95UDQiRrkg")!.value;
+  assert.ok(campos.find((c) => c.id === "tNATA2ZlyZ95UDQiRrkg")!.value.includes("/plan/"));
   const mensaje = campos.find((c) => c.id === "BjfLqS9JwgjhXde0m8DW")?.value;
   // Las preguntas 5, 6 y 7, en sus campos; la de las marcas ya no se escribe.
   const up = ll.find((l) => l.url.endsWith("/contacts/upsert"))!;
@@ -211,7 +210,7 @@ test("ruta: el quiz 2027 deja la etiqueta del audio y el mensaje junto a plan_ur
   assert.ok(cuerpoNota.includes("¿Y qué te ha impedido conseguirlo hasta ahora?") && cuerpoNota.includes("No sé a quién escribir."));
   assert.equal(
     mensaje,
-    `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.\n${planUrl}`,
+    `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
   );
 });
 

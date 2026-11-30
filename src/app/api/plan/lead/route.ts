@@ -687,7 +687,6 @@ export async function POST(req: Request) {
                     nombre: nom,
                     objetivo: limpiar(b.objetivo_ingresos, 120),
                     dolor: limpiar(b.dolor_principal, 900),
-                    url,
                   }),
                 },
               ]
