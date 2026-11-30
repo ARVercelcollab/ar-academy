@@ -1391,16 +1391,9 @@ qb.addEventListener('click',function(e){
   }
 });
 
-/* La 6: al menos una frase (Carlos, 26-11: «cuanto más me cuente, más podré personalizar el plan»).
-   La 7 se puede dejar vacía (Carlos, 30-11). */
-function textoOk(){
-  if(S[i].opcional) return true;
-  var v=(ans[i]||'').trim(), av=document.getElementById('qerr');
-  if(v.length>=12){ if(av) av.remove(); return true; }
-  if(!av){ av=document.createElement('p'); av.id='qerr'; av.setAttribute('role','alert'); av.style.cssText='color:#D9436B;font-size:12.5px;margin:10px 0 0'; qb.appendChild(av); }
-  av.textContent='Cuéntamelo aunque sea en una frase: es lo que más personaliza tu plan.';
-  return false;
-}
+/* Las preguntas de texto nunca bloquean (Carlos, 30-11: «que no se vayan por no rellenarlo»): se
+   puede seguir con la caja vacía o a medias. El medidor se queda, como ánimo. */
+function textoOk(){ return true; }
 
 var DATOS={};
 function recogerDatos(){

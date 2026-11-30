@@ -92,6 +92,11 @@ test("la cita es la 7, o la 6 si la 7 está vacía; las reglas miran las dos", (
   assert.equal(con7.cita, f.impedimento2027);
   const sin7 = armarPlan2027({ ...f, impedimento2027: "" }, "", { previa: true, demo: true, huecos: false });
   assert.equal(sin7.cita, f.texto2027);
+  // Las dos vacías: sin «Esto me lo contaste tú», y el plan sale igual.
+  const sinNada = armarPlan2027({ ...f, texto2027: "", impedimento2027: "" }, "", { previa: true, demo: true, huecos: false });
+  assert.equal(sinNada.cita, "");
+  assert.equal(sinNada.citaRespuesta, "");
+  assert.equal(sinNada.clases.length, 3);
   // Las reglas miran la 6 y la 7 juntas: da igual en cuál de las dos esté cada palabra.
   const caso = (p: ReturnType<typeof armarPlan2027>) => p.clases[p.clases.length - 1].yt;
   const todoEn6 = armarPlan2027({ ...f, texto2027: `${f.texto2027} ${f.impedimento2027}`, impedimento2027: "" }, "", { previa: true, demo: true, huecos: false });

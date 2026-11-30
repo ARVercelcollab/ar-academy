@@ -529,10 +529,10 @@ export function armarPlan2027(
   const impedimento = limpio(f.impedimento2027);
   const regla = reglaDe([conseguir, impedimento].filter(Boolean).join(" "), edad, ko);
 
-  // «Esto me lo contaste tú»: su respuesta tal cual. Si no hay ninguna, la opción de la 3, solo si es
-  // letra por letra una de las opciones: nunca se le pone en la boca algo que no dijo.
+  // «Esto me lo contaste tú»: su respuesta tal cual (la 7, o la 6). Si deja las dos vacías, esa parte no
+  // sale (Carlos, 30-11: el quiz ya no obliga a escribir).
   const texto = impedimento || conseguir;
-  const cita = texto ? (texto.length > 600 ? texto.slice(0, 597).replace(/\s+\S*$/, "") + "…" : texto) : rp?.exacta ? PROBLEMA[kp] : "";
+  const cita = texto ? (texto.length > 600 ? texto.slice(0, 597).replace(/\s+\S*$/, "") + "…" : texto) : "";
   const citaRespuesta = texto
     ? "Gracias por contármelo. **Todo lo que viene ahora está construido sobre lo que me contaste.**"
     : cita
