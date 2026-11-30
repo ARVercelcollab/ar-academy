@@ -66,9 +66,9 @@ export async function POST(req: Request) {
     ingresos: txt(fd.get("ingresos")),
     objetivo: txt(fd.get("objetivo")),
     tags: [],
-    marcas: txt(fd.get("marcas")),
     tiempo: txt(fd.get("tiempo")),
     texto2027: txt(fd.get("texto"), 1500),
+    impedimento2027: txt(fd.get("impedimento"), 1500),
     codigo: txt(fd.get("codigo"), 6),
   };
   const plan = armarPlan2027(ficha, "", { previa: true, demo: true, huecos: true });

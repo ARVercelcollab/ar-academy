@@ -1,5 +1,5 @@
 import { OBJETIVO, OCUPACION, PISTAS_OBJETIVO, PISTAS_PROBLEMA, PROBLEMA, clave, type ClaveObjetivo, type ClaveProblema } from "./contenido";
-import { INICIO, MARCAS } from "./plan-2027";
+import { INICIO } from "./plan-2027";
 
 /**
  * Lo que deja preparado /api/plan/lead en la ficha de GHL de cada chica que rellena el quiz del plan
@@ -19,12 +19,12 @@ const AUDIO_PROBLEMA: Record<ClaveProblema, Audio2027> = { empezar: 1, marca: 2,
 
 /**
  * El audio, en este orden:
- *   5 · cobra de marcas con regularidad (pregunta 5) o ya vive de ello (pregunta 1);
+ *   5 · ya vive de ello (pregunta 1, «…ya vivo de ello»; Carlos, 30-11);
  *   1 a 4 · según la pregunta 3: por dónde empezar, marca personal, negociar, colaboraciones;
  *   1 · si no encaja ninguna.
  */
-export function audio2027(r: { ocupacion: string; dolor: string; marcas: string }): Audio2027 {
-  if (clave(MARCAS, r.marcas, [])?.k === "regular" || clave(OCUPACION, r.ocupacion, [])?.k === "vive") return 5;
+export function audio2027(r: { ocupacion: string; dolor: string }): Audio2027 {
+  if (clave(OCUPACION, r.ocupacion, [])?.k === "vive") return 5;
   const kp = clave(PROBLEMA, r.dolor, PISTAS_PROBLEMA)?.k;
   return kp ? AUDIO_PROBLEMA[kp] : 1;
 }

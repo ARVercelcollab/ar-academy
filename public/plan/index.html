@@ -1227,24 +1227,24 @@ var S=[
    "Quiero que sea mi primera fuente de ingresos: de 2.000 € a 5.000 €",
    "Voy con todo: más de 5.000 €"],c:corto},
 
- {t:"¿Has trabajado ya con alguna marca?",o:[
-   "Nunca",
-   "A cambio de producto",
-   "Alguna vez pagada",
-   "Cobro de marcas con regularidad"],c:corto},
-
- {t:"¿Cuánto tiempo le puedes dedicar a la semana?",o:[
-   "Menos de 2 horas",
-   "De 2 a 5 horas",
+ /* Carlos, 30-11: las horas sustituyen a la de las marcas y a la de tiempo de antes. */
+ {t:"¿Cuántas horas a la semana le vas a dedicar para conseguir tus objetivos de 2027?",o:[
+   "Menos de 5 horas",
    "De 5 a 10 horas",
-   "Más de 10 horas"],c:corto},
+   "De 10 a 20 horas",
+   "Las que hagan falta: voy con todo"],c:corto},
 
- /* La única para desarrollar. Va a su nota de GHL, sale citada en su plan y, por palabras, cambia
-    el caso o añade una clase (sin IA). */
- {t:"¿Qué te gustaría conseguir en 2027, específicamente? ¿Y qué te ha impedido hacerlo hasta ahora?",
-  h:"Cuéntamelo en un párrafo: qué quieres conseguir, con qué marcas te gustaría trabajar y qué te ha frenado. Cuanto más me cuentes, más personalizado será tu plan.",
-  k:"texto",ph:"Por ejemplo: quiero trabajar con marcas de cosmética este año, pero me da vergüenza grabarme y no sé qué publicar…",
+ /* Las dos para desarrollar. Van a su nota de GHL; la 7 (o la 6 si la 7 está vacía) sale citada en
+    su plan y, por palabras, las dos juntas cambian el caso o añaden una clase (sin IA). */
+ {t:"¿Qué te gustaría conseguir en 2027, específicamente?",
+  h:"Cuanto más me cuentes, más personalizado puedo preparar tu plan.",
+  k:"texto",ph:"Por ejemplo: quiero trabajar con marcas de cosmética y cobrar por mis fotos…",
   c:function(){return 'Tu 2027 ✓'}},
+
+ {t:"¿Y qué te ha impedido conseguirlo hasta ahora?",
+  h:"Cuanto más me cuentes, más personalizado puedo preparar tu plan.",
+  k:"texto",opcional:1,ph:"Por ejemplo: me da vergüenza grabarme y no sé qué publicar…",
+  c:function(){return 'Lo que te frena ✓'}},
 
  /* filtro:1 → la opción 1 (curiosear) manda a la pantalla de descalificación. */
  {t:"Una última pregunta antes de armar tu plan 2027",
@@ -1391,8 +1391,10 @@ qb.addEventListener('click',function(e){
   }
 });
 
-/* La 7: al menos una frase (Carlos, 26-11: «cuanto más me cuente, más podré personalizar el plan»). */
+/* La 6: al menos una frase (Carlos, 26-11: «cuanto más me cuente, más podré personalizar el plan»).
+   La 7 se puede dejar vacía (Carlos, 30-11). */
 function textoOk(){
+  if(S[i].opcional) return true;
   var v=(ans[i]||'').trim(), av=document.getElementById('qerr');
   if(v.length>=12){ if(av) av.remove(); return true; }
   if(!av){ av=document.createElement('p'); av.id='qerr'; av.setAttribute('role','alert'); av.style.cssText='color:#D9436B;font-size:12.5px;margin:10px 0 0'; qb.appendChild(av); }
@@ -1511,9 +1513,9 @@ function enviarCRM(eid,codigo){
     ingresos_actuales:ans[1]||'',
     dolor_principal:ans[2]||'',
     objetivo_ingresos:ans[3]||'',
-    experiencia_marcas:ans[4]||'',
-    tiempo_semana:ans[5]||'',
-    conseguir_2027:ans[6]||'',
+    tiempo_semana:ans[4]||'',
+    conseguir_2027:ans[5]||'',
+    impedimento_2027:ans[6]||'',
     punto_actual:ans[7]||'',  // solo para la nota: aquí siempre llega «activamente buscando…»
     codigo:codigo||'',        // el del mensaje de WhatsApp: une su WhatsApp con su ficha
     version:'2027'
@@ -1562,7 +1564,7 @@ function finish(){
     },250);
     setTimeout(function(){ irse({nombre:DATOS.nombre||'', gratis:1, v:2027, codigo:codigo, resumen:resumen,
       demo:{nombre:DATOS.nombre, edad:DATOS.edad, pais:pfp[1], ocupacion:ans[0]||'', ingresos:ans[1]||'', dolor:ans[2]||'',
-        objetivo:ans[3]||'', marcas:ans[4]||'', tiempo:ans[5]||'', texto:ans[6]||'', codigo:codigo}}); },900);
+        objetivo:ans[3]||'', tiempo:ans[4]||'', texto:ans[5]||'', impedimento:ans[6]||'', codigo:codigo}}); },900);
     return;
   }
   setTimeout(function(){

@@ -28,7 +28,8 @@ import {
  *   - el enfoque es 2027 y la marca personal va delante;
  *   - la hoja de ruta es la de The Perfect Model, con «La base de todo» como paso 2 y la marca
  *     personal en el 5 (negocio.md §2bis), y la salida a AR Agency;
- *   - tres preguntas nuevas: la 5 (marcas), la 6 (tiempo) y la 7, un párrafo con sus palabras que
+ *   - tres preguntas nuevas (Carlos, 30-11): la 5 (horas a la semana), la 6 (qué quiere conseguir) y la
+ *     7 (qué se lo ha impedido, puede ir vacía), con sus palabras: la 7 (o la 6) sale citada y las dos,
  *     sale citado en el plan y que, por palabras, cambia el caso o añade una clase (sin IA);
  *   - una sola sección, «Tu hoja de ruta entera», con su objetivo 2027 y cuánto se paga de verdad
  *     según el trabajo (Carlos, 29-11 y 30-11: sin «Dónde estás» ni «A dónde vas» por separado);
@@ -123,32 +124,19 @@ export const CLASE_POSADO = {
 };
 
 // ── Opciones literales de las preguntas nuevas (public/plan/index.html, `var S`) ───────────────
-export const MARCAS = {
-  nunca: "Nunca",
-  producto: "A cambio de producto",
-  alguna: "Alguna vez pagada",
-  regular: "Cobro de marcas con regularidad",
-} as const;
 export const TIEMPO = {
-  menos2: "Menos de 2 horas",
-  de2a5: "De 2 a 5 horas",
+  menos5: "Menos de 5 horas",
   de5a10: "De 5 a 10 horas",
-  mas10: "Más de 10 horas",
+  de10a20: "De 10 a 20 horas",
+  todo: "Las que hagan falta: voy con todo",
 } as const;
-type ClaveMarcas = keyof typeof MARCAS;
 type ClaveTiempo = keyof typeof TIEMPO;
 
-const PISTAS_MARCAS: [RegExp, ClaveMarcas][] = [
-  [/regularidad|con frecuencia/, "regular"],
-  [/pagada|me pagaron/, "alguna"],
-  [/producto|canje/, "producto"],
-  [/nunca/, "nunca"],
-];
 const PISTAS_TIEMPO: [RegExp, ClaveTiempo][] = [
-  [/menos de 2/, "menos2"],
-  [/2 a 5/, "de2a5"],
+  [/menos de 5/, "menos5"],
   [/5 a 10/, "de5a10"],
-  [/mas de 10/, "mas10"],
+  [/10 a 20/, "de10a20"],
+  [/hagan falta|con todo/, "todo"],
 ];
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
@@ -202,41 +190,23 @@ function normal(v: string): string {
 // Dónde está ella, según lo que marcó en la pregunta 3, con la numeración de The Perfect Model.
 export const INICIO: Record<ClaveProblema, number> = { empezar: 1, marca: 5, negociar: 9, colaboraciones: 5 };
 
-const LINEA_MARCAS: Record<ClaveMarcas, { chip: string; linea: string }> = {
-  nunca: {
-    chip: "Nunca con marcas",
-    linea: "Todavía no has trabajado con marcas, y no pasa nada: es el punto de partida de casi todas mis alumnas.",
-  },
-  producto: {
-    chip: "Con marcas, a cambio de producto",
-    linea: "Ya has colaborado con marcas a cambio de producto. **El siguiente paso es que te paguen.**",
-  },
-  alguna: {
-    chip: "Alguna marca ya le ha pagado",
-    linea: "Alguna marca ya te ha pagado. **Ahora toca que no sea algo puntual.**",
-  },
-  regular: {
-    chip: "Ya cobra de marcas",
-    linea: "Ya cobras de marcas con regularidad. **Ahora toca cobrar más y elegir con quién.**",
-  },
-};
-
+// Las horas de la pregunta 5 (Carlos, 30-11).
 const LINEA_TIEMPO: Record<ClaveTiempo, { chip: string; linea: string }> = {
-  menos2: {
-    chip: "Menos de 2 h a la semana",
-    linea: "Le puedes dedicar **menos de 2 horas a la semana.** Se puede empezar así: lo importante no es cuántas horas, es no saltarte el orden.",
-  },
-  de2a5: {
-    chip: "De 2 a 5 h a la semana",
-    linea: "Le puedes dedicar **de 2 a 5 horas a la semana.** Es suficiente para avanzar paso a paso, si las usas en lo que toca.",
+  menos5: {
+    chip: "Menos de 5 h a la semana",
+    linea: "Le vas a dedicar **menos de 5 horas a la semana.** Se puede empezar así: lo importante no es cuántas horas, es no saltarte el orden.",
   },
   de5a10: {
     chip: "De 5 a 10 h a la semana",
-    linea: "Le puedes dedicar **de 5 a 10 horas a la semana.** Con ese tiempo, y siguiendo el orden, vas a pasos agigantados.",
+    linea: "Le vas a dedicar **de 5 a 10 horas a la semana.** Es suficiente para avanzar paso a paso, si las usas en lo que toca.",
   },
-  mas10: {
-    chip: "Más de 10 h a la semana",
-    linea: "Le puedes dedicar **más de 10 horas a la semana.** Tienes algo que muchas no tienen: tiempo de verdad. Úsalo en el orden correcto.",
+  de10a20: {
+    chip: "De 10 a 20 h a la semana",
+    linea: "Le vas a dedicar **de 10 a 20 horas a la semana.** Con ese tiempo, y siguiendo el orden, vas a pasos agigantados.",
+  },
+  todo: {
+    chip: "Las horas que hagan falta",
+    linea: "Le vas a dedicar **las horas que hagan falta.** Tienes algo que muchas no tienen: ganas de ir con todo. Úsalas en el orden correcto.",
   },
 };
 
@@ -528,7 +498,6 @@ export function armarPlan2027(
   const rp = clave(PROBLEMA, f.dolor, PISTAS_PROBLEMA);
   const ro = clave(OBJETIVO, f.objetivo, PISTAS_OBJETIVO);
   const rc = clave(OCUPACION, f.ocupacion, PISTAS_OCUPACION);
-  const rm = clave(MARCAS, f.marcas || "", PISTAS_MARCAS);
   const rt = clave(TIEMPO, f.tiempo || "", PISTAS_TIEMPO);
   const kp: ClaveProblema = rp?.k ?? "empezar";
   const ko = ro?.k ?? null;
@@ -536,11 +505,16 @@ export function armarPlan2027(
   const edad = typeof f.edad === "number" && Number.isFinite(f.edad) ? Math.round(f.edad) : null;
   const bp = POR_PROBLEMA[kp];
 
-  const texto = (f.texto2027 || "").replace(/\s+/g, " ").trim();
-  const regla = reglaDe(texto, edad, ko);
+  // Las dos abiertas (Carlos, 30-11): la 6, qué quiere conseguir, y la 7, qué se lo ha impedido. Las
+  // reglas de palabras miran las dos juntas; la cita es la 7, o la 6 si la 7 está vacía.
+  const limpio = (x?: string) => (x || "").replace(/\s+/g, " ").trim();
+  const conseguir = limpio(f.texto2027);
+  const impedimento = limpio(f.impedimento2027);
+  const regla = reglaDe([conseguir, impedimento].filter(Boolean).join(" "), edad, ko);
 
-  // «Esto me lo contaste tú»: su párrafo de la pregunta 7, tal cual. Si no lo hay, la opción de la 3,
-  // solo si es letra por letra una de las opciones: nunca se le pone en la boca algo que no dijo.
+  // «Esto me lo contaste tú»: su respuesta tal cual. Si no hay ninguna, la opción de la 3, solo si es
+  // letra por letra una de las opciones: nunca se le pone en la boca algo que no dijo.
+  const texto = impedimento || conseguir;
   const cita = texto ? (texto.length > 600 ? texto.slice(0, 597).replace(/\s+\S*$/, "") + "…" : texto) : rp?.exacta ? PROBLEMA[kp] : "";
   const citaRespuesta = texto
     ? "Gracias por contármelo. **Todo lo que viene ahora está construido sobre lo que me contaste.**"
@@ -554,7 +528,6 @@ export function armarPlan2027(
     edad !== null && edad >= 10 && edad <= 99 ? `${edad} años` : "",
     kc ? POR_OCUPACION[kc].chip : "",
     rp ? bp.chip : "",
-    rm ? LINEA_MARCAS[rm.k].chip : "",
     rt ? LINEA_TIEMPO[rt.k].chip : "",
   ].filter(Boolean);
 
@@ -563,7 +536,6 @@ export function armarPlan2027(
     linea: "al mes con tu imagen y tu marca personal",
     parrafos: [
       kc ? POR_OCUPACION[kc].linea : "",
-      rm ? LINEA_MARCAS[rm.k].linea : "",
       rt ? LINEA_TIEMPO[rt.k].linea : "",
       "No te voy a prometer una cifra, porque depende de ti: de tu constancia y del tiempo que le dediques. Lo que sí te enseño es **cuánto se paga de verdad según el trabajo**, para que tu meta tenga los pies en la tierra:",
     ].filter(Boolean),
@@ -630,10 +602,9 @@ export const EJEMPLOS: Ficha[] = [
     ingresos: "Menos de 750 €",
     objetivo: OBJETIVO.fuente, // el de las capturas de la cabecera de /plan (Carlos, 29-11)
     tags: [],
-    marcas: MARCAS.nunca,
-    tiempo: TIEMPO.de2a5,
-    texto2027:
-      "Quiero trabajar con marcas de cosmética este año. Me frena la cámara: me da mucha vergüenza grabarme y no sé qué publicar.",
+    tiempo: TIEMPO.menos5,
+    texto2027: "Quiero trabajar con marcas de cosmética este año y cobrar por mis fotos.",
+    impedimento2027: "Me frena la cámara: me da mucha vergüenza grabarme y no sé qué publicar.",
     codigo: "4821",
   },
   {
@@ -646,10 +617,9 @@ export const EJEMPLOS: Ficha[] = [
     ingresos: "Entre 750 € y 1.500 €",
     objetivo: OBJETIVO.fuente,
     tags: [],
-    marcas: MARCAS.producto,
     tiempo: TIEMPO.de5a10,
-    texto2027:
-      "Quiero que las marcas me paguen y no solo me manden producto. Tengo 34 años y dos hijos, y a veces siento que ya es tarde para empezar en serio.",
+    texto2027: "Quiero que las marcas me paguen y no solo me manden producto.",
+    impedimento2027: "Tengo 34 años y dos hijos, y a veces siento que ya es tarde para empezar en serio.",
     codigo: "3175",
   },
   {
@@ -662,10 +632,9 @@ export const EJEMPLOS: Ficha[] = [
     ingresos: "Entre 1.500 € y 3.000 €",
     objetivo: OBJETIVO.todo,
     tags: [],
-    marcas: MARCAS.alguna,
-    tiempo: TIEMPO.mas10,
-    texto2027:
-      "Ya hago trabajos para marcas, pero nunca sé cuánto cobrar ni cómo negociar los derechos de imagen. En 2027 quiero vivir de esto.",
+    tiempo: TIEMPO.todo,
+    texto2027: "En 2027 quiero vivir de esto.",
+    impedimento2027: "Ya hago trabajos para marcas, pero nunca sé cuánto cobrar ni cómo negociar los derechos de imagen.",
     codigo: "9062",
   },
 ];

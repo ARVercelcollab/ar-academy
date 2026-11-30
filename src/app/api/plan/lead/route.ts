@@ -97,9 +97,9 @@ const PREGUNTAS: [campo: string, texto: string][] = [
   ["dolor_principal", "¿Cuál es tu principal problema hoy para generar más ingresos con tu imagen?"],
   ["objetivo_ingresos", "¿Cuánto te gustaría generar al mes con tu imagen y tu marca personal?"],
   // Las del plan 2027 (preguntas 5, 6 y 7; rama plan-2027, 2026-11-29). Si no llegan, no salen.
-  ["experiencia_marcas", "¿Has trabajado ya con alguna marca?"],
-  ["tiempo_semana", "¿Cuánto tiempo le puedes dedicar a la semana?"],
-  ["conseguir_2027", "¿Qué te gustaría conseguir en 2027, específicamente? ¿Y qué te ha impedido hacerlo hasta ahora?"],
+  ["tiempo_semana", "¿Cuántas horas a la semana le vas a dedicar para conseguir tus objetivos de 2027?"],
+  ["conseguir_2027", "¿Qué te gustaría conseguir en 2027, específicamente?"],
+  ["impedimento_2027", "¿Y qué te ha impedido conseguirlo hasta ahora?"],
   ["punto_actual", "¿En qué punto estás hoy?"],
 ];
 
@@ -117,7 +117,7 @@ function notaFormulario(
   const lineas = [`Formulario del plan personalizado · ${fecha}`, ""];
   for (const [campo, texto] of PREGUNTAS) {
     // El párrafo de la 7 es largo: entra entero (hasta 1.500), en una línea, para que la setter lo lea.
-    const r = enLinea(b[campo], campo === "conseguir_2027" ? 1500 : 300);
+    const r = enLinea(b[campo], campo === "conseguir_2027" || campo === "impedimento_2027" ? 1500 : 300);
     if (r) lineas.push(texto, `→ ${r}`, "");
   }
   const codigo = enLinea(b.codigo, 6).replace(/\D/g, "");
@@ -520,7 +520,7 @@ export async function POST(req: Request) {
     tags.push(TAG_PLAN_2027);
     tags.push(
       tagAudio2027(
-        audio2027({ ocupacion, dolor: limpiar(b.dolor_principal, 900), marcas: limpiar(b.experiencia_marcas, 60) }),
+        audio2027({ ocupacion, dolor: limpiar(b.dolor_principal, 900) }),
       ),
     );
   }
@@ -551,9 +551,9 @@ export async function POST(req: Request) {
       // Plan 2027: solo los campos que ya existan en GHL (CAMPO_2027, src/lib/plan/ghl.ts).
       .concat(
         Object.entries({
-          experiencia_marcas: limpiar(b.experiencia_marcas, 60),
           tiempo_semana: limpiar(b.tiempo_semana, 60),
           conseguir_2027: limpiar(b.conseguir_2027, 1500),
+          impedimento_2027: limpiar(b.impedimento_2027, 1500),
           codigo_plan: limpiar(b.codigo, 6).replace(/\D/g, ""),
         })
           .filter(([k, v]) => v && CAMPO_2027[k as keyof typeof CAMPO_2027])
