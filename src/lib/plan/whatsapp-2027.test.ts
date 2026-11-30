@@ -132,6 +132,7 @@ async function enviar(cuerpo: Record<string, unknown>): Promise<Llamada[]> {
   process.env.GHL_TOKEN = "falso";
   process.env.GHL_LOCATION_ID = "LOCPRUEBA";
   process.env.PLAN_TOKEN_SECRET = "prueba-secreta-solo-para-test-0123456789";
+  process.env.MAILERLITE_TOKEN = "falso"; // para que el alta en MailerLite llegue a llamar (simulado)
   const llamadas: Llamada[] = [];
   globalThis.fetch = (async (entrada: string | URL | Request, init?: RequestInit) => {
     const url = String(entrada instanceof Request ? entrada.url : entrada);
@@ -212,6 +213,22 @@ test("ruta: el quiz 2027 deja la etiqueta del audio y el mensaje junto a plan_ur
     mensaje,
     `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
   );
+});
+
+const aMailerLite = (ll: Llamada[]) => ll.filter((l) => l.url.startsWith("https://connect.mailerlite.com/"));
+
+test("ruta: el quiz 2027 no entra en MailerLite (su plan no se manda por email)", async () => {
+  const ll = await enviar({ ...RESPUESTAS, version: "2027" });
+  assert.deepEqual(aMailerLite(ll).map((l) => l.metodo + " " + l.url), []);
+  // GHL sí se escribe (no es que la ruta haya salido antes).
+  assert.ok(ll.some((l) => l.url.endsWith("/contacts/upsert")));
+});
+
+test("ruta: el formulario de antes sigue entrando en «Plan personalizado» de MailerLite", async () => {
+  const ll = await enviar({ ...RESPUESTAS });
+  const ml = aMailerLite(ll);
+  assert.ok(ml.length > 0, "no llamó a MailerLite");
+  assert.ok(JSON.stringify(ml.map((l) => [l.url, l.cuerpo])).includes("201685594213975647"), "no va al grupo «Plan personalizado»");
 });
 
 test("ruta: el formulario de antes (sin version 2027) no lleva ni audio ni mensaje", async () => {

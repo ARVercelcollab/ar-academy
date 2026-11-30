@@ -738,7 +738,9 @@ export async function POST(req: Request) {
     const r = await Promise.allSettled([
       contacto().then(() => (enSuInstagram ? undefined : revisarOtrasFichas(contactId))),
       gratis ? planGratisEnGHL({ contactId, nombre, menosDe750, etiquetasPrevias }) : Promise.resolve(),
-      gratis ? altaPlanGratis() : Promise.resolve(),
+      // Las del quiz 2027 no entran en MailerLite: de momento su plan no se manda por email, solo por
+      // WhatsApp (Carlos, 30-11). Las del formulario de antes, igual que siempre.
+      gratis && !es2027 ? altaPlanGratis() : Promise.resolve(),
       gratis && aMeta
         ? solicitudPlanEnMeta({ eventId, contactId, email, telefono, nombre, euros: 0, navegador })
         : Promise.resolve(false),
