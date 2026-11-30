@@ -218,7 +218,7 @@ export function renderPlan2027(
     })
     .join("\n      ");
 
-  // En la captura de la izquierda de la cabecera de /plan, sus tres tarjetas (Carlos, mentalidad, posado).
+  // En la captura de la izquierda de la cabecera de /plan, sus tres tarjetas (mentalidad, Carlos, posado).
   const clases = (opts.vista === "pasos" ? clasesCaptura2027() : p.clases)
     .map((c, k) => {
       const hueco = !!c.hueco;
@@ -333,7 +333,7 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
   <div class="wrap">
     <span class="lab">02 · Tus primeras clases</span>
     <h2>Empieza por aquí. <span class="it">Hoy.</span></h2>
-    <p>Clases pensadas para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer. Míralas antes de nuestra llamada: así, cuando hablemos, ya sabes de qué va cada cosa.</p>
+    <p>Estas clases las elegimos para ti, según tus respuestas: para que tengas claridad para crear tu marca personal y sepas qué tienes que hacer. Míralas antes de nuestra llamada: así, cuando hablemos, ya sabes de qué va cada cosa.</p>
     <div class="prog"><span>Has visto <b id="pc">0 de ${p.clases.length}</b></span><span class="mbar"><i id="pb"></i></span></div>
     <div class="cls">
       ${clases}
@@ -344,7 +344,7 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
   <div class="wrap">
     <span class="lab">03 · Tu hoja de ruta entera</span>
     <h2>Los mismos pasos con los que trabajamos <span class="it">con las alumnas de mi mentoría.</span></h2>
-    <p>Esta es la hoja de ruta que sigo con mis alumnas en la academia, y hemos comprobado que funciona. Aquí abajo te dejo clases de cada paso para que lo tengas muy claro.</p>
+    <p>Esta es la hoja de ruta que sigo con mis alumnas en la academia, y hemos comprobado que funciona. Aquí abajo te dejo las clases que hemos elegido para tu caso, según lo que me contaste.</p>
     <div class="rv" id="rvh">
       <div class="clf" data-yt="${esc(p.videoRuta.yt)}">${miniatura(p.videoRuta.yt, !!opts.limpio)}<div class="play" aria-hidden="true"></div></div>
       <div class="rvt"><small>La hoja de ruta · contada por mí</small><h3>${esc(p.videoRuta.titulo)}</h3></div>
@@ -358,9 +358,9 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
 <section class="premio" id="revision">
   <div class="wrap">
     <span class="lab">04 · De regalo</span>
-    <span class="regalo">De regalo</span>
     <h2>La revisión <span class="it">de tu perfil.</span></h2>
     <p>Revisamos tu perfil y tus fotos: cuáles le sirven a una marca y cuáles no, y para qué trabajos encajas según lo que me contaste.</p>
+    <p>Tu perfil es tu carta de presentación como modelo y creadora. Antes de contratarte, una marca mira tu perfil y tu marca personal, porque no solo quiere belleza: quiere conexión, valores y marca.</p>
     <div class="cta-wrap">
       <a class="pillbtn big full btnwa" id="revbtn" href="${esc(p.waRevision)}" target="_blank" rel="noopener">Si todavía no has pedido tu revisión, agéndala aquí</a>
     </div>
@@ -372,6 +372,7 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
     <h2>Si estás lista, <span class="it">da el paso.</span></h2>
     <p>Si has visto todo esto y te hace sentido, ya sabes cómo trabajamos. Con esta hoja de ruta preparamos a cada alumna en todas sus facetas para que sea una profesional excelente, no solo como modelo o creadora, sino en todas las áreas de su vida. Y le abrimos un abanico de oportunidades en marcas, castings, pasarelas y contenido.</p>
     <p>Si tienes claro que quieres trabajar con nosotros: cada mes abrimos <b>un número limitado de plazas</b> en <b>The Perfect Model</b>, nuestro programa más avanzado, para trabajar conmigo y con mi equipo, acompañada de principio a fin. No trabajamos con todo el mundo, solo con chicas comprometidas y decididas.</p>
+    <p><b>Sin marca personal no hay carrera:</b> es lo que hace que las marcas te elijan y te paguen más.</p>
     <div class="wa">
       <small>Si estás lista para empezar, envíame este mensaje por WhatsApp</small>
       <p><span id="wamsg" data-w="${esc(WA_FRASE)}"></span><span class="caret"></span></p>

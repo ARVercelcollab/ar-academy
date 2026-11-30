@@ -103,13 +103,13 @@ const CLASE_CARLOS: Clase2027 = {
 };
 
 // Las tres tarjetas de la captura de la izquierda de la cabecera de /plan (Carlos, 30-11: «súper
-// importante» que salga la de Carlos; debajo, la mentalidad y la de posar con la foto de estudio de
+// importante» que salga la de Carlos, la segunda después de la mentalidad; después, la de posar con la foto de estudio de
 // Ari). SOLO para esa captura: en el plan, la de Carlos no sale hasta que tenga vídeo y la de posado
 // ya no va.
 export function clasesCaptura2027(): Clase2027[] {
   return [
-    CLASE_CARLOS,
     { ...MENTE, porQueTitulo: "Por qué la primera:" },
+    CLASE_CARLOS,
     { ...CLASE_POSADO, porQueTitulo: "Por qué:", porQue: "" },
   ];
 }
