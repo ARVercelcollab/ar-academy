@@ -29,10 +29,11 @@ import {
  *     personal en el 5 (negocio.md §2bis), y la salida a AR Agency;
  *   - tres preguntas nuevas: la 5 (marcas), la 6 (tiempo) y la 7, un párrafo con sus palabras que
  *     sale citado en el plan y que, por palabras, cambia el caso o añade una clase (sin IA);
- *   - una sola sección, «Tu hoja de ruta entera», con su objetivo 2027 y cuánto se paga en cada nivel
- *     (Carlos, 29-11: sin «Dónde estás» ni «A dónde vas» por separado);
- *   - «Tus primeros pasos», sin semanas: la mente, la clase de Carlos (solo en el plan), una chica
- *     que empezó donde ella y una clase por lo que contó, para verlas antes de la llamada;
+ *   - una sola sección, «Tu hoja de ruta entera», con su objetivo 2027 y cuánto se paga de verdad
+ *     según el trabajo (Carlos, 29-11 y 30-11: sin «Dónde estás» ni «A dónde vas» por separado);
+ *   - «Tus primeros pasos», sin semanas: la mente, la clase de Carlos (solo en el plan, cuando esté
+ *     montada), la de posado de Ari, una chica que empezó donde ella y una clase por lo que contó,
+ *     para verlas antes de la llamada;
  *   - de extra, como un premio, la revisión de su perfil por WhatsApp: ni oferta del mes ni precios.
  * El diseño es el de la página del plan de producción (render-2027.ts parte de render.ts).
  *
@@ -43,7 +44,9 @@ import {
 // El vídeo de Ari de arriba del plan (Bunny). Vacío: todavía no está grabado.
 export const VIDEO_ARI_2027 = "";
 // La clase de Carlos «Tu marca personal en 2027» (id de YouTube, oculto), montada con fragmentos del
-// módulo de marca personal. Vacío: en montaje.
+// módulo de marca personal. Vacío: en montaje, y su tarjeta NO sale en ningún plan (ni en producción ni
+// en la preview). En cuanto se pone aquí el id, aparece sola en todos los planes 2027, la segunda
+// (Carlos, 30-11).
 export const VIDEO_CARLOS_2027 = "";
 
 // ── Las imágenes de las clases ──────────────────────────────────────────────────────────────
@@ -128,7 +131,7 @@ const PISTAS_TIEMPO: [RegExp, ClaveTiempo][] = [
 export type Video2027 = { yt: string; start?: number; titulo: string; etiqueta: string };
 /** Una clase de «Tus primeros pasos», con la forma de las de producción (render.ts). */
 export type Clase2027 = Video2027 & { porQueTitulo: string; porQue: string; hueco?: boolean; imagen?: string };
-export type Nivel = { s: number; nombre: string; cifras: string; suyo: boolean };
+export type Nivel = { s: number; nombre: string; cifras: string; ejemplo?: string; suyo: boolean };
 export type Paso2027 = {
   n: string;
   nombre: string;
@@ -214,25 +217,30 @@ const LINEA_TIEMPO: Record<ClaveTiempo, { chip: string; linea: string }> = {
 
 const CIFRA: Record<ClaveObjetivo, string> = { extra: "De 1.000 € a 2.000 €", fuente: "De 2.000 € a 5.000 €", todo: "Más de 5.000 €" };
 
-// Cuánto se paga de verdad en cada nivel: SOLO cifras ya publicadas, ninguna nueva. Es una propuesta
-// pendiente del OK de Carlos y Ari (decisiones.md, «las dos escalas de tarifa no cuadran»):
-//   · las dos primeras, del vídeo público de Ari «La verdad sobre cuánto gana una modelo» (lCrUKF0oWdQ);
-//   · la tercera, de los briefs reales que ya enseña /plan (una jornada de 719,48 € + 20 %).
-// Cada nivel abre ese vídeo en su capítulo (1:50, 2:54 y 3:35).
+// Cuánto se paga de verdad, por tipo de trabajo y no solo por nivel (Carlos, 30-11: «hay muchas marcas
+// que pagan más y va a depender del modelo de trabajo que elijan; en campañas publicitarias se paga
+// mucho más»). SOLO cifras ya publicadas, pendientes del OK de Carlos:
+//   · para empezar y con experiencia, del vídeo público de Ari «La verdad sobre cuánto gana una modelo»
+//     (lCrUKF0oWdQ): 1:50 y 2:54;
+//   · campañas, de los castings reales que enseña la landing de /plan: jornadas de 450-500 €, 600 € y
+//     719,48-899,35 €; derechos de 550 €, 1.700 € y 2.700 €. Abre el vídeo en el 3:35, donde Ari habla
+//     de campañas y derechos de imagen.
+// «Por aquí va tu objetivo», según lo que marcó en la pregunta del objetivo.
 function niveles(ko: ClaveObjetivo | null): Nivel[] {
   const suyo = ko === "extra" ? 0 : ko === "fuente" ? 1 : ko === "todo" ? 2 : -1;
   return [
     {
       s: 110,
-      nombre: "La que empieza",
-      cifras: "E-commerce, de 80 a 200 € · marcas pequeñas, de 100 a 300 € · UGC, de 50 a 150 €",
+      nombre: "Para empezar",
+      cifras: "UGC, de 50 a 150 € por vídeo · e-commerce, de 80 a 200 € · marcas pequeñas, de 100 a 300 €",
       suyo: suyo === 0,
     },
-    { s: 174, nombre: "La que ya tiene experiencia", cifras: "De 200 a 500 € la jornada", suyo: suyo === 1 },
+    { s: 174, nombre: "Con experiencia", cifras: "De 200 a 500 € la jornada", suyo: suyo === 1 },
     {
       s: 215,
-      nombre: "La profesional, con agencia",
-      cifras: "En los briefs reales que nos llegan, una jornada en torno a 700 €, y los derechos de imagen aparte",
+      nombre: "Campañas publicitarias",
+      cifras: "En castings reales, la jornada de 450 a 900 €, y los derechos de imagen aparte, de 550 a 2.700 €",
+      ejemplo: "Ejemplo: protagonista de campaña, 719 € la jornada + 2.700 € de derechos, en un día.",
       suyo: suyo === 2,
     },
   ];
@@ -532,7 +540,7 @@ export function armarPlan2027(
       kc ? POR_OCUPACION[kc].linea : "",
       rm ? LINEA_MARCAS[rm.k].linea : "",
       rt ? LINEA_TIEMPO[rt.k].linea : "",
-      "No te voy a prometer una cifra, porque depende de ti: de tu constancia y del tiempo que le dediques. Lo que sí te enseño es **cuánto se paga de verdad en cada nivel**, para que tu meta tenga los pies en la tierra:",
+      "No te voy a prometer una cifra, porque depende de ti: de tu constancia y del tiempo que le dediques. Lo que sí te enseño es **cuánto se paga de verdad según el trabajo**, para que tu meta tenga los pies en la tierra:",
     ].filter(Boolean),
   };
   const cuanto = cuantoGana(0);
@@ -548,16 +556,20 @@ export function armarPlan2027(
       porQueTitulo: "Por qué la primera:",
       porQue: "la cabeza va antes que la técnica. Es el paso 1 de tu hoja de ruta, y el que casi todas se saltan.",
     },
-    {
-      yt: VIDEO_CARLOS_2027,
-      titulo: "Tu marca personal en 2027 · con Carlos",
-      etiqueta: "Solo en tu plan",
-      porQueTitulo: "Por qué:",
-      porQue:
-        "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
-      hueco: !VIDEO_CARLOS_2027,
-      imagen: "/plan/2027/carlos-marca-personal.jpg",
-    },
+    // La de Carlos, solo cuando tenga vídeo (VIDEO_CARLOS_2027): mientras tanto no sale.
+    ...(VIDEO_CARLOS_2027
+      ? [
+          {
+            yt: VIDEO_CARLOS_2027,
+            titulo: "Tu marca personal en 2027 · con Carlos",
+            etiqueta: "Solo en tu plan",
+            porQueTitulo: "Por qué:",
+            porQue:
+              "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
+            imagen: "/plan/2027/carlos-marca-personal.jpg",
+          },
+        ]
+      : []),
     {
       ...CLASE_POSADO,
       porQueTitulo: "Por qué:",

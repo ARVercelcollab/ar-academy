@@ -16,14 +16,14 @@ export const CAMPO = {
   objetivo_ingresos: "KEy5615AVTdYDoTLHVLv",
 } as const;
 
-// Las preguntas nuevas del plan 2027 (5, 6 y 7) y el código del mensaje de WhatsApp. Sus campos
-// todavía NO existen en GHL: hasta que se creen y se pongan aquí sus ids, se quedan vacíos y el plan
-// sale sin ellos (sin la cita de la pregunta 7, por ejemplo). Rama plan-2027, 2026-11-29.
+// Las preguntas nuevas del plan 2027 (5, 6 y 7) y el código del mensaje de WhatsApp. Creados en GHL
+// el 2026-11-30 con «Plan 2027 ·» delante (Carlos). Si uno se deja vacío, ese dato no se guarda y el
+// plan sale sin él (sin la cita de la pregunta 7, por ejemplo).
 export const CAMPO_2027 = {
-  experiencia_marcas: "",
-  tiempo_semana: "",
-  conseguir_2027: "",
-  codigo_plan: "",
+  experiencia_marcas: "0bYJpIXWORjtlKcx8MN0", // Plan 2027 · Experiencia con marcas (contact.plan_2027__experiencia_con_marcas)
+  tiempo_semana: "AnycZpv9ev8H7Y1o48A8", // Plan 2027 · Tiempo a la semana (contact.plan_2027__tiempo_a_la_semana)
+  conseguir_2027: "zkLWlh3Ui2isGQSWq2lK", // Plan 2027 · Qué quiere conseguir en 2027 (contact.plan_2027__qu_quiere_conseguir_en_2027)
+  codigo_plan: "CxSaAWQ4E16nsBXgcPo4", // Plan 2027 · Código (contact.plan_2027__cdigo)
 } as const;
 
 export type Ficha = {

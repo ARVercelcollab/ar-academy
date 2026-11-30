@@ -7,7 +7,7 @@ import { ETIQUETA_EJEMPLO, FOTO_CAPTURA, FOTOGRAMA_CLASE, TITULO_CORTO } from ".
  * El plan 2027 con el MISMO diseño que la página del plan de producción (render.ts): su CSS, su
  * cabecera, sus tarjetas de clase, su ruta y su guion. Lo que cambia es el contenido (Carlos, 29-11):
  *   01 · Tu hoja de ruta entera: los 10 pasos de la mentoría, «estás aquí», su objetivo 2027 y cuánto
- *        se paga de verdad en cada nivel (en vez de «Dónde estás» y «A dónde vas»);
+ *        se paga de verdad según el trabajo (en vez de «Dónde estás» y «A dónde vas»);
  *   02 · Tus primeros pasos: clases para tener claridad, para verlas antes de la llamada (sin semanas);
  *   03 · Extra: la revisión de su perfil, en otro color, como un premio;
  *   y «Para quién no es», como en producción.
@@ -58,6 +58,8 @@ const CSS_2027 = `<style>
 .niv .cap{align-items:flex-start}
 .niv .capn b{display:block;color:var(--tx);font-weight:500;margin-bottom:2px}
 .niv .fuente{font-size:12px;color:var(--tx-3) !important;margin:10px 0 0}
+.capn .ej{display:block;margin:7px 0 2px;padding-left:10px;border-left:2px solid var(--oro);color:var(--tx);font-size:13.5px;line-height:1.4}
+.niv .dep{margin:16px 0 0;font-size:15.5px;line-height:1.45;color:var(--tx)}
 .mptag{display:inline-flex;align-items:center;margin:0 0 10px;font-size:9.5px;letter-spacing:.14em;color:var(--tx);background:var(--oro);padding:5px 9px;font-weight:500;text-transform:uppercase}
 .st.aqui .stn{background:var(--vino);color:#fff;border-color:var(--vino)}
 .premio{background:var(--vino);color:#fff;padding:64px 0}
@@ -156,9 +158,8 @@ header,#ruta,#revision,#paraquien,footer,.rp{display:none!important}
 #clases h2,#clases .wrap>p{display:none!important}
 #clases .prog{margin:0 0 16px}
 .cls{gap:16px}
-.cls .cl:nth-child(n+4){display:none!important}
+.cls .cl:nth-child(n+3){display:none!important}
 .cl{opacity:1!important;transform:none!important}
-.cl .clb2{display:none}
 </style>`,
   niveles: `<style>
 header,#clases,#revision,#paraquien,footer,.rp{display:none!important}
@@ -179,7 +180,7 @@ export function renderPlan2027(
   const niveles = p.niveles
     .map(
       (n) =>
-        `<li><button class="cap" data-start="${seg(n.s)}"><span class="capt">${mmss(seg(n.s))}</span><span class="capn"><b>${esc(n.nombre)}</b>${esc(n.cifras)}${n.suyo ? "<em>Por aquí va tu objetivo</em>" : ""}</span></button></li>`,
+        `<li><button class="cap" data-start="${seg(n.s)}"><span class="capt">${mmss(seg(n.s))}</span><span class="capn"><b>${esc(n.nombre)}</b>${esc(n.cifras)}${n.ejemplo ? `<span class="ej">${esc(n.ejemplo)}</span>` : ""}${n.suyo ? "<em>Por aquí va tu objetivo</em>" : ""}</span></button></li>`,
     )
     .join("\n        ");
 
@@ -300,15 +301,16 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
     }
     ${p.objetivo.parrafos.map((x) => `<p>${rico(x)}</p>`).join("\n    ")}
     <div class="niv">
-      <small>Cuánto se paga de verdad en cada nivel</small>
+      <small>Cuánto se paga de verdad, según el trabajo</small>
       <div class="rv" id="rv">
         <div class="clf" data-yt="${esc(p.videoNiveles.yt)}">${miniatura(p.videoNiveles.yt, !!opts.limpio)}${opts.limpio ? `<span class="clet"><small>Clase · 9 min</small>${esc(TITULO_CORTO[p.videoNiveles.yt] || p.videoNiveles.titulo)}</span>` : ""}<div class="play" aria-hidden="true"></div></div>
-        <div class="rvt"><small>Te lo cuento en esta clase · toca un nivel y empieza ahí</small></div>
+        <div class="rvt"><small>Te lo cuento en esta clase · toca uno y empieza ahí</small></div>
       </div>
       <div class="caps"><ol>
         ${niveles}
       </ol></div>
-      <p class="fuente">Las dos primeras cifras son las que cuento en el vídeo. La tercera sale de los briefs reales de castings que nos llegan a la agencia. Cambian según la marca, el uso de la imagen y el país.</p>
+      <p class="dep">Depende del trabajo que elijas: lo que más paga son las campañas, y casi nadie sabe que los derechos de imagen se cobran aparte.</p>
+      <p class="fuente">Las cifras para empezar y con experiencia son las que cuento en el vídeo. Las de campañas salen de castings reales que nos llegan a la agencia. Cambian según la marca, el uso de la imagen y el país.</p>
     </div>
     <div class="route" id="route">
       <div class="rline"><i id="rl"></i></div>
