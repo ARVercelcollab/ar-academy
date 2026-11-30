@@ -23,6 +23,8 @@ const ETIQUETA = new Map<string, string>([
 ]);
 
 export async function POST(req: Request) {
+  // Fuera de producción no se toca GHL (preview del plan 2027).
+  if (process.env.VERCEL_ENV !== "production") return NextResponse.json({ ok: true, demo: true });
   let b: Record<string, unknown>;
   try {
     b = JSON.parse(await req.text());

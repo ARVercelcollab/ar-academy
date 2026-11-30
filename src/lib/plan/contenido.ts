@@ -102,9 +102,9 @@ export const OBJETIVO = {
   todo: "Voy con todo: más de 5.000 €",
 } as const;
 
-type ClaveProblema = keyof typeof PROBLEMA;
-type ClaveObjetivo = keyof typeof OBJETIVO;
-type ClaveOcupacion = keyof typeof OCUPACION;
+export type ClaveProblema = keyof typeof PROBLEMA;
+export type ClaveObjetivo = keyof typeof OBJETIVO;
+export type ClaveOcupacion = keyof typeof OCUPACION;
 
 function normal(v: string): string {
   return (v || "")
@@ -117,7 +117,7 @@ function normal(v: string): string {
 
 /** Coincidencia exacta con una opción; si no, por palabras clave (por si la setter corrigió el
  *  campo a mano en GHL). Devuelve null si no hay forma de saberlo. */
-function clave<T extends Record<string, string>>(
+export function clave<T extends Record<string, string>>(
   tabla: T,
   valor: string,
   pistas: [RegExp, keyof T][],
@@ -130,18 +130,18 @@ function clave<T extends Record<string, string>>(
   return p ? { k: p[1], exacta: false } : null;
 }
 
-const PISTAS_PROBLEMA: [RegExp, ClaveProblema][] = [
+export const PISTAS_PROBLEMA: [RegExp, ClaveProblema][] = [
   [/negoci/, "negociar"],
   [/colabora/, "colaboraciones"],
   [/marca personal|posicion/, "marca"],
   [/empezar|por donde|paso a paso/, "empezar"],
 ];
-const PISTAS_OBJETIVO: [RegExp, ClaveObjetivo][] = [
+export const PISTAS_OBJETIVO: [RegExp, ClaveObjetivo][] = [
   [/extra|1\.?000 ?€? a 2\.?000/, "extra"],
   [/primera fuente|2\.?000 ?€? a 5\.?000/, "fuente"],
   [/con todo|mas de 5\.?000/, "todo"],
 ];
-const PISTAS_OCUPACION: [RegExp, ClaveOcupacion][] = [
+export const PISTAS_OCUPACION: [RegExp, ClaveOcupacion][] = [
   [/vivo de ello|tiempo completo/, "vive"],
   [/colaboracion/, "colabora"],
   [/cuenta ajena|de cero/, "cero"],
@@ -150,14 +150,14 @@ const PISTAS_OCUPACION: [RegExp, ClaveOcupacion][] = [
 ];
 
 /** «1:50», «18:10». */
-function mmss(s: number): string {
+export function mmss(s: number): string {
   const m = Math.floor(s / 60);
   const r = s % 60;
   return `${m}:${r < 10 ? "0" + r : r}`;
 }
 
 // ── Los vídeos (todos comprobados con oEmbed el 2026-10-07: públicos y embebibles) ──
-const YT = {
+export const YT = {
   mapa: "yf1uPBwX3gg", // Cómo ser Modelo Profesional en 2026 (Empezando desde CERO) · 16:10
   marcaCorta: "Rt9QCiGn90Q", // Sin MARCA PERSONAL no hay carrera como MODELO en 2026 · 6:32
   publicidad: "xlgModVDtgM", // El trabajo mejor pagado en el MODELAJE · 8:31
@@ -169,11 +169,11 @@ const YT = {
 
 // Capítulos exactos de lCrUKF0oWdQ: 1:50 principiante · 2:54 con experiencia · 3:35 profesional
 // · 5:45 versatilidad.
-const START_OBJETIVO: Record<ClaveObjetivo, number> = { extra: 110, fuente: 174, todo: 215 };
+export const START_OBJETIVO: Record<ClaveObjetivo, number> = { extra: 110, fuente: 174, todo: 215 };
 const START_VERSATILIDAD = 345;
 
-type ClaseBase = Omit<Clase, "porQueTitulo" | "porQue">;
-const C: Record<"mapa" | "marcaCorta" | "publicidad" | "mente", ClaseBase> = {
+export type ClaseBase = Omit<Clase, "porQueTitulo" | "porQue">;
+export const C: Record<"mapa" | "marcaCorta" | "publicidad" | "mente", ClaseBase> = {
   mapa: { yt: YT.mapa, titulo: "Cómo ser Modelo Profesional en 2026 (Empezando desde CERO)", etiqueta: "Clase · 16 min" },
   marcaCorta: { yt: YT.marcaCorta, titulo: "Sin MARCA PERSONAL no hay carrera como MODELO en 2026", etiqueta: "Clase · 7 min" },
   // Capítulo «Cuánto puede cobrar una modelo y qué son los derechos de imagen».
@@ -181,7 +181,7 @@ const C: Record<"mapa" | "marcaCorta" | "publicidad" | "mente", ClaseBase> = {
   mente: { yt: YT.mente, titulo: "Reprogramar tu mente también es parte del modelaje", etiqueta: "Clase · 6 min" },
 };
 
-function cuantoGana(start: number): ClaseBase {
+export function cuantoGana(start: number): ClaseBase {
   return {
     yt: YT.cuantoGana,
     start: start || undefined,
@@ -190,7 +190,7 @@ function cuantoGana(start: number): ClaseBase {
   };
 }
 
-const MENTE: Clase = {
+export const MENTE: Clase = {
   ...C.mente,
   porQueTitulo: "Por qué:",
   porQue: "la cabeza va antes que la técnica. Es el paso 1 del camino, empieces por donde empieces.",
@@ -199,8 +199,8 @@ const MENTE: Clase = {
 // ── La clase 4: una chica que empezó donde tú ─────────────────────────────────
 // Los minutos marcados con ≈ salen de la posición de la frase en la transcripción (±30 s) y
 // arrancan 30 s antes para no cortarla. Hay que comprobarlos en el reproductor.
-type ClaveCaso = "mar" | "frida" | "alba" | "kim" | "monica" | "laura" | "padres";
-const CASOS: Record<ClaveCaso, ClaseBase & { semana: string }> = {
+export type ClaveCaso = "mar" | "frida" | "alba" | "kim" | "monica" | "laura" | "padres";
+export const CASOS: Record<ClaveCaso, ClaseBase & { semana: string }> = {
   // Entero: es el más corto de todos (5:39). Vende la formación, no la Comunidad.
   mar: {
     yt: "oP92cnKRY64",
@@ -256,16 +256,16 @@ const CASOS: Record<ClaveCaso, ClaseBase & { semana: string }> = {
   },
 };
 
-type CasoElegido = { k: ClaveCaso; clase: Clase };
+export type CasoElegido = { k: ClaveCaso; clase: Clase };
 
-function caso(k: ClaveCaso, porQue: string, porQueTitulo = "Por qué ella:"): CasoElegido {
+export function caso(k: ClaveCaso, porQue: string, porQueTitulo = "Por qué ella:"): CasoElegido {
   const b = CASOS[k];
   return { k, clase: { yt: b.yt, start: b.start, titulo: b.titulo, etiqueta: b.etiqueta, porQueTitulo, porQue } };
 }
 
 /** El caso por parecido, nunca por espectacularidad (videos.md §3.4). Se aplica la primera
  *  regla que encaje; lo que la setter sepa por la conversación manda sobre esta tabla. */
-function elegirCaso(
+export function elegirCaso(
   kp: ClaveProblema,
   ko: ClaveObjetivo | null,
   kc: ClaveOcupacion | null,
@@ -330,9 +330,9 @@ function claseObjetivo(ko: ClaveObjetivo | null): Clase {
 
 // ── Por PROBLEMA ──────────────────────────────────────────────────────────────
 // dijo: si sabemos qué problema marcó (si no, el contenido es el de «empezar», sin darlo por dicho).
-type Ctx = { dijo: boolean; ko: ClaveObjetivo | null; caso: CasoElegido };
+export type Ctx = { dijo: boolean; ko: ClaveObjetivo | null; caso: CasoElegido };
 
-type BloqueProblema = {
+export type BloqueProblema = {
   h1: [string, string];
   chip: string;
   citaRespuesta: string;
@@ -350,7 +350,7 @@ function pasoCaso(ctx: Ctx): Paso {
   return { t: "Escucha a alguien que empezó donde tú", p: CASOS[ctx.caso.k].semana };
 }
 
-const POR_PROBLEMA: Record<ClaveProblema, BloqueProblema> = {
+export const POR_PROBLEMA: Record<ClaveProblema, BloqueProblema> = {
   empezar: {
     h1: ["se acabó", "adivinar."],
     chip: "«No sé por dónde empezar»",
@@ -511,8 +511,8 @@ const POR_PROBLEMA: Record<ClaveProblema, BloqueProblema> = {
 // ── Por OBJETIVO ──────────────────────────────────────────────────────────────
 // {cn} = el número de la clase de «cuánto gana una modelo» en su plan (la 2, o la 1 si su
 // problema es «colaboraciones»). No se promete ninguna cifra: las dice Ari en la clase.
-type BloqueObjetivo = { chip: string; titulo: [string, string]; parrafos: string[] };
-const POR_OBJETIVO: Record<ClaveObjetivo, BloqueObjetivo> = {
+export type BloqueObjetivo = { chip: string; titulo: [string, string]; parrafos: string[] };
+export const POR_OBJETIVO: Record<ClaveObjetivo, BloqueObjetivo> = {
   extra: {
     chip: "Quiere un ingreso extra",
     titulo: ["Un ingreso extra,", "sin dejar lo tuyo."],
@@ -553,7 +553,7 @@ const SIN_OBJETIVO: BloqueObjetivo = {
 };
 
 // ── Por OCUPACIÓN ─────────────────────────────────────────────────────────────
-const POR_OCUPACION: Record<ClaveOcupacion, { chip: string; linea: string; organiza: string }> = {
+export const POR_OCUPACION: Record<ClaveOcupacion, { chip: string; linea: string; organiza: string }> = {
   vive: {
     chip: "Ya vive de su imagen",
     linea: "Ya vives de tu imagen, y eso es mucho camino hecho. Ahora toca **ordenarlo, para que crezca y lo cobres como vale.**",
@@ -679,7 +679,7 @@ export const CASO_POR_PROBLEMA: Partial<Record<ClaveProblema, Caso>> = {};
 // escrito, en todos los planes. El vídeo de la oferta no va en el plan: se
 // manda aparte a quien ya quiere entrar. Oculto en YouTube, 18:28. Los capítulos salen de su
 // transcripción; cada uno arranca un par de segundos antes de que ella empiece la frase.
-const VIDEO_RUTA: VideoRuta = {
+export const VIDEO_RUTA: VideoRuta = {
   yt: "a5wyV3hVgu8",
   titulo: "LOS PASOS EXACTOS PARA VIVIR DEL MODELAJE EN 2026 / 2027",
   etiqueta: "Vídeo · 18 min",

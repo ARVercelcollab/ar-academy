@@ -3,6 +3,9 @@ import { leerFicha } from "./ghl";
 import { armarPlan } from "./contenido";
 import { renderPlan, esc } from "./render";
 import { SUBIDA_COMUNIDAD } from "@/lib/comunidad";
+import { armarPlan2027 } from "./plan-2027";
+import { usarPlan2027 } from "./version";
+import { renderPlan2027 } from "./render-2027";
 
 // Hasta el 30-11, todas ven el cierre del workshop y la Comunidad, también con el enlace de la
 // formación que ya tengan en el WhatsApp (Carlos, 2026-11-03 y 2026-11-04). Solo la que lleva esta
@@ -47,6 +50,13 @@ export async function servirPlan(req: Request, token: string, cierre: "formacion
     cierre = "comunidad";
   }
   try {
+    // El plan 2027 solo para las que rellenaron el formulario nuevo (etiqueta `plan 2027`); los planes
+    // de antes, igual que siempre (src/lib/plan/version.ts). En las previews, siempre el 2027.
+    const produccion = process.env.VERCEL_ENV === "production";
+    if (usarPlan2027(ficha.tags, produccion)) {
+      const html2027 = renderPlan2027(armarPlan2027(ficha, token, { previa, demo: false, huecos: !produccion }));
+      return new Response(html2027, { status: 200, headers: cabeceras });
+    }
     const html = renderPlan(armarPlan(ficha, token, { previa, cierre }));
     return new Response(html, { status: 200, headers: cabeceras });
   } catch (e) {

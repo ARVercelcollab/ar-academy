@@ -16,6 +16,21 @@ export const CAMPO = {
   objetivo_ingresos: "KEy5615AVTdYDoTLHVLv",
 } as const;
 
+// Las preguntas nuevas del plan 2027 (5, 6 y 7) y el código del mensaje de WhatsApp. Creados en GHL
+// el 2026-11-30 con «Plan 2027 ·» delante (Carlos). Si uno se deja vacío, ese dato no se guarda y el
+// plan sale sin él (sin la cita de la pregunta 7, por ejemplo).
+export const CAMPO_2027 = {
+  // «Plan 2027 · Experiencia con marcas» (0bYJpIXWORjtlKcx8MN0) ya no se usa desde el 30-11: la pregunta
+  // se quitó del quiz. El campo sigue en GHL, sin borrar.
+  tiempo_semana: "AnycZpv9ev8H7Y1o48A8", // Plan 2027 · Tiempo a la semana: las horas de la pregunta 5 (contact.plan_2027__tiempo_a_la_semana)
+  conseguir_2027: "zkLWlh3Ui2isGQSWq2lK", // Plan 2027 · Qué quiere conseguir en 2027: la 6 (contact.plan_2027__qu_quiere_conseguir_en_2027)
+  impedimento_2027: "ydBSg9Z9GkzSWMvMzXDh", // Plan 2027 · Qué le ha impedido: la 7 (contact.plan_2027__qu_le_ha_impedido)
+  codigo_plan: "CxSaAWQ4E16nsBXgcPo4", // Plan 2027 · Código (contact.plan_2027__cdigo)
+  // El texto con su enlace para el workflow de WhatsApp (src/lib/plan/whatsapp-2027.ts). Lo escribe
+  // /api/plan/lead junto a plan_url; en GHL: {{contact.plan_2027__mensaje_whatsapp}}.
+  mensaje_whatsapp: "BjfLqS9JwgjhXde0m8DW", // Plan 2027 · Mensaje WhatsApp
+} as const;
+
 export type Ficha = {
   id: string;
   nombre: string; // solo el nombre de pila
@@ -26,6 +41,11 @@ export type Ficha = {
   ingresos: string;
   objetivo: string;
   tags: string[];
+  // Plan 2027 (vacías si no se preguntaron o si el campo aún no existe en GHL)
+  tiempo?: string; // pregunta 5: las horas a la semana
+  texto2027?: string; // pregunta 6: qué quiere conseguir en 2027
+  impedimento2027?: string; // pregunta 7: qué se lo ha impedido (puede ir vacía)
+  codigo?: string;
 };
 
 async function ghl(metodo: string, ruta: string, cuerpo?: unknown) {
@@ -85,6 +105,10 @@ export async function leerFicha(contactId: string): Promise<Ficha | null> {
     ingresos: v(CAMPO.ingresos_actuales),
     objetivo: v(CAMPO.objetivo_ingresos),
     tags: ((c.tags as string[] | undefined) || []).map(String),
+    tiempo: CAMPO_2027.tiempo_semana ? v(CAMPO_2027.tiempo_semana) : "",
+    texto2027: CAMPO_2027.conseguir_2027 ? v(CAMPO_2027.conseguir_2027) : "",
+    impedimento2027: CAMPO_2027.impedimento_2027 ? v(CAMPO_2027.impedimento_2027) : "",
+    codigo: CAMPO_2027.codigo_plan ? v(CAMPO_2027.codigo_plan) : "",
   };
 }
 

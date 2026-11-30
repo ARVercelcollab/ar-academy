@@ -8,6 +8,8 @@ export default function MetaPixel() {
   const [consented, setConsented] = useState(false);
 
   useEffect(() => {
+    // Solo en el dominio de verdad: en una preview de Vercel o en local el píxel no carga.
+    if (!/(^|\.)ariannyrivasacademy\.com$/.test(window.location.hostname)) return;
     setConsented(hasConsentedCookies());
 
     // Listen for consent changes

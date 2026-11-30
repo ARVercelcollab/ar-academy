@@ -1,5 +1,8 @@
 import { NextResponse, after } from "next/server";
 import { urlDePlan } from "@/lib/plan/token";
+import { CAMPO_2027 } from "@/lib/plan/ghl";
+import { TAG_PLAN_2027 } from "@/lib/plan/version";
+import { audio2027, mensajeWhatsApp2027, tagAudio2027 } from "@/lib/plan/whatsapp-2027";
 import { cierreRecomendado } from "@/lib/plan/contenido";
 import { faseComunidad } from "@/lib/comunidad";
 import { type Candidata, elegirFicha, normalizaHandle } from "@/lib/plan/instagram";
@@ -93,6 +96,10 @@ const PREGUNTAS: [campo: string, texto: string][] = [
   ["ingresos_actuales", "¿Cuánto estás ingresando al mes ahora mismo?"],
   ["dolor_principal", "¿Cuál es tu principal problema hoy para generar más ingresos con tu imagen?"],
   ["objetivo_ingresos", "¿Cuánto te gustaría generar al mes con tu imagen y tu marca personal?"],
+  // Las del plan 2027 (preguntas 5, 6 y 7; rama plan-2027, 2026-11-29). Si no llegan, no salen.
+  ["tiempo_semana", "¿Cuántas horas a la semana le vas a dedicar para conseguir tus objetivos de 2027?"],
+  ["conseguir_2027", "¿Qué te gustaría conseguir en 2027, específicamente?"],
+  ["impedimento_2027", "¿Y qué te ha impedido conseguirlo hasta ahora?"],
   ["punto_actual", "¿En qué punto estás hoy?"],
 ];
 
@@ -109,9 +116,12 @@ function notaFormulario(
   });
   const lineas = [`Formulario del plan personalizado · ${fecha}`, ""];
   for (const [campo, texto] of PREGUNTAS) {
-    const r = enLinea(b[campo], 300);
+    // El párrafo de la 7 es largo: entra entero (hasta 1.500), en una línea, para que la setter lo lea.
+    const r = enLinea(b[campo], campo === "conseguir_2027" || campo === "impedimento_2027" ? 1500 : 300);
     if (r) lineas.push(texto, `→ ${r}`, "");
   }
+  const codigo = enLinea(b.codigo, 6).replace(/\D/g, "");
+  if (codigo) lineas.push(`Código del plan 2027 (va en su mensaje de WhatsApp): ${codigo}`, "");
   const ficha = [
     Number.isFinite(edad) ? `Edad: ${edad}` : "",
     paisNombre ? `País: ${enLinea(paisNombre, 60)}` : "",
@@ -420,6 +430,11 @@ async function revisarOtrasFichas(contactId: string) {
 
 
 export async function POST(req: Request) {
+  // Fuera de producción (previews de Vercel y `next dev`) no se escribe nada: ni GHL, ni
+  // MailerLite, ni Meta. La preview del plan 2027 lleva a un plan de demostración (/plan/demo).
+  if (process.env.VERCEL_ENV !== "production") {
+    return NextResponse.json({ ok: true, demo: true });
+  }
   if (!origenPermitido(req)) {
     console.warn("plan/lead: origen no permitido", (req.headers.get("origin") || "").slice(0, 80));
     return NextResponse.json({ error: "origen" }, { status: 403 });
@@ -497,6 +512,18 @@ export async function POST(req: Request) {
   const tp = tagPais(pais, paisNombre);
   if (tp) tags.push(tp);
   if (canal) tags.push(`origen · ${canal}`);
+  // El formulario del plan 2027 (manda version: "2027"): su enlace enseña el plan 2027. Sin esta
+  // etiqueta, el plan de antes (src/lib/plan/version.ts). Va con las demás, por el endpoint que suma.
+  // Con ella, la del audio de Ari que le manda el workflow de WhatsApp (src/lib/plan/whatsapp-2027.ts).
+  const es2027 = limpiar(b.version, 10) === "2027";
+  if (es2027) {
+    tags.push(TAG_PLAN_2027);
+    tags.push(
+      tagAudio2027(
+        audio2027({ ocupacion, dolor: limpiar(b.dolor_principal, 900) }),
+      ),
+    );
+  }
 
   const [nom, ...resto] = nombre.split(/\s+/);
   const ig = limpiar(b.instagram, 80).replace(/^@/, "");
@@ -520,7 +547,18 @@ export async function POST(req: Request) {
       objetivo_ingresos: limpiar(b.objetivo_ingresos, 120),
     })
       .filter(([, v]) => v)
-      .map(([k, v]) => ({ id: CAMPO[k], value: v })),
+      .map(([k, v]) => ({ id: CAMPO[k], value: v }))
+      // Plan 2027: solo los campos que ya existan en GHL (CAMPO_2027, src/lib/plan/ghl.ts).
+      .concat(
+        Object.entries({
+          tiempo_semana: limpiar(b.tiempo_semana, 60),
+          conseguir_2027: limpiar(b.conseguir_2027, 1500),
+          impedimento_2027: limpiar(b.impedimento_2027, 1500),
+          codigo_plan: limpiar(b.codigo, 6).replace(/\D/g, ""),
+        })
+          .filter(([k, v]) => v && CAMPO_2027[k as keyof typeof CAMPO_2027])
+          .map(([k, v]) => ({ id: CAMPO_2027[k as keyof typeof CAMPO_2027], value: v })),
+      ),
   };
 
   // 1a · si ya tiene ficha de Instagram, todo va a esa. El nombre se escribe porque su
@@ -638,8 +676,23 @@ export async function POST(req: Request) {
         console.error("plan/lead: sin enlace de plan", e);
       }
       if (enlaces) {
+        const url = urlDePlan(contactId, cierre);
+        // Plan 2027: con el enlace, el texto que le manda el workflow de WhatsApp.
+        const mensaje =
+          es2027 && CAMPO_2027.mensaje_whatsapp
+            ? [
+                {
+                  id: CAMPO_2027.mensaje_whatsapp,
+                  value: mensajeWhatsApp2027({
+                    nombre: nom,
+                    objetivo: limpiar(b.objetivo_ingresos, 120),
+                    dolor: limpiar(b.dolor_principal, 900),
+                  }),
+                },
+              ]
+            : [];
         const pu = await ghl("PUT", `/contacts/${contactId}`, {
-          customFields: [{ id: CAMPO.plan_url, value: urlDePlan(contactId, cierre) }],
+          customFields: [{ id: CAMPO.plan_url, value: url }, ...mensaje],
         });
         if (!pu.ok) console.error("plan/lead: plan_url falló", pu.status, corto(pu));
       }

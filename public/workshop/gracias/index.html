@@ -125,7 +125,8 @@ function am(o){var r={};if(!o)return r;
   if(n[0])r.fn=n[0]; if(n.length>1)r.ln=n.slice(1).join(' ');
   return r}
 function leerConsent(){var m=document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/);return m?decodeURIComponent(m[1]):null}
-if(leerConsent()==='accepted'){
+/* Solo en el dominio de verdad: en una preview de Vercel o en local, el píxel no carga. */
+if(leerConsent()==='accepted' && /(^|\.)ariannyrivasacademy\.com$/.test(location.hostname)){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;

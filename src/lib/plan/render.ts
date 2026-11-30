@@ -37,7 +37,7 @@ function mayuscula(s: string): string {
 }
 
 // Estilos que la plantilla de /plan/ejemplo no trae: la hoja de ruta contada por Ari y el cierre.
-const CSS_EXTRA = `<style>
+export const CSS_EXTRA = `<style>
 /* La hoja de ruta contada por Ari (bloque 05) */
 .rv{margin:26px 0 0;border:1px solid var(--line)}
 /* el play abajo, en la mesa de la miniatura, para que no tape el mapa */
@@ -369,7 +369,7 @@ ${p.previa ? '<div class="previa">Vista previa de la setter · no cuenta como ab
 // cuando reproduce una clase (nunca en la vista previa).
 // Sin píxel de Meta ni banner de cookies: la URL lleva su token y no tiene que salir de casa.
 // Lo que se mide va a GHL como etiquetas (/api/plan/evento).
-const JS_PLAN = `(function(){
+export const JS_PLAN = `(function(){
 var P=window.__PLAN||{};
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function kinetic(el){
