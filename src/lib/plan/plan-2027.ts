@@ -299,6 +299,8 @@ function ruta(inicio: number, kc: ClaveOcupacion | null): Paso2027[] {
       nombre: "Oratoria",
       porQue: "Comunicar bien en castings, eventos y redes. De esto dependen tus relaciones, tus contactos y tus oportunidades.",
       mentora: "Con **Angélica Triana**",
+      // Carlos, 30-11. Solo en el plan 2027: el de antes sigue sin clase en este paso.
+      clase: { texto: "Comienza a nutrir tu oratoria · 1 h", yt: "pAMobOuoh-U" },
     },
     {
       n: "07",
