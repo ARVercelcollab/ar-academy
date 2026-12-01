@@ -4,7 +4,6 @@ import Link from "next/link";
 import styles from "@/components/pago/Pago.module.scss";
 import Tienda from "@/components/pago/Tienda";
 import { PRODUCTOS, formatoEuros, type Producto } from "@/lib/productos";
-import { redsysEnPruebas } from "@/lib/pagos/redsys";
 
 // Lo que se puede comprar, con sus fotos, en dos apartados: AR Academy (se paga aquí, con el TPV de
 // CaixaBank) y AR Studio (se reserva y se paga en la web del estudio, con el mismo TPV). Es la
@@ -14,8 +13,9 @@ export function generateMetadata(): Metadata {
   return {
     title: "Productos · AR Academy",
     description: "La Comunidad AR Academy, The Perfect Model y el estudio AR Studio en Valencia.",
-    // Mientras el TPV esté en pruebas, que no la encuentre nadie por Google.
-    ...(redsysEnPruebas() ? { robots: { index: false, follow: false } } : {}),
+    // Escondida siempre: se vende por los enlaces de /pagar y por /comunidad. Se queda para Comercia
+    // y por si el banco vuelve a revisar la web (Carlos, 01-12: «no lo necesitamos para nada»).
+    robots: { index: false, follow: false },
   };
 }
 
