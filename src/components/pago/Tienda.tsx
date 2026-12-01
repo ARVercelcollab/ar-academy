@@ -22,9 +22,9 @@ export default function Tienda({ children, marca = "AR Academy" }: { children: R
       <header className={styles.cabecera}>
         <Link href={marca === "AR Studio" ? "/productos" : "/"} className={styles.marca}>
           {marca === "AR Studio" ? (
-            <Image src="/img/logos/ar-studio.svg" alt="AR Studio" width={154} height={30} priority />
+            <Image src="/img/logos/ar-studio-negro.svg" alt="AR Studio" width={154} height={30} priority />
           ) : (
-            <Image src="/img/logos/ar-academy-vino.svg" alt="AR Academy" width={110} height={42} priority />
+            <Image src="/img/logos/ar-academy-negro.svg" alt="AR Academy" width={110} height={42} priority />
           )}
         </Link>
         <Link href="/productos" className={styles.enlaceCabecera}>

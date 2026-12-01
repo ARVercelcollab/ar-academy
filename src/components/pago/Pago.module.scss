@@ -1,11 +1,13 @@
 @use "../../styles/variables" as *;
 
 // Las páginas de la tienda: /productos, /pagar/<id>, /pago/ok, /pago/ko y /legal/<página>.
-// Blanco y negro como el resto de la web, con el vino de la marca en los detalles.
+// Con el estilo de la landing (Carlos, 01-12: «con el diseño y el branding de la academia»): blanco
+// y negro, fondo gris claro, titulares en mayúsculas finos con una parte en negrita, texto pequeño
+// en mayúsculas, botones negros con flecha y los logos en negro.
 
 .pagina {
   min-height: 100vh;
-  background: $color-bg-white;
+  background: $color-bg-light;
   color: $color-text-dark;
   font-weight: 300;
   text-transform: none;
@@ -19,7 +21,7 @@
   gap: 16px;
   padding-top: 22px;
   padding-bottom: 22px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #d6d6d6;
 
   a {
     color: inherit;
@@ -38,18 +40,20 @@
 }
 
 .enlaceCabecera {
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-size: 14px;
+  letter-spacing: -0.28px;
   text-transform: uppercase;
-  color: $color-text-muted-dark;
+  color: $color-text-dark;
 }
 
 .aviso {
-  background: $color-accent-gold;
-  color: $color-text-dark;
+  background: $color-bg-dark;
+  color: $color-text-light;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 18px;
+  letter-spacing: -0.12px;
+  text-transform: uppercase;
   padding: 8px 16px;
 }
 
@@ -60,11 +64,12 @@
 }
 
 .titulo {
-  font-size: 44px;
-  line-height: 48px;
-  letter-spacing: -2px;
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -2.4px;
   font-weight: 300;
-  margin: 0 0 12px;
+  text-transform: uppercase;
+  margin: 0 0 16px;
 
   strong {
     font-weight: 500;
@@ -78,8 +83,10 @@
 }
 
 .entradilla {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  text-transform: uppercase;
   color: $color-text-muted-dark;
   max-width: 640px;
   margin: 0 0 40px;
@@ -101,10 +108,10 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   font-weight: 500;
-  color: $color-accent-wine;
+  color: $color-text-dark;
   margin: 0 0 20px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #d6d6d6;
 }
 
 .rejilla {
@@ -125,7 +132,8 @@
   flex-direction: column;
   color: inherit;
   text-decoration: none;
-  border: 1px solid #e5e5e5;
+  background: $color-bg-white;
+  border: 1px solid #d6d6d6;
   transition: border-color 0.2s;
 
   &:hover {
@@ -158,15 +166,18 @@
 
 .tarjetaNombre {
   font-size: 20px;
-  line-height: 24px;
-  letter-spacing: -0.6px;
+  line-height: 22px;
+  letter-spacing: -0.8px;
   font-weight: 500;
+  text-transform: uppercase;
   margin: 0;
 }
 
 .tarjetaResumen {
-  font-size: 14px;
-  line-height: 21px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.24px;
+  text-transform: uppercase;
   color: $color-text-muted-dark;
   margin: 0;
   flex: 1;
@@ -193,12 +204,18 @@
   color: $color-text-light;
   border: 1px solid $color-bg-dark;
   font-size: 14px;
-  letter-spacing: 1px;
+  letter-spacing: -0.28px;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   font-family: inherit;
-  font-weight: 400;
+  font-weight: 300;
+
+  // La flecha de los botones de la web.
+  &::after {
+    content: "↗";
+    font-size: 15px;
+  }
 
   &:disabled {
     opacity: 0.5;
@@ -231,7 +248,8 @@
 }
 
 .resumen {
-  border: 1px solid #e5e5e5;
+  background: $color-bg-white;
+  border: 1px solid #d6d6d6;
 }
 
 .resumenFoto {
@@ -248,14 +266,23 @@
 
 .resumenCuerpo {
   padding: 24px;
+
+  > strong {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.28px;
+    text-transform: uppercase;
+  }
 }
 
 .incluye {
   list-style: none;
   padding: 0;
   margin: 16px 0 0;
-  font-size: 14px;
-  line-height: 21px;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.26px;
+  text-transform: uppercase;
 
   li {
     padding: 6px 0 6px 22px;
@@ -268,7 +295,7 @@
       top: 13px;
       width: 8px;
       height: 8px;
-      background: $color-accent-wine;
+      background: $color-bg-dark;
     }
   }
 }
@@ -277,7 +304,9 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 15px;
+  font-size: 14px;
+  letter-spacing: -0.28px;
+  text-transform: uppercase;
   padding: 12px 0;
   border-top: 1px solid #e5e5e5;
 }
@@ -290,6 +319,16 @@
 .formulario {
   display: flex;
   flex-direction: column;
+  background: $color-bg-white;
+  border: 1px solid #d6d6d6;
+  padding: 24px;
+
+  > strong {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.28px;
+    text-transform: uppercase;
+  }
 }
 
 .etiqueta {
@@ -375,7 +414,8 @@
 
 .detalles {
   text-align: left;
-  border: 1px solid #e5e5e5;
+  background: $color-bg-white;
+  border: 1px solid #d6d6d6;
   padding: 16px 22px;
   margin: 28px 0;
   font-size: 14px;
@@ -399,6 +439,8 @@
   h2 {
     font-size: 18px;
     font-weight: 500;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
     margin: 32px 0 10px;
   }
 
@@ -414,7 +456,7 @@
 
 .pie {
   @include container;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #d6d6d6;
   padding-top: 24px;
   padding-bottom: 32px;
   font-size: 12px;

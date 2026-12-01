@@ -50,7 +50,7 @@ export default function Productos() {
 
         <section className={styles.seccion}>
           <h2 className={styles.seccionTitulo}>
-            <Image src="/img/logos/ar-academy-vino.svg" alt="AR Academy" width={92} height={35} />
+            <Image src="/img/logos/ar-academy-negro.svg" alt="AR Academy" width={92} height={35} />
           </h2>
           <div className={styles.rejilla}>
             {de("AR Academy").map((p) => (
@@ -61,7 +61,7 @@ export default function Productos() {
 
         <section className={styles.seccion}>
           <h2 className={styles.seccionTitulo}>
-            <Image src="/img/logos/ar-studio.svg" alt="AR Studio" width={144} height={28} />
+            <Image src="/img/logos/ar-studio-negro.svg" alt="AR Studio" width={144} height={28} />
             <span className={styles.seccionLugar}>Valencia</span>
           </h2>
           <div className={styles.rejilla}>

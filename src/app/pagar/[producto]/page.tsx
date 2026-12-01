@@ -32,7 +32,16 @@ export default async function Pagar({ params }: Props) {
   return (
     <Tienda marca={p.marca}>
       <main className={styles.contenido}>
-        <h1 className={styles.titulo}>{p.nombre}</h1>
+        <h1 className={styles.titulo}>
+          {/* Como la landing: la primera parte fina y la segunda en negrita. */}
+          {p.nombre.includes(" · ") ? (
+            <>
+              {p.nombre.split(" · ")[0]} <strong>{p.nombre.split(" · ").slice(1).join(" · ")}</strong>
+            </>
+          ) : (
+            <strong>{p.nombre}</strong>
+          )}
+        </h1>
         <p className={styles.entradilla}>{p.resumen}</p>
         <div className={styles.carrito}>
           <aside className={styles.resumen}>
