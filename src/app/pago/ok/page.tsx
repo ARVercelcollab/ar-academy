@@ -58,7 +58,9 @@ export default async function PagoOk({ searchParams }: Props) {
           <p className={styles.entradilla} style={{ margin: "0 auto" }}>
             {esComunidad
               ? "Tu pago se ha completado. En unos minutos te llega un correo con tu acceso a la Comunidad: revisa también la carpeta de spam o promociones."
-              : "Tu pago se ha completado. Te escribimos por WhatsApp para darte la bienvenida y contarte los siguientes pasos."}
+              : prod?.marca === "AR Studio"
+                ? "Tu pago se ha completado. Te escribimos por WhatsApp para elegir el día y la hora de tu sesión en el estudio."
+                : "Tu pago se ha completado. Te escribimos por WhatsApp para darte la bienvenida y contarte los siguientes pasos."}
           </p>
           {(prod || r) && (
             <div className={styles.detalles}>

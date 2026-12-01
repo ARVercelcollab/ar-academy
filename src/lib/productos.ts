@@ -5,8 +5,9 @@
  * siempre. Lo demás de Stripe no se rehace.
  *
  * Cada producto tiene su página de pago en /pagar/<id>. Los que tienen `visible` salen en
- * /productos; los otros (beca, cuotas, reservas) son enlaces que mandan Ari, las closers y las
- * setters, y no se indexan.
+ * /productos, por marca (AR Academy y AR Studio); los otros (beca, cuotas, reservas) son enlaces que
+ * mandan Ari, las closers y las setters, y no se indexan. Para añadir un producto basta con
+ * añadirlo aquí: Comercia no tiene que aprobar cada uno.
  *
  * CUOTAS: hoy cada enlace de cuota cobra UNA cuota, como los enlaces de Stripe (la alumna lo paga
  * cada mes). Cuando Comercia active el pago por referencia (COF), la primera cuota guardará la
@@ -166,6 +167,26 @@ export const PRODUCTOS: Producto[] = [
     visible: false,
     ...tpm1a1,
   },
+  // AR Studio: una sola muestra para la tienda (Carlos, 01-12: «solo se pone una para que vean qué
+  // es»). El estudio tiene más duraciones y su plan mensual, que se reservan en su propia web con el
+  // calendario. Lleva «AR Studio» en la página del banco y su propio principio de pedido («S»).
+  {
+    id: "estudio-2-horas",
+    marca: "AR Studio",
+    nombre: "Alquiler de AR Studio · 2 horas",
+    concepto: "Alquiler de AR Studio · 2 horas entre semana",
+    euros: 96.8,
+    resumen:
+      "Nuestro estudio de 89 m² en Valencia, con luz natural, luces profesionales y todo el material incluido, para tus fotos o tu contenido.",
+    incluye: [
+      "2 horas de estudio, de lunes a viernes",
+      "Luz natural y luces profesionales",
+      "Todo el material del estudio incluido",
+      "Después del pago te escribimos para elegir el día y la hora",
+    ],
+    foto: "/img/productos/estudio-horas.jpg",
+    visible: true,
+  },
   // Las 15 que pagan la Comunidad antigua a 27 €/mes y prefieren pasar al pago único (Carlos,
   // 01-12): ya están en Skool, así que este pago no avisa a Make (no les llega otra bienvenida).
   // Al pagar, Yusbely cancela su suscripción de Stripe.
@@ -204,28 +225,10 @@ export function producto(id: string): Producto | null {
   return PRODUCTOS.find((p) => p.id === id) ?? null;
 }
 
-/** Los euros como se escriben en la página: 3.000 €, 942 €. */
+/** Los euros como se escriben en la página: 3.000 €, 942 €, 96,80 €. */
 export function formatoEuros(euros: number): string {
   // A mano: en español, toLocaleString no pone el punto en los números de 4 cifras (3000).
-  return `${String(Math.round(euros)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
+  const cent = Math.round(euros * 100);
+  const enteros = String(Math.floor(cent / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return cent % 100 ? `${enteros},${String(cent % 100).padStart(2, "0")} €` : `${enteros} €`;
 }
-
-/** Los servicios del estudio: se reservan y se pagan en su propia web, con el mismo TPV. */
-export const SERVICIOS_ESTUDIO = [
-  {
-    nombre: "Alquiler del estudio por horas",
-    resumen:
-      "89 m² en Valencia con luz natural, luces profesionales y todo el material incluido. Eliges día y hora en el calendario.",
-    precio: "Desde 96,80 € (2 horas entre semana)",
-    foto: "/img/productos/estudio-horas.jpg",
-    url: "https://www.studioar.es/reservar",
-  },
-  {
-    nombre: "Plan mensual del estudio",
-    resumen:
-      "Tus horas de estudio cada mes para crear tu contenido, con todo el material incluido.",
-    precio: "Desde 129 €/mes",
-    foto: "/img/productos/estudio-plan.jpg",
-    url: "https://www.studioar.es/planmensual",
-  },
-] as const;

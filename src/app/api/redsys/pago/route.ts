@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
   const nav = datosNavegador(req, origen.fbclid, origen.ts);
   const pagina = String(cuerpo.pagina ?? "").startsWith("/") ? String(cuerpo.pagina).slice(0, 60) : `/pagar/${prod.id}`;
 
-  const pedido = nuevoPedido();
+  const pedido = nuevoPedido(prod.marca);
   const base = baseDeLaWeb(req);
   try {
     const { accion, campos } = crearPago({

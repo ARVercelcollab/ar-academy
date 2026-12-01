@@ -28,9 +28,13 @@
 }
 
 .marca {
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+
+  img {
+    height: auto;
+    display: block;
+  }
 }
 
 .enlaceCabecera {
@@ -90,6 +94,9 @@
 }
 
 .seccionTitulo {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
   font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -202,6 +209,12 @@
 .botonSecundario {
   background: transparent;
   color: $color-text-dark;
+}
+
+.seccionLugar {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: $color-text-muted-dark;
 }
 
 // /pagar/<id>: el carrito, con el producto a un lado y los datos y el pago al otro.

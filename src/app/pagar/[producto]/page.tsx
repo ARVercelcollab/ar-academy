@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = producto((await params).producto);
   return {
-    title: p ? `${p.nombre} · AR Academy` : "AR Academy",
+    title: p ? `${p.nombre} · ${p.marca}` : "AR Academy",
     // Ninguna página de pago se indexa: se llega desde /productos o desde un enlace.
     robots: { index: false, follow: false },
   };
@@ -30,7 +30,7 @@ export default async function Pagar({ params }: Props) {
   if (!p) notFound();
 
   return (
-    <Tienda>
+    <Tienda marca={p.marca}>
       <main className={styles.contenido}>
         <h1 className={styles.titulo}>{p.nombre}</h1>
         <p className={styles.entradilla}>{p.resumen}</p>
@@ -61,6 +61,10 @@ export default async function Pagar({ params }: Props) {
                   <span>Pagas hoy</span>
                   <span>{formatoEuros(p.euros)}</span>
                 </div>
+                <p className={styles.seguro}>
+                  Precio final. La factura va a nombre de Arianny Rivas (NIF Y4869806F)
+                  {p.marca === "AR Studio" ? ", titular de AR Studio." : ", titular de AR Academy."}
+                </p>
               </div>
             </div>
           </aside>

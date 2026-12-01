@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verificar, redsysConfigurado } from "@/lib/pagos/redsys";
-import { esPedidoDeLaAcademia } from "@/lib/pagos/pedido";
+import { esPedidoDeEstaWeb } from "@/lib/pagos/pedido";
 import { leerDatos } from "@/lib/pagos/datos-pedido";
 import { producto } from "@/lib/productos";
 import { trasElPago } from "@/lib/pagos/tras-el-pago";
@@ -31,10 +31,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Firma no válida" }, { status: 400 });
   }
 
-  // El mismo terminal cobra el estudio, pero cada pago avisa a la URL de su web: aquí solo llegan
-  // los de la academia. Por si acaso, el resto se ignora.
-  if (!esPedidoDeLaAcademia(r.pedido)) {
-    console.warn("redsys: aviso de un pedido que no es de la academia", r.pedido);
+  // El mismo terminal cobra la app del estudio, pero cada pago avisa a la URL de su web: aquí solo
+  // llegan los de esta web. Por si acaso, el resto se ignora.
+  if (!esPedidoDeEstaWeb(r.pedido)) {
+    console.warn("redsys: aviso de un pedido que no es de esta web", r.pedido);
     return NextResponse.json({ ok: true });
   }
 

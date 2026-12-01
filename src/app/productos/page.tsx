@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "@/components/pago/Pago.module.scss";
 import Tienda from "@/components/pago/Tienda";
-import { PRODUCTOS, SERVICIOS_ESTUDIO, formatoEuros } from "@/lib/productos";
+import { PRODUCTOS, formatoEuros, type Producto } from "@/lib/productos";
 import { redsysEnPruebas } from "@/lib/pagos/redsys";
 
 // Lo que se puede comprar, con sus fotos, en dos apartados: AR Academy (se paga aquí, con el TPV de
@@ -19,8 +19,24 @@ export function generateMetadata(): Metadata {
   };
 }
 
+function Tarjeta({ p }: { p: Producto }) {
+  return (
+    <Link href={`/pagar/${p.id}`} className={styles.tarjeta}>
+      <div className={`${styles.foto} ${p.marca === "AR Studio" ? styles.fotoEstudio : ""}`}>
+        <Image src={p.foto} alt={p.nombre} fill sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
+      </div>
+      <div className={styles.tarjetaCuerpo}>
+        <h3 className={styles.tarjetaNombre}>{p.nombre}</h3>
+        <p className={styles.tarjetaResumen}>{p.resumen}</p>
+        <span className={styles.precio}>{formatoEuros(p.euros)}</span>
+        <span className={styles.boton}>Lo quiero</span>
+      </div>
+    </Link>
+  );
+}
+
 export default function Productos() {
-  const academia = PRODUCTOS.filter((p) => p.visible);
+  const de = (marca: Producto["marca"]) => PRODUCTOS.filter((p) => p.visible && p.marca === marca);
   return (
     <Tienda>
       <main className={styles.contenido}>
@@ -33,39 +49,24 @@ export default function Productos() {
         </p>
 
         <section className={styles.seccion}>
-          <h2 className={styles.seccionTitulo}>AR Academy</h2>
+          <h2 className={styles.seccionTitulo}>
+            <Image src="/img/logos/ar-academy-vino.svg" alt="AR Academy" width={92} height={35} />
+          </h2>
           <div className={styles.rejilla}>
-            {academia.map((p) => (
-              <Link key={p.id} href={`/pagar/${p.id}`} className={styles.tarjeta}>
-                <div className={styles.foto}>
-                  <Image src={p.foto} alt={p.nombre} fill sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
-                </div>
-                <div className={styles.tarjetaCuerpo}>
-                  <h3 className={styles.tarjetaNombre}>{p.nombre}</h3>
-                  <p className={styles.tarjetaResumen}>{p.resumen}</p>
-                  <span className={styles.precio}>{formatoEuros(p.euros)}</span>
-                  <span className={styles.boton}>Lo quiero</span>
-                </div>
-              </Link>
+            {de("AR Academy").map((p) => (
+              <Tarjeta key={p.id} p={p} />
             ))}
           </div>
         </section>
 
         <section className={styles.seccion}>
-          <h2 className={styles.seccionTitulo}>AR Studio · Valencia</h2>
+          <h2 className={styles.seccionTitulo}>
+            <Image src="/img/logos/ar-studio.svg" alt="AR Studio" width={144} height={28} />
+            <span className={styles.seccionLugar}>Valencia</span>
+          </h2>
           <div className={styles.rejilla}>
-            {SERVICIOS_ESTUDIO.map((s) => (
-              <a key={s.url} href={s.url} className={styles.tarjeta}>
-                <div className={`${styles.foto} ${styles.fotoEstudio}`}>
-                  <Image src={s.foto} alt={s.nombre} fill sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
-                </div>
-                <div className={styles.tarjetaCuerpo}>
-                  <h3 className={styles.tarjetaNombre}>{s.nombre}</h3>
-                  <p className={styles.tarjetaResumen}>{s.resumen}</p>
-                  <span className={styles.precioPequeno}>{s.precio}</span>
-                  <span className={`${styles.boton} ${styles.botonSecundario}`}>Ver el calendario</span>
-                </div>
-              </a>
+            {de("AR Studio").map((p) => (
+              <Tarjeta key={p.id} p={p} />
             ))}
           </div>
         </section>

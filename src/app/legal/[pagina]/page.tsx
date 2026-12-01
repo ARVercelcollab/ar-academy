@@ -11,7 +11,7 @@ import Tienda from "@/components/pago/Tienda";
  * PENDIENTE DE REVISIÓN LEGAL: las escribió Claude con los datos que ya usaba la web (titular, NIF,
  * dirección, la casilla del desistimiento del 7-11). Conviene que las revise quien lleve lo legal.
  */
-const TITULAR = "Arianny Rivas — AR Model Agency";
+const TITULAR = "Arianny Rivas — AR Academy";
 const NIF = "Y4869806F";
 const DIRECCION = "Calle San Vicente Mártir 338, Valencia (España)";
 const EMAIL = "admin@ariannyrivasacademy.com";
@@ -36,6 +36,10 @@ const PAGINAS: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
           <li>Teléfono: {TELEFONO}</li>
           <li>Actividad: formación de modelos (AR Academy) y alquiler de estudio fotográfico (AR Studio).</li>
         </ul>
+        <p>
+          AR Academy y AR Studio son marcas comerciales de Arianny Rivas, que es quien presta los
+          servicios y factura todas las compras a su nombre.
+        </p>
         <h2>Uso de la web</h2>
         <p>
           Usar esta web implica aceptar este aviso legal. Te comprometes a hacer un uso adecuado de
@@ -65,8 +69,9 @@ const PAGINAS: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
     cuerpo: (
       <>
         <p>
-          Estas condiciones se aplican a lo que compras en www.ariannyrivasacademy.com. El vendedor es{" "}
-          {TITULAR} (NIF {NIF}, {DIRECCION}).
+          Estas condiciones se aplican a lo que compras en www.ariannyrivasacademy.com, de AR Academy y
+          de AR Studio. La vendedora es Arianny Rivas (NIF {NIF}, {DIRECCION}), titular de las dos
+          marcas, y todas las compras se facturan a su nombre.
         </p>
         <h2>Qué compras</h2>
         <ul>
@@ -83,8 +88,16 @@ const PAGINAS: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
             <strong>Reserva de plaza:</strong> un pago a cuenta para reservar tu plaza en The Perfect
             Model, que se descuenta del precio del programa.
           </li>
+          <li>
+            <strong>Alquiler de AR Studio:</strong> horas en el estudio de Valencia. Después del pago se
+            elige el día y la hora. Las normas de uso y de cancelación del estudio son las de{" "}
+            <a href="https://www.studioar.es/condiciones">studioar.es/condiciones</a>.
+          </li>
         </ul>
-        <p>Los precios que ves en cada página de pago son finales, en euros.</p>
+        <p>
+          Los precios que ves en cada página de pago son finales, en euros. Si necesitas la factura
+          con tus datos, pídela a <Email />.
+        </p>
         <h2>Cómo se paga</h2>
         <p>
           Con tarjeta o con Bizum, en la página de pago segura de CaixaBank (Redsys). Los datos de tu

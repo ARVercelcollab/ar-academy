@@ -43,7 +43,7 @@ export default function Footer({
                 </>
               ) : (
                 <>
-                  Arianny Rivas — AR Model Agency · NIF: Y4869806F
+                  Arianny Rivas — AR Academy · NIF: Y4869806F
                   <br />
                   Calle San Vicente Mártir 338, Valencia (España)
                   <br />
@@ -56,7 +56,7 @@ export default function Footer({
               {esEvento ? (
                 <>
                   Los datos personales recogidos a través de este formulario serán
-                  tratados por Arianny Rivas — AR Model Agency como responsable del
+                  tratados por Arianny Rivas — AR Academy como responsable del
                   tratamiento, con la finalidad de gestionar tu inscripción a la clase
                   en directo, enviarte el acceso y los recordatorios por WhatsApp y por
                   email, y mantenerte informada sobre la formación de AR Academy. La
@@ -67,7 +67,7 @@ export default function Footer({
               ) : (
                 <>
                   Los datos personales recogidos a través de este sitio web serán
-                  tratados por Arianny Rivas — AR Model Agency como responsable del
+                  tratados por Arianny Rivas — AR Academy como responsable del
                   tratamiento, con la finalidad de gestionar tu suscripción a AR
                   Academy, procesar el pago y darte acceso a la plataforma. La base
                   legal es la ejecución del contrato de suscripción (Art. 6.1.b
@@ -120,7 +120,7 @@ export default function Footer({
           </div>
 
           <p className={styles.copy}>
-            © {new Date().getFullYear()} {esEvento ? "AR Academy" : "AR Model Agency"}.
+            © {new Date().getFullYear()} AR Academy.
             Todos los derechos reservados.
           </p>
         </div>

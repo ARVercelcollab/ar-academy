@@ -15,8 +15,8 @@ import type { Producto } from "@/lib/productos";
  *   3. GHL: su ficha, con la etiqueta de compradora, para que las setters la vean.
  *   4. Meta: la compra, con el número de pedido como id (el mismo que usa el píxel en /pago/ok).
  *
- * The Perfect Model y las reservas: como con los enlaces de Stripe, no se avisa a nadie; el pago
- * se ve en Canales (el portal del TPV) y Ari o las closers le escriben.
+ * The Perfect Model, las reservas y la muestra del estudio: como con los enlaces de Stripe, no se
+ * avisa a nadie; el pago se ve en Canales (el portal del TPV) y el equipo le escribe.
  *
  * EN PRUEBAS NO SE AVISA A NADIE: con el TPV en pruebas (REDSYS_ENTORNO distinto de «real») solo
  * se escribe en los registros lo que se habría hecho, para que una compra de prueba no dé acceso a

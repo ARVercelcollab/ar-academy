@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { test } from "node:test";
 import { crearPago, verificar, firmar } from "./redsys";
-import { nuevoPedido, esPedidoDeLaAcademia } from "./pedido";
+import { nuevoPedido, esPedidoDeEstaWeb } from "./pedido";
 import { codificarDatos, leerDatos } from "./datos-pedido";
 import { producto, formatoEuros, PRODUCTOS } from "../productos";
 
@@ -26,12 +26,13 @@ function avisoDeRedsys(datos: Record<string, string>) {
   return { Ds_SignatureVersion: "HMAC_SHA256_V1", Ds_MerchantParameters: b64, Ds_Signature: firmar(b64, datos.Ds_Order, process.env.REDSYS_CLAVE!) };
 }
 
-test("el número de pedido: 12 caracteres, AAMM + A + 7, y no choca con los del estudio", () => {
-  const p = nuevoPedido(new Date("2026-12-01T10:00:00Z"));
+test("el número de pedido: AAMM + A (o S, el estudio) + 7, y no choca con los de la app del estudio", () => {
+  const p = nuevoPedido("AR Academy", new Date("2026-12-01T10:00:00Z"));
   assert.match(p, /^2612A[0-9A-Z]{7}$/);
   assert.equal(p.length, 12);
-  assert.ok(esPedidoDeLaAcademia(p));
-  assert.ok(!esPedidoDeLaAcademia("261200000123"), "los del estudio son solo cifras");
+  assert.match(nuevoPedido("AR Studio", new Date("2026-12-01T10:00:00Z")), /^2612S[0-9A-Z]{7}$/);
+  assert.ok(esPedidoDeEstaWeb(p));
+  assert.ok(!esPedidoDeEstaWeb("261200000123"), "los de la app del estudio son solo cifras");
   const muchos = new Set(Array.from({ length: 2000 }, () => nuevoPedido()));
   assert.equal(muchos.size, 2000);
 });
@@ -58,9 +59,11 @@ test("los precios: redondos, salvo la Comunidad (Carlos, 01-12)", () => {
   assert.equal(euros("the-perfect-model-1a1-2-cuotas"), 2100);
   assert.equal(euros("the-perfect-model-1a1-3-cuotas"), 1500);
   assert.deepEqual(PRODUCTOS.filter((p) => p.id.startsWith("reserva")).map((p) => p.euros), [200, 300, 500]);
-  assert.deepEqual(PRODUCTOS.filter((p) => p.visible).map((p) => p.id), ["comunidad", "the-perfect-model-grupal", "the-perfect-model-1a1"]);
+  assert.deepEqual(PRODUCTOS.filter((p) => p.visible).map((p) => p.id), ["comunidad", "the-perfect-model-grupal", "the-perfect-model-1a1", "estudio-2-horas"]);
+  assert.equal(producto("estudio-2-horas")?.marca, "AR Studio");
   assert.equal(formatoEuros(3000), "3.000 €");
   assert.equal(formatoEuros(942), "942 €");
+  assert.equal(formatoEuros(96.8), "96,80 €");
   for (const p of PRODUCTOS) assert.ok(p.concepto.length <= 125, p.id);
 });
 
