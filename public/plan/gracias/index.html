@@ -66,9 +66,9 @@ html.preview .pv{display:block;background:#fff3c4;color:#5a4300;font-size:12.5px
   <h1><mark>¡Último paso!</mark> Abre WhatsApp para recibir tu plan personalizado 2027</h1>
   <p class="sub">El mensaje ya está escrito. Solo tienes que darle a enviar y te contestamos por ahí con tu plan.</p>
 
-  <!-- El adelanto (propuesta del plan 2027): lo que marcó, para que vea que su plan ya está hecho. -->
+  <!-- El adelanto (propuesta del plan 2027): lo que marcó, para que vea que su plan se prepara con sus respuestas. No dice que esté listo: se lo prepara y se lo manda la setter (Carlos, 01-12). -->
   <div class="adel" id="adel" hidden>
-    <small id="adelt">Tu plan personalizado 2027 está listo</small>
+    <small id="adelt">Estamos preparando tu plan personalizado 2027</small>
     <dl>
       <div id="r1"><dt>Empiezas desde</dt><dd id="d1"></dd></div>
       <div id="r2"><dt>Lo que más te frena</dt><dd id="d2"></dd></div>
@@ -129,7 +129,7 @@ var PREVIEW=document.documentElement.classList.contains('preview');
     if(x[2]){ document.getElementById(x[0]).textContent=x[2]; hay=true; } else document.getElementById(x[1]).style.display='none';
   });
   var pila=(NOMBRE.split(' ')[0]||'');
-  if(pila) document.getElementById('adelt').textContent='Tu plan personalizado 2027 está listo, '+pila.charAt(0).toUpperCase()+pila.slice(1);
+  if(pila) document.getElementById('adelt').textContent='Estamos preparando tu plan personalizado 2027, '+pila.charAt(0).toUpperCase()+pila.slice(1);
   if(hay) document.getElementById('adel').hidden=false;
 })();
 var URL_WA='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(MSG);
