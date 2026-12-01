@@ -18,9 +18,12 @@ const sinCambios = () => () => {};
 export default function PixelCompra({
   producto,
   verificado,
+  contar,
 }: {
   producto: string;
   verificado: { pedido: string; euros: number; contenido: string } | null;
+  /** Si se cuenta en el píxel (solo la Comunidad y no en pruebas); si no, solo enseña el pedido. */
+  contar: boolean;
 }) {
   const hecho = useRef(false);
   const crudo = useSyncExternalStore(sinCambios, pedidoGuardadoCrudo, () => "");
@@ -31,7 +34,7 @@ export default function PixelCompra({
   );
 
   useEffect(() => {
-    if (hecho.current || !compra) return;
+    if (hecho.current || !compra || !contar) return;
     hecho.current = true;
     const clave = `compra_${compra.pedido}`;
     try {
@@ -41,7 +44,7 @@ export default function PixelCompra({
       // sin sessionStorage: se manda igual (Meta deduplica por el id)
     }
     trackEvent("Purchase", { content_name: compra.contenido, currency: "EUR", value: compra.euros }, compra.pedido);
-  }, [compra]);
+  }, [compra, contar]);
 
   if (!guardado) return null;
   return (

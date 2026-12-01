@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import styles from "@/components/pago/Pago.module.scss";
 import Tienda from "@/components/pago/Tienda";
 import PixelCompra from "@/components/pago/PixelCompra";
-import { verificar, redsysConfigurado, type Resultado } from "@/lib/pagos/redsys";
+import { verificar, redsysConfigurado, redsysEnPruebas, type Resultado } from "@/lib/pagos/redsys";
 import { leerDatos } from "@/lib/pagos/datos-pedido";
 import { producto, formatoEuros } from "@/lib/productos";
 
@@ -27,12 +28,17 @@ export default async function PagoOk({ searchParams }: Props) {
       r = null;
     }
   }
+  // Si los datos firmados dicen que no se pagó, a la página de «no se ha completado».
+  if (r && !r.pagado) redirect(`/pago/ko?p=${encodeURIComponent(uno("p"))}`);
   const datos = r ? leerDatos(r.datosComercio) : null;
   const prod = producto(datos?.p || uno("p"));
   const pagado = !!r?.pagado;
   const euros = r?.importeCent != null ? r.importeCent / 100 : prod?.euros ?? 0;
   const esComunidad = prod?.id === "comunidad";
   const nombre = (datos?.n || "").split(/\s+/)[0];
+  // La compra en el píxel: como con Stripe, solo la de la Comunidad (las campañas optimizan por
+  // ella) y nunca con el TPV en pruebas (las compras de prueba de Comercia no cuentan).
+  const contar = esComunidad && !redsysEnPruebas();
 
   return (
     <Tienda>
@@ -76,13 +82,14 @@ export default async function PagoOk({ searchParams }: Props) {
                   <strong>Correo:</strong> {datos.e}
                 </div>
               )}
-              {prod && !r && <PixelCompra producto={prod.id} verificado={null} />}
+              {prod && !r && <PixelCompra producto={prod.id} verificado={null} contar={contar} />}
             </div>
           )}
           {prod && r && pagado && (
             <PixelCompra
               producto={prod.id}
-              verificado={{ pedido: r.pedido, euros, contenido: esComunidad ? "AR Academy" : prod.id }}
+              verificado={{ pedido: r.pedido, euros, contenido: "AR Academy" }}
+              contar={contar}
             />
           )}
           <p className={styles.seguro}>

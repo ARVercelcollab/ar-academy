@@ -96,7 +96,22 @@ export async function irARedsys(d: DatosClienta): Promise<string | null> {
   }
   document.body.appendChild(form);
   form.submit();
+  // Si vuelve con «atrás», el navegador puede enseñar la página tal como la dejó: que no quede
+  // el formulario dentro.
+  setTimeout(() => form.remove(), 0);
   return null;
+}
+
+/**
+ * Llama a `listo` si ella vuelve a la página con «atrás» desde el banco y el navegador la enseña
+ * tal como la dejó (bfcache): así el botón de pagar no se queda en «Un momento…».
+ */
+export function alVolverAtras(listo: () => void): () => void {
+  const f = (e: PageTransitionEvent) => {
+    if (e.persisted) listo();
+  };
+  window.addEventListener("pageshow", f);
+  return () => window.removeEventListener("pageshow", f);
 }
 
 export type PedidoGuardado = {

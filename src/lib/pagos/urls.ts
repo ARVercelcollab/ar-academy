@@ -6,6 +6,8 @@ import type { NextRequest } from "next/server";
  * vista previa de Vercel y en el ordenador (localhost).
  */
 export function baseDeLaWeb(req: NextRequest): string {
+  // En la web real, siempre la misma: no se fía de las cabeceras de la petición.
+  if (process.env.VERCEL_ENV === "production") return "https://www.ariannyrivasacademy.com";
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "www.ariannyrivasacademy.com";
   const proto = req.headers.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
   return `${proto}://${host}`;

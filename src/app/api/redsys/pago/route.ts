@@ -26,6 +26,9 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Petición no válida" }, { status: 400 });
   }
+  if (!cuerpo || typeof cuerpo !== "object" || Array.isArray(cuerpo)) {
+    return NextResponse.json({ error: "Petición no válida" }, { status: 400 });
+  }
 
   const prod = producto(String(cuerpo.producto ?? ""));
   if (!prod) return NextResponse.json({ error: "Ese producto no existe" }, { status: 404 });

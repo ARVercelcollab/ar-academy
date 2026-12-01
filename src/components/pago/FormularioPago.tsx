@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./Pago.module.scss";
 import { phonePrefixes } from "@/lib/phonePrefixes";
-import { irARedsys } from "@/lib/pagos/cliente";
+import { alVolverAtras, irARedsys } from "@/lib/pagos/cliente";
 import { formatoEuros } from "@/lib/productos";
 
 /**
@@ -29,6 +29,7 @@ export default function FormularioPago({
   const [renuncia, setRenuncia] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
+  useEffect(() => alVolverAtras(() => setEnviando(false)), []);
   const [mal, setMal] = useState<Record<string, boolean>>({});
 
   const pagar = async () => {

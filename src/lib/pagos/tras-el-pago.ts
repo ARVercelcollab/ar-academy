@@ -41,10 +41,8 @@ export async function trasElPago(prod: Producto, d: DatosPedido, r: Resultado): 
   // 1 · Make (Skool). El escenario espera los mismos campos que con Stripe.
   let errorMake = "";
   if (process.env.MAKE_WEBHOOK_URL) {
-    const res = await fetch(process.env.MAKE_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const url = process.env.MAKE_WEBHOOK_URL;
+    const cuerpo = JSON.stringify({
         event: "subscription_created",
         pago: "unico",
         proveedor: "redsys",
@@ -60,11 +58,20 @@ export async function trasElPago(prod: Producto, d: DatosPedido, r: Resultado): 
         invoiceId: r.pedido,
         pedido: r.pedido,
         timestamp: new Date().toISOString(),
-      }),
-    }).catch((e: unknown) => {
-      console.error("redsys: Make no respondió", String(e).slice(0, 200));
-      return null;
     });
+    const enviar = () =>
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: cuerpo }).catch((e: unknown) => {
+        console.error("redsys: Make no respondió", String(e).slice(0, 200));
+        return null;
+      });
+    // Redsys no reintenta el aviso: si Make falla, se prueba otra vez a los 3 segundos. Solo si no
+    // contestó o dio error de su lado (5xx); un 4xx no se repite. Make recibe `pedido` para no dar
+    // dos accesos si alguna vez le llega dos veces.
+    let res = await enviar();
+    if (!res || res.status >= 500) {
+      await new Promise((ok) => setTimeout(ok, 3000));
+      res = await enviar();
+    }
     if (!res || !res.ok) errorMake = `Make respondió ${res ? res.status : "sin respuesta"}`;
   } else {
     errorMake = "Falta MAKE_WEBHOOK_URL";

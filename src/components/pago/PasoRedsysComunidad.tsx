@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "../RegistrationForm.module.scss";
 import ArrowIcon from "../ArrowIcon";
-import { irARedsys } from "@/lib/pagos/cliente";
+import { alVolverAtras, irARedsys } from "@/lib/pagos/cliente";
 import { producto } from "@/lib/productos";
 
 /**
@@ -22,6 +22,7 @@ export default function PasoRedsysComunidad({
   const [renuncia, setRenuncia] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
+  useEffect(() => alVolverAtras(() => setEnviando(false)), []);
   const euros = producto("comunidad")?.euros ?? 199;
 
   const pagar = async () => {
