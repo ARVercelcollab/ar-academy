@@ -211,12 +211,29 @@ test("ruta: el quiz 2027 deja la etiqueta del audio y el mensaje junto a plan_ur
   assert.equal(cf["0bYJpIXWORjtlKcx8MN0"], undefined);
   const nota = ll.find((l) => l.url.endsWith("/notes"))!;
   const cuerpoNota = String((nota.cuerpo as { body: string }).body);
+  // La nota del plan 2027: un enlace (el de la formación) y el de revisar; ni código ni Comunidad.
+  const planUrl2027 = campos.find((c) => c.id === "tNATA2ZlyZ95UDQiRrkg")!.value;
+  assert.ok(!planUrl2027.endsWith("/comunidad"), planUrl2027);
+  assert.ok(
+    cuerpoNota.endsWith(
+      `\nSu plan (cierre con «¡QUIERO ACCEDER!» y la revisión de su perfil):\n${planUrl2027}\nPara revisarlo sin que cuente como abierto:\n${planUrl2027}?previa=1`,
+    ),
+    cuerpoNota,
+  );
+  assert.ok(!/Código|código|Comunidad|muy, muy calificada/.test(cuerpoNota), cuerpoNota);
   assert.ok(cuerpoNota.includes("¿Qué te gustaría conseguir en 2027, específicamente?") && cuerpoNota.includes("Trabajar con marcas de moda."));
   assert.ok(cuerpoNota.includes("¿Y qué te ha impedido conseguirlo hasta ahora?") && cuerpoNota.includes("No sé a quién escribir."));
   assert.equal(
     mensaje,
     `Carolina, aquí tienes tu plan personalizado 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
   );
+});
+
+test("ruta: la nota del formulario de antes sigue con sus dos enlaces", async () => {
+  const ll = await enviar({ ...RESPUESTAS });
+  const nota = String((ll.find((l) => l.url.endsWith("/notes"))!.cuerpo as { body: string }).body);
+  assert.ok(nota.includes("para la muy, muy calificada"), nota);
+  assert.ok(nota.includes("/comunidad"), nota);
 });
 
 test("ruta: el formulario de antes (sin version 2027) no lleva ni audio ni mensaje", async () => {

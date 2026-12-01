@@ -120,8 +120,6 @@ function notaFormulario(
     const r = enLinea(b[campo], campo === "conseguir_2027" || campo === "impedimento_2027" ? 1500 : 300);
     if (r) lineas.push(texto, `→ ${r}`, "");
   }
-  const codigo = enLinea(b.codigo, 6).replace(/\D/g, "");
-  if (codigo) lineas.push(`Código del plan 2027 (va en su mensaje de WhatsApp): ${codigo}`, "");
   const ficha = [
     Number.isFinite(edad) ? `Edad: ${edad}` : "",
     paisNombre ? `País: ${enLinea(paisNombre, 60)}` : "",
@@ -652,11 +650,15 @@ export async function POST(req: Request) {
       // Hasta el 30-11, solo el plan con el cierre del workshop y la Comunidad: el de la formación
       // ni aparece en la nota (Carlos, 2026-11-04). Desde el 1-12, a las de 750 € o más, los dos.
       // El plan se manda después de hablar con ella, nunca al llegar.
-      const cierre = cierreRecomendado(menosDe750);
+      // Plan 2027 (Carlos, 01-12): un solo enlace, el del cierre de la formación («¡QUIERO ACCEDER!» y
+      // la revisión de su perfil), también en plan_url; sin el de la Comunidad.
+      const cierre = es2027 ? "formacion" : cierreRecomendado(menosDe750);
       try {
         const recomendado = urlDePlan(contactId, cierre);
         enlaces = (
-          cierre === "comunidad"
+          es2027
+            ? ["", "Su plan (cierre con «¡QUIERO ACCEDER!» y la revisión de su perfil):", recomendado]
+            : cierre === "comunidad"
             ? [
                 "",
                 `Su plan, con el cierre ${faseComunidad() === "comunidad" ? "de la Comunidad" : "del workshop y la Comunidad"}. El fragmento ya lo pega. Se manda después de hablar con ella:`,
@@ -713,7 +715,7 @@ export async function POST(req: Request) {
     const altaPlanGratis = async () => {
       let planUrl = "";
       try {
-        planUrl = urlDePlan(contactId, cierreRecomendado(menosDe750));
+        planUrl = urlDePlan(contactId, es2027 ? "formacion" : cierreRecomendado(menosDe750));
       } catch {
         // sin PLAN_TOKEN_SECRET: entra sin el enlace
       }
