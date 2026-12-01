@@ -118,10 +118,9 @@ function guardar(){try{sessionStorage.setItem('plan_lead',JSON.stringify(lead))}
    Con el nombre, la setter ve de quién es y el backend de Sofi la enlaza con su ficha del
    plan. Sin lead (página abierta a pelo), el mensaje de siempre. */
 var NOMBRE=(lead&&lead.nombre||'').replace(/\s+/g,' ').trim().slice(0,80);
-/* Plan 2027: con el código del mensaje (une su WhatsApp con su ficha aunque escriba desde otro número)
-   y la frase «quiero recibir mi plan personalizado 2027», que es la que mira el workflow de GHL para contestarle. */
-var CODIGO=(lead&&lead.codigo||'').replace(/\D/g,'').slice(0,6);
-var MSG='Hola Ari, '+(NOMBRE?'soy '+NOMBRE+', ':'')+'quiero recibir mi plan personalizado 2027'+(CODIGO?' (código '+CODIGO+')':'');
+/* Plan 2027: la frase «quiero recibir mi plan personalizado 2027», que es la que mira el workflow de
+   GHL para contestarle. Sin código (Carlos, 01-12): el workflow la reconoce por el teléfono. */
+var MSG='Hola Ari, '+(NOMBRE?'soy '+NOMBRE+', ':'')+'quiero recibir mi plan personalizado 2027';
 var PREVIEW=document.documentElement.classList.contains('preview');
 /* El adelanto: lo que marcó. Sin lead (página abierta a pelo), no sale. */
 (function(){
