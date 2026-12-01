@@ -42,26 +42,26 @@ test("el mensaje de los tres planes de ejemplo", () => {
     mensajeWhatsApp2027({ nombre: EJEMPLOS[k].nombre, objetivo: EJEMPLOS[k].objetivo, dolor: EJEMPLOS[k].dolor });
   assert.equal(
     msg(0),
-    `Valentina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la mentalidad.`,
+    `Valentina, aquí tienes tu plan personalizado 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la mentalidad.`,
   );
   assert.equal(
     msg(1),
-    `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
+    `Carolina, aquí tienes tu plan personalizado 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
   );
   assert.equal(
     msg(2),
-    `Lucía, aquí tienes tu plan 2027 🤍\nTu objetivo: más de 5.000 € al mes con tu imagen. Y empiezas por las técnicas de casting.`,
+    `Lucía, aquí tienes tu plan personalizado 2027 🤍\nTu objetivo: más de 5.000 € al mes con tu imagen. Y empiezas por las técnicas de casting.`,
   );
 });
 
 test("sin objetivo, solo la primera línea; nunca lleva el enlace", () => {
   assert.equal(
     mensajeWhatsApp2027({ nombre: "maría josé", objetivo: "", dolor: PROBLEMA.empezar }),
-    `María, aquí tienes tu plan 2027 🤍`,
+    `María, aquí tienes tu plan personalizado 2027 🤍`,
   );
   assert.equal(
     mensajeWhatsApp2027({ nombre: "", objetivo: OBJETIVO.extra, dolor: "" }),
-    `Aquí tienes tu plan 2027 🤍\nTu objetivo: de 1.000 € a 2.000 € al mes con tu imagen. Y empiezas por la mentalidad.`,
+    `Aquí tienes tu plan personalizado 2027 🤍\nTu objetivo: de 1.000 € a 2.000 € al mes con tu imagen. Y empiezas por la mentalidad.`,
   );
 });
 
@@ -215,7 +215,7 @@ test("ruta: el quiz 2027 deja la etiqueta del audio y el mensaje junto a plan_ur
   assert.ok(cuerpoNota.includes("¿Y qué te ha impedido conseguirlo hasta ahora?") && cuerpoNota.includes("No sé a quién escribir."));
   assert.equal(
     mensaje,
-    `Carolina, aquí tienes tu plan 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
+    `Carolina, aquí tienes tu plan personalizado 2027 🤍\nTu objetivo: de 2.000 € a 5.000 € al mes con tu imagen. Y empiezas por la marca personal.`,
   );
 });
 

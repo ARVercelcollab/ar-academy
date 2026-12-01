@@ -585,7 +585,7 @@ export function armarPlan2027(
   ];
 
   const codigo = (f.codigo || "").replace(/\D/g, "").slice(0, 6);
-  const msgRevision = `Hola Ari, ya vi mi plan 2027 y quiero la revisión de mi perfil${codigo ? ` (código ${codigo})` : ""}`;
+  const msgRevision = `Hola Ari, ya vi mi plan personalizado 2027 y quiero la revisión de mi perfil${codigo ? ` (código ${codigo})` : ""}`;
 
   return {
     token,

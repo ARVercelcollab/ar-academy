@@ -111,12 +111,12 @@ const CSS_FOTOGRAMA = `<style>
 .rv .clf .play{width:42px;height:42px}
 </style>`;
 
-// El guion de producción con cuatro cambios: la franja dice «Tu plan 2027»; el paso «hot» del mini
+// El guion de producción con cuatro cambios: la franja dice «Tu plan personalizado 2027»; el paso «hot» del mini
 // mapa es el 8 (pasarela y fotopose, en la numeración de 2027); la clase de Carlos, mientras se monta,
 // no abre reproductor; y el vídeo de los niveles avisa como «clase», no como «hoja de ruta».
 function jsPlan2027(): string {
   const cambios: [string, string][] = [
-    ["'Plan personalizado · preparado para '", "'Tu plan 2027 · preparado para '"],
+    ["'Plan personalizado · preparado para '", "'Tu plan personalizado 2027 · preparado para '"],
     ["if(m===7)b.className='hot';if(m===ini&&m!==7)b.className='st1';", "if(m===8)b.className='hot';if(m===ini&&m!==8)b.className='st1';"],
     ["function abre(){ embed(", "function abre(){ if(!c.dataset.yt)return; embed("],
     ["embed(rv,rv.dataset.yt,s,'ruta')", "embed(rv,rv.dataset.yt,s,'clase')"],
@@ -259,11 +259,11 @@ export function renderPlan2027(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${p.nombre ? `El plan 2027 de ${esc(p.nombre)}` : "Tu plan 2027"} · AR Academy</title>
+<title>${p.nombre ? `El plan personalizado 2027 de ${esc(p.nombre)}` : "Tu plan personalizado 2027"} · AR Academy</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#831A36">
-<meta property="og:title" content="Tu plan 2027 · AR Academy">
+<meta property="og:title" content="Tu plan personalizado 2027 · AR Academy">
 <meta property="og:description" content="Preparado con lo que me contaste. Léelo con calma.">
 <meta property="og:image" content="https://www.ariannyrivasacademy.com/plan/og-plan-10-junto.jpg">
 <link rel="icon" href="/plan/icono-32.png" sizes="32x32">
@@ -281,7 +281,7 @@ ${opts.vista ? CSS_VISTA[opts.vista] : ""}
 <header>
   <div class="halo"></div>
   <div class="wrap">
-    <span class="lab">Tu plan 2027 · preparado para ti · léelo con calma</span>
+    <span class="lab">Tu plan personalizado 2027 · preparado para ti · léelo con calma</span>
     <h1 id="h1">${p.nombre ? esc(p.nombre) + ", " + esc(p.h1[0]) : esc(mayuscula(p.h1[0]))} <span class="it">${esc(p.h1[1])}</span></h1>
     <div class="chips">
       ${chips}
