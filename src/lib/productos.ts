@@ -166,6 +166,21 @@ export const PRODUCTOS: Producto[] = [
     visible: false,
     ...tpm1a1,
   },
+  // Las 15 que pagan la Comunidad antigua a 27 €/mes y prefieren pasar al pago único (Carlos,
+  // 01-12): ya están en Skool, así que este pago no avisa a Make (no les llega otra bienvenida).
+  // Al pagar, Yusbely cancela su suscripción de Stripe.
+  {
+    id: "comunidad-pago-unico-alumnas",
+    marca: "AR Academy",
+    nombre: "Comunidad AR Academy · pago único",
+    concepto: "Comunidad AR Academy · paso de 27 €/mes a pago único",
+    euros: 199,
+    resumen:
+      "Dejas la cuota de 27 €/mes y te quedas en la Comunidad para siempre, con un solo pago.",
+    incluye: COMUNIDAD_INCLUYE,
+    foto: "/img/productos/comunidad.jpg",
+    visible: false,
+  },
   ...[200, 300, 500].map(
     (euros): Producto => ({
       id: `reserva-${euros}`,
