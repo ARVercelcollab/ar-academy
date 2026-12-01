@@ -1,33 +1,14 @@
-import { OBJETIVO, OCUPACION, PISTAS_OBJETIVO, PISTAS_PROBLEMA, PROBLEMA, clave, type ClaveObjetivo, type ClaveProblema } from "./contenido";
+import { OBJETIVO, PISTAS_OBJETIVO, PISTAS_PROBLEMA, PROBLEMA, clave, type ClaveObjetivo } from "./contenido";
 import { INICIO } from "./plan-2027";
 
 /**
  * Lo que deja preparado /api/plan/lead en la ficha de GHL de cada chica que rellena el quiz del plan
- * 2027, para el workflow que contesta a su WhatsApp «quiero recibir mi plan personalizado 2027» (Carlos, 30-11):
- *   1. la etiqueta del audio de Ari que le toca (`plan 2027 · audio N`);
- *   2. el texto (sin el enlace, que va en otro mensaje), en el campo «Plan 2027 · Mensaje WhatsApp»
- *      ({{contact.plan_2027__mensaje_whatsapp}}).
- * Las dos salen de sus respuestas, tal cual llegan del formulario. Pruebas: whatsapp-2027.test.ts.
+ * 2027, para el workflow que contesta a su WhatsApp «quiero recibir mi plan personalizado 2027»: el
+ * texto (sin el enlace, que va en otro mensaje), en el campo «Plan 2027 · Mensaje WhatsApp»
+ * ({{contact.plan_2027__mensaje_whatsapp}}). Sale de sus respuestas, tal cual llegan del formulario.
+ * El audio de Ari es uno solo para todas (Carlos, 01-12): la web no elige ninguno. Pruebas:
+ * whatsapp-2027.test.ts.
  */
-
-export type Audio2027 = 1 | 2 | 3 | 4 | 5;
-
-export const tagAudio2027 = (n: Audio2027) => `plan 2027 · audio ${n}`;
-
-// Pregunta 3 → audio, si no le toca el 5.
-const AUDIO_PROBLEMA: Record<ClaveProblema, Audio2027> = { empezar: 1, marca: 2, negociar: 3, colaboraciones: 4 };
-
-/**
- * El audio, en este orden:
- *   5 · ya vive de ello (pregunta 1, «…ya vivo de ello»; Carlos, 30-11);
- *   1 a 4 · según la pregunta 3: por dónde empezar, marca personal, negociar, colaboraciones;
- *   1 · si no encaja ninguna.
- */
-export function audio2027(r: { ocupacion: string; dolor: string }): Audio2027 {
-  if (clave(OCUPACION, r.ocupacion, [])?.k === "vive") return 5;
-  const kp = clave(PROBLEMA, r.dolor, PISTAS_PROBLEMA)?.k;
-  return kp ? AUDIO_PROBLEMA[kp] : 1;
-}
 
 // El objetivo, con el mismo texto que META en public/plan/index.html (el adelanto de /plan/gracias),
 // empezando en minúscula.

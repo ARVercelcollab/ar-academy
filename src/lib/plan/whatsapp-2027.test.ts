@@ -1,6 +1,6 @@
 /**
  * Pruebas de lo que /api/plan/lead deja en GHL para el workflow de WhatsApp del plan 2027: la etiqueta
- * del audio y el texto con su enlace. Sin GHL de verdad: en la de la ruta, fetch está simulado y se
+ * `plan 2027` y el texto del mensaje. Sin GHL de verdad: en la de la ruta, fetch está simulado y se
  * mira lo que se habría mandado.
  *
  *   npx --yes tsx --test src/lib/plan/whatsapp-2027.test.ts
@@ -11,31 +11,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { OBJETIVO, OCUPACION, PROBLEMA } from "./contenido";
 import { EJEMPLOS, armarPlan2027 } from "./plan-2027";
-import { audio2027, mensajeWhatsApp2027, pasoDeInicio2027, tagAudio2027 } from "./whatsapp-2027";
+import { mensajeWhatsApp2027, pasoDeInicio2027 } from "./whatsapp-2027";
 
-
-test("audio 5: solo si ya vive de ello (pregunta 1), pase lo que pase en la 3", () => {
-  assert.equal(audio2027({ ocupacion: OCUPACION.vive, dolor: PROBLEMA.empezar }), 5);
-  assert.equal(audio2027({ ocupacion: OCUPACION.vive, dolor: PROBLEMA.negociar }), 5);
-  assert.equal(audio2027({ ocupacion: OCUPACION.vive, dolor: "" }), 5);
-});
-
-test("audio 1 a 4: según la pregunta 3", () => {
-  const base = { ocupacion: OCUPACION.colabora };
-  assert.equal(audio2027({ ...base, dolor: PROBLEMA.empezar }), 1);
-  assert.equal(audio2027({ ...base, dolor: PROBLEMA.marca }), 2);
-  assert.equal(audio2027({ ...base, dolor: PROBLEMA.negociar }), 3);
-  assert.equal(audio2027({ ...base, dolor: PROBLEMA.colaboraciones }), 4);
-});
-
-test("audio 1 si no encaja ninguna", () => {
-  assert.equal(audio2027({ ocupacion: "", dolor: "" }), 1);
-  assert.equal(audio2027({ ocupacion: "Otra cosa", dolor: "Otra cosa" }), 1);
-});
-
-test("la etiqueta del audio", () => {
-  assert.equal(tagAudio2027(3), "plan 2027 · audio 3");
-});
 
 test("el mensaje de los tres planes de ejemplo", () => {
   const msg = (k: number) =>
@@ -183,14 +160,13 @@ const RESPUESTAS = {
   codigo: "4821",
 };
 
-test("ruta: el quiz 2027 deja la etiqueta del audio y el mensaje junto a plan_url", async () => {
+test("ruta: el quiz 2027 deja la etiqueta plan 2027 (sin audio) y el mensaje junto a plan_url", async () => {
   const ll = await enviar({ ...RESPUESTAS, version: "2027" });
   const tags = ll.find((l) => l.metodo === "POST" && l.url.endsWith("/contacts/CONTACTOPRUEBA000001/tags"));
   assert.ok(tags, "no se sumaron etiquetas");
   const lista = (tags.cuerpo as { tags: string[] }).tags;
   assert.ok(lista.includes("plan 2027"));
-  assert.ok(lista.includes("plan 2027 · audio 4"), lista.join(", "));
-  assert.equal(lista.filter((t) => t.startsWith("plan 2027 · audio")).length, 1);
+  assert.equal(lista.filter((t) => /audio/i.test(t)).length, 0, lista.join(", "));
 
   const put = ll.find(
     (l) =>
