@@ -13,8 +13,13 @@ import { precioComunidad } from "@/lib/comunidad";
 import ArrowIcon from "./ArrowIcon";
 import StripeLogo from "./StripeLogo";
 import { trackEvent } from "@/lib/tracking";
+import PasoRedsysComunidad from "./pago/PasoRedsysComunidad";
 
 export { trackEvent };
+
+// Con NEXT_PUBLIC_PAGOS_COMUNIDAD=redsys el pago va por el TPV de CaixaBank (Redsys) y no por
+// Stripe (Carlos, 2026-12-01). Sin la variable, todo sigue como estaba.
+const PAGO_REDSYS = process.env.NEXT_PUBLIC_PAGOS_COMUNIDAD === "redsys";
 
 type Step = "register" | "payment";
 
@@ -307,6 +312,7 @@ export default function RegistrationForm() {
 
   // Preload SetupIntent on mount so step 2 is instant
   useEffect(() => {
+    if (PAGO_REDSYS) return; // con Redsys no hay formulario de Stripe que preparar
     fetch("/api/create-setup", { method: "POST" })
       .then((res) => res.json())
       .then((data) => {
@@ -526,6 +532,18 @@ export default function RegistrationForm() {
                 <ArrowIcon />
               </button>
             </div>
+          ) : PAGO_REDSYS ? (
+            <PasoRedsysComunidad
+              userData={{
+                name: formData.name,
+                email: formData.email,
+                phone: `${prefix}${formData.phone.replace(/\s/g, "")}`,
+              }}
+              onBack={() => {
+                setStep("register");
+                scrollToForm();
+              }}
+            />
           ) : clientSecret ? (
             <Elements
               stripe={stripePromise}

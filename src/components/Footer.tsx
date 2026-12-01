@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import styles from "./Footer.module.scss";
 
@@ -95,7 +96,10 @@ export default function Footer({
               </p>
             ) : (
               <p>
-                Los pagos se procesan de forma segura mediante Stripe, Inc. Los
+                Los pagos se procesan de forma segura mediante{" "}
+                {process.env.NEXT_PUBLIC_PAGOS_COMUNIDAD === "redsys"
+                  ? "el TPV virtual de CaixaBank (Redsys)"
+                  : "Stripe, Inc"}. Los
                 datos de tu tarjeta nunca pasan por nuestros servidores. Al
                 contratar haces un pago único de {euros} € que te da acceso a la
                 Comunidad de AR Academy para siempre, sin cuotas ni permanencia.
@@ -107,11 +111,11 @@ export default function Footer({
           </div>
 
           <div className={styles.links}>
-            <a href="/legal/aviso-legal">Aviso legal</a>
-            <a href="/legal/politica-privacidad">Política de privacidad</a>
-            <a href="/legal/politica-cookies">Política de cookies</a>
+            <Link href="/legal/aviso-legal">Aviso legal</Link>
+            <Link href="/legal/politica-privacidad">Política de privacidad</Link>
+            <Link href="/legal/politica-cookies">Política de cookies</Link>
             {!esEvento && (
-              <a href="/legal/politica-devolucion">Política de devolución</a>
+              <Link href="/legal/politica-devolucion">Política de devolución</Link>
             )}
           </div>
 
