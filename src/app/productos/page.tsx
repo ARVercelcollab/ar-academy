@@ -61,7 +61,7 @@ export default function Productos() {
 
         <section className={styles.seccion}>
           <h2 className={styles.seccionTitulo}>
-            <Image src="/img/logos/ar-studio-negro.svg" alt="AR Studio" width={144} height={28} />
+            <Image src="/img/logos/ar-studio.svg" alt="AR Studio" width={144} height={28} />
             <span className={styles.seccionLugar}>Valencia</span>
           </h2>
           <div className={styles.rejilla}>
