@@ -29,6 +29,20 @@ const nextConfig: NextConfig = {
         destination: "/sesionconfirmada",
         permanent: true,
       },
+      // Los enlaces de las bios de Instagram (Carlos, 2026-12-01): cortos, para que en el
+      // perfil se lea el enlace y no la UTM, y por dentro con su UTM, para saber de qué perfil
+      // viene cada solicitud (en GHL, «bio IG Ari» o «bio IG academia»: /api/plan/lead).
+      // Temporales (307), para poder cambiarlos sin que el navegador los recuerde.
+      {
+        source: "/plan2027",
+        destination: "/plan?utm_source=instagram&utm_medium=bio&utm_content=ari",
+        permanent: false,
+      },
+      {
+        source: "/tuplan2027",
+        destination: "/plan?utm_source=instagram&utm_medium=bio&utm_content=academia",
+        permanent: false,
+      },
     ];
   },
   // /plan es la landing del plan personalizado. Es un HTML que se basta solo (fuentes,

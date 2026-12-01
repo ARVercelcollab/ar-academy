@@ -58,7 +58,8 @@ import { datosNavegador, puedeIrAMeta, solicitudPlanEnMeta } from "@/lib/meta";
  *        · las etiquetas, con el endpoint que SUMA (`POST /contacts/{id}/tags`): `plan · sin
  *          pagar` y `bot en pausa` (en la lista de exclusión de Sofi, así que aunque la chica
  *          escriba por Instagram, Sofi calla), y la de origen:
- *          `origen · youtube|anuncio|instagram|directo|otro`.
+ *          `origen · youtube|anuncio|instagram|directo|otro`, y la del perfil si se
+ *          conoce (`origen · bio ig ari`: LUGARES).
  *        · `plan_url` y la nota con sus respuestas, su origen y los enlaces de su plan.
  *      Las tres tocan el contacto y van una detrás de otra.
  *
@@ -314,8 +315,24 @@ function canalDe(o: Origen): Canal {
   return "otro";
 }
 
-function lineaOrigen(o: Origen, canal: Canal): string {
-  const partes: string[] = [canal];
+// Los enlaces de los perfiles, con un nombre que se entienda en GHL (Carlos, 2026-12-01):
+// va lo primero de la nota («Origen: bio IG Ari · …») y en una etiqueta más,
+// `origen · bio ig ari`, además de la del canal. La clave es fuente|medio|contenido.
+// Los de las bios los ponen /plan2027 y /tuplan2027 (next.config.ts).
+const LUGARES: Record<string, string> = {
+  "instagram|bio|ari": "bio IG Ari",
+  "instagram|bio|academia": "bio IG academia",
+  "instagram|destacada|empieza-aqui": "destacada IG Ari",
+  "tiktok|bio|": "bio TikTok",
+};
+
+function lugarDe(o: Origen): string | null {
+  const clave = [o.utm_source, o.utm_medium, o.utm_content].map((x) => x.toLowerCase()).join("|");
+  return LUGARES[clave] ?? null;
+}
+
+function lineaOrigen(o: Origen, canal: Canal, lugar: string | null): string {
+  const partes: string[] = [lugar ?? canal];
   for (const k of CLAVES_UTM) if (o[k]) partes.push(`${k} ${o[k]}`);
   if (o.fbclid) partes.push("con fbclid");
   partes.push(o.referrer ? `llegó desde ${o.referrer}` : "sin web de procedencia");
@@ -495,6 +512,7 @@ export async function POST(req: Request) {
   // ── origen ────────────────────────────────────────────────────────────────
   const origen = leerOrigen(b.origen);
   const canal = origen ? canalDe(origen) : null;
+  const lugar = origen ? lugarDe(origen) : null;
 
   // ── etiquetas: solo evidencia ──────────────────────────────────────────────
   // `plan · sin pagar` se añade más abajo, solo si no lo había pagado ya.
@@ -510,6 +528,7 @@ export async function POST(req: Request) {
   const tp = tagPais(pais, paisNombre);
   if (tp) tags.push(tp);
   if (canal) tags.push(`origen · ${canal}`);
+  if (lugar) tags.push(`origen · ${lugar.toLowerCase()}`);
   // El formulario del plan 2027 (manda version: "2027"): su enlace enseña el plan 2027. Sin esta
   // etiqueta, el plan de antes (src/lib/plan/version.ts). Va con las demás, por el endpoint que suma.
   const es2027 = limpiar(b.version, 10) === "2027";
@@ -691,7 +710,7 @@ export async function POST(req: Request) {
         if (!pu.ok) console.error("plan/lead: plan_url falló", pu.status, corto(pu));
       }
       const nota = await ghl("POST", `/contacts/${contactId}/notes`, {
-        body: notaFormulario(b, edad, paisNombre, ig, origen && canal ? lineaOrigen(origen, canal) : "") + enlaces,
+        body: notaFormulario(b, edad, paisNombre, ig, origen && canal ? lineaOrigen(origen, canal, lugar) : "") + enlaces,
       });
       if (!nota.ok) console.error("plan/lead: nota falló", nota.status, corto(nota));
     };
