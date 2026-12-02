@@ -202,6 +202,19 @@ export const PRODUCTOS: Producto[] = [
     foto: "/img/productos/comunidad.jpg",
     visible: false,
   },
+  // La prueba de la compra real que pide Comercia antes de empezar (02-12): 1 € con una tarjeta de
+  // verdad, y luego se devuelve desde Canales. No avisa a nadie. Se puede quitar después.
+  {
+    id: "prueba-1-euro",
+    marca: "AR Academy",
+    nombre: "Prueba del TPV · 1 €",
+    concepto: "Prueba del TPV de AR Academy (se devuelve)",
+    euros: 1,
+    resumen: "Un pago de prueba de 1 € para comprobar el TPV en real. Se devuelve después.",
+    incluye: ["Nada: es solo para comprobar que el pago funciona", "Se devuelve desde el portal del banco"],
+    foto: "/img/productos/comunidad.jpg",
+    visible: false,
+  },
   ...[200, 300, 500].map(
     (euros): Producto => ({
       id: `reserva-${euros}`,
