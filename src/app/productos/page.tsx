@@ -22,7 +22,7 @@ export function generateMetadata(): Metadata {
 function Tarjeta({ p }: { p: Producto }) {
   return (
     <Link href={`/pagar/${p.id}`} className={styles.tarjeta}>
-      <div className={`${styles.foto} ${p.marca === "AR Studio" ? styles.fotoEstudio : ""}`}>
+      <div className={styles.foto}>
         <Image src={p.foto} alt={p.nombre} fill sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
       </div>
       <div className={styles.tarjetaCuerpo}>

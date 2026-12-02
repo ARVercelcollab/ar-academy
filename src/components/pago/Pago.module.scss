@@ -143,17 +143,13 @@
 
 .foto {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   background: $color-bg-light;
   overflow: hidden;
 
   img {
     object-fit: cover;
   }
-}
-
-.fotoEstudio {
-  aspect-ratio: 4 / 3;
 }
 
 .tarjetaCuerpo {

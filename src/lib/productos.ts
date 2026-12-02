@@ -69,7 +69,7 @@ const tpmGrupal = {
   resumen:
     "El programa para formarte como modelo profesional con la ruta de la academia, en grupo y con tu mentora corrigiendo tus prácticas.",
   incluye: TPM_GRUPAL_INCLUYE,
-  foto: "/img/productos/tpm-grupal.jpg",
+  foto: "/img/productos/portada-tpm-grupal.jpg",
 };
 
 const tpm1a1 = {
@@ -77,7 +77,7 @@ const tpm1a1 = {
   resumen:
     "El programa completo con una mentora solo para ti: tu ruta personalizada, mentorías privadas y clases presenciales con Arianny.",
   incluye: TPM_1A1_INCLUYE,
-  foto: "/img/productos/tpm-1a1.jpg",
+  foto: "/img/productos/portada-tpm-1a1.jpg",
 };
 
 export const PRODUCTOS: Producto[] = [
@@ -90,7 +90,7 @@ export const PRODUCTOS: Producto[] = [
     resumen:
       "Las clases para conseguir tus primeros logros como modelo: tus primeras colaboraciones con fotógrafos y tus primeros ingresos con una marca.",
     incluye: COMUNIDAD_INCLUYE,
-    foto: "/img/productos/comunidad.jpg",
+    foto: "/img/productos/portada-comunidad.jpg",
     visible: true,
     daComunidad: true,
     accesoInmediato: true,
@@ -199,7 +199,7 @@ export const PRODUCTOS: Producto[] = [
     resumen:
       "Dejas la cuota de 27 €/mes y te quedas en la Comunidad para siempre, con un solo pago.",
     incluye: COMUNIDAD_INCLUYE,
-    foto: "/img/productos/comunidad.jpg",
+    foto: "/img/productos/portada-comunidad.jpg",
     visible: false,
   },
   // La prueba de la compra real que pide Comercia antes de empezar (02-12): 1 € con una tarjeta de
@@ -212,7 +212,7 @@ export const PRODUCTOS: Producto[] = [
     euros: 1,
     resumen: "Un pago de prueba de 1 € para comprobar el TPV en real. Se devuelve después.",
     incluye: ["Nada: es solo para comprobar que el pago funciona", "Se devuelve desde el portal del banco"],
-    foto: "/img/productos/comunidad.jpg",
+    foto: "/img/productos/portada-comunidad.jpg",
     visible: false,
   },
   ...[200, 300, 500].map(
@@ -228,7 +228,7 @@ export const PRODUCTOS: Producto[] = [
         "Tu plaza guardada en The Perfect Model",
         "Se descuenta del precio del programa",
       ],
-      foto: "/img/productos/tpm-grupal.jpg",
+      foto: "/img/productos/portada-reserva.jpg",
       visible: false,
     }),
   ),
