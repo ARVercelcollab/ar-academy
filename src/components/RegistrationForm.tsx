@@ -103,8 +103,8 @@ function PaymentStep({
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
-  // La casilla del desistimiento (Carlos, 7-11): si entra en la Comunidad, ya no puede desistir.
-  const [renuncia, setRenuncia] = useState(false);
+  // Sin casilla aparte del desistimiento (Carlos, 02-12): va dentro de las condiciones de compra,
+  // que ella acepta en el paso 1.
   const [error, setError] = useState("");
 
   const fail = (msg: string) => {
@@ -115,11 +115,6 @@ function PaymentStep({
 
   const handleSubmit = async () => {
     if (!stripe || !elements) return;
-    if (!renuncia) {
-      fail("Marca la casilla para continuar con el pago.");
-      return;
-    }
-
     setLoading(true);
     setError("");
 
@@ -218,13 +213,6 @@ function PaymentStep({
           terms: { card: "never" },
         }}
       />
-      <label className={styles.checkboxLabel} style={{ marginTop: 14 }}>
-        <input type="checkbox" checked={renuncia} onChange={(e) => setRenuncia(e.target.checked)} />
-        <span>
-          Quiero acceder ya y acepto que, en cuanto entre en la Comunidad, pierdo el derecho de
-          desistimiento de 14 días.
-        </span>
-      </label>
       {error && <p className={styles.errorMsg}>{error}</p>}
       <div className={styles.paymentActions}>
         <button
@@ -346,7 +334,7 @@ export default function RegistrationForm() {
     if (!formData.phone.trim())
       newErrors.phone = "Introduce tu número de teléfono";
     if (!formData.acceptTerms)
-      newErrors.acceptTerms = "Debes aceptar los términos y condiciones";
+      newErrors.acceptTerms = "Acepta las condiciones de compra y la política de privacidad";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -500,8 +488,9 @@ export default function RegistrationForm() {
                     onChange={handleChange}
                   />
                   <span>
-                    He leído y acepto los{" "}
-                    <strong>términos y condiciones</strong>.
+                    He leído y acepto las{" "}
+                    <a href="/legal/condiciones-de-compra" target="_blank" rel="noreferrer">condiciones de compra</a> y la{" "}
+                    <a href="/legal/politica-privacidad" target="_blank" rel="noreferrer">política de privacidad</a>.
                   </span>
                 </label>
 

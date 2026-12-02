@@ -42,9 +42,6 @@ export async function POST(req: NextRequest) {
   if (cuerpo.terminos !== true) {
     return NextResponse.json({ error: "Acepta los términos y condiciones para continuar." }, { status: 400 });
   }
-  if (prod.accesoInmediato && cuerpo.renuncia !== true) {
-    return NextResponse.json({ error: "Marca la casilla para continuar con el pago." }, { status: 400 });
-  }
 
   const origen = (cuerpo.origen && typeof cuerpo.origen === "object" ? cuerpo.origen : {}) as Record<string, unknown>;
   const utms: Record<string, string> = {};
@@ -73,7 +70,9 @@ export async function POST(req: NextRequest) {
         e: email,
         t: telefono,
         ...(normalizaHandle(String(cuerpo.instagram ?? "")) ? { i: normalizaHandle(String(cuerpo.instagram ?? "")).slice(0, 30) } : {}),
-        ...(cuerpo.renuncia === true ? { r: new Date().toISOString() } : {}),
+        // En la Comunidad, la hora a la que aceptó las condiciones (que incluyen perder el
+        // desistimiento al acceder).
+        ...(prod.accesoInmediato ? { r: new Date().toISOString() } : {}),
         ...(Object.keys(utms).length ? { u: utms } : {}),
         nav: { ip: nav.ip, ua: nav.ua.slice(0, 200), fbp: nav.fbp, fbc: nav.fbc },
         pg: pagina,

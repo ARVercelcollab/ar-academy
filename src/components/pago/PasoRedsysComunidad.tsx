@@ -8,9 +8,10 @@ import { producto } from "@/lib/productos";
 
 /**
  * El paso 2 del formulario de /comunidad con el TPV de CaixaBank (Redsys), en lugar del de Stripe.
- * Sale cuando NEXT_PUBLIC_PAGOS_COMUNIDAD=redsys (src/components/RegistrationForm.tsx). Lleva la
- * misma casilla del desistimiento (Carlos, 2026-11-07) y manda a la clienta a la página de pago del
- * banco, donde paga con tarjeta o con Bizum. Vuelve a /pago/ok o a /pago/ko.
+ * Sale cuando NEXT_PUBLIC_PAGOS_COMUNIDAD=redsys (src/components/RegistrationForm.tsx). Las
+ * condiciones de compra y la privacidad ya se aceptan en el paso 1, con lo del desistimiento dentro
+ * (Carlos, 02-12). Manda a la clienta a la página de pago del banco, donde paga con tarjeta o con
+ * Bizum, y vuelve a /pago/ok o a /pago/ko.
  */
 export default function PasoRedsysComunidad({
   userData,
@@ -19,17 +20,12 @@ export default function PasoRedsysComunidad({
   userData: { name: string; email: string; phone: string };
   onBack: () => void;
 }) {
-  const [renuncia, setRenuncia] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   useEffect(() => alVolverAtras(() => setEnviando(false)), []);
   const euros = producto("comunidad")?.euros ?? 199;
 
   const pagar = async () => {
-    if (!renuncia) {
-      setError("Marca la casilla para continuar con el pago.");
-      return;
-    }
     setError("");
     setEnviando(true);
     const fallo = await irARedsys({
@@ -56,13 +52,6 @@ export default function PasoRedsysComunidad({
         Pagas <strong>{euros} €</strong>, una sola vez, con tarjeta o con Bizum en la página segura de
         CaixaBank. Los datos de tu tarjeta nunca pasan por nuestra web.
       </p>
-      <label className={styles.checkboxLabel} style={{ marginTop: 14 }}>
-        <input type="checkbox" checked={renuncia} onChange={(e) => setRenuncia(e.target.checked)} />
-        <span>
-          Quiero acceder ya y acepto que, en cuanto entre en la Comunidad, pierdo el derecho de
-          desistimiento de 14 días.
-        </span>
-      </label>
       {error && <p className={styles.errorMsg}>{error}</p>}
       <div className={styles.paymentActions}>
         <button className={styles.backBtn} onClick={onBack} type="button" disabled={enviando}>

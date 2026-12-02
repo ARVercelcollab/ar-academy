@@ -73,8 +73,9 @@ export async function POST(req: NextRequest) {
         canal: "web",
         // Comprada desde el enlace de las setters, y con quién (para contar las ventas del equipo).
         ...(llamada ? { via: "llamada", ...(quien ? { setter: quien } : {}) } : {}),
-        // La casilla del desistimiento (Carlos, 7-11): si entra en la Comunidad o ve el workshop, ya no.
-        desistimiento: renuncia === true ? `aceptó perderlo al acceder · ${new Date().toISOString()}` : "sin casilla",
+        // El desistimiento (Carlos, 7-11 y 02-12): va dentro de las condiciones de compra, que acepta
+        // antes de pagar; al entrar en la Comunidad lo pierde.
+        desistimiento: renuncia === true ? `aceptó perderlo al acceder · ${new Date().toISOString()}` : `aceptó las condiciones de compra · ${new Date().toISOString()}`,
       },
     });
     facturaId = factura.id;

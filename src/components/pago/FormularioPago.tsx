@@ -9,8 +9,9 @@ import { formatoEuros } from "@/lib/productos";
 /**
  * Los datos de la clienta y el botón de pagar de /pagar/<id>. El precio no viaja desde aquí: lo
  * pone el servidor (src/lib/productos.ts). Sin Instagram (Carlos, 02-12): nombre, correo y WhatsApp
- * bastan para el recibo, el acceso y escribirle. `accesoInmediato` (la Comunidad): la casilla del
- * desistimiento es obligatoria (Carlos, 2026-11-07).
+ * bastan para el recibo, el acceso y escribirle. Una sola casilla, la de las condiciones de compra y
+ * la privacidad (Carlos, 02-12): lo del desistimiento del contenido digital va dentro de las
+ * condiciones.
  */
 export default function FormularioPago({
   producto,
@@ -26,7 +27,6 @@ export default function FormularioPago({
   const [prefijo, setPrefijo] = useState("+34");
   const [telefono, setTelefono] = useState("");
   const [terminos, setTerminos] = useState(false);
-  const [renuncia, setRenuncia] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   useEffect(() => alVolverAtras(() => setEnviando(false)), []);
@@ -47,10 +47,6 @@ export default function FormularioPago({
       setError("Acepta las condiciones de compra para continuar.");
       return;
     }
-    if (accesoInmediato && !renuncia) {
-      setError("Marca la casilla del acceso inmediato para continuar.");
-      return;
-    }
     setError("");
     setEnviando(true);
     const fallo = await irARedsys({
@@ -59,7 +55,8 @@ export default function FormularioPago({
       email: email.trim(),
       telefono: `${prefijo}${telefono.replace(/\s/g, "")}`,
       terminos,
-      renuncia,
+      // En la Comunidad, aceptar las condiciones es aceptar que al entrar se pierde el desistimiento.
+      renuncia: accesoInmediato && terminos,
       pagina: `/pagar/${producto}`,
       euros,
       contenido: producto === "comunidad" ? "AR Academy" : producto,
@@ -99,15 +96,6 @@ export default function FormularioPago({
           <a href="/legal/politica-privacidad" target="_blank">política de privacidad</a>.
         </span>
       </label>
-      {accesoInmediato && (
-        <label className={styles.casilla}>
-          <input type="checkbox" checked={renuncia} onChange={(e) => setRenuncia(e.target.checked)} />
-          <span>
-            Quiero acceder ya y acepto que, en cuanto entre en la Comunidad, pierdo el derecho de
-            desistimiento de 14 días.
-          </span>
-        </label>
-      )}
 
       {error && <p className={styles.error}>{error}</p>}
 

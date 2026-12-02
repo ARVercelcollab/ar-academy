@@ -9,7 +9,8 @@ import Tienda from "@/components/pago/Tienda";
  * para vender por internet (LSSI-CE, RGPD y la Ley de Consumidores).
  *
  * PENDIENTE DE REVISIÓN LEGAL: las escribió Claude con los datos que ya usaba la web (titular, NIF,
- * dirección, la casilla del desistimiento del 7-11). Conviene que las revise quien lleve lo legal.
+ * dirección; el desistimiento del contenido digital, que desde el 02-12 se acepta con estas
+ * condiciones y no con una casilla aparte). Conviene que las revise quien lleve lo legal.
  */
 const TITULAR = "Arianny Rivas — AR Academy";
 const NIF = "Y4869806F";
@@ -115,7 +116,8 @@ const PAGINAS: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
           contenido digital que recibes enseguida. Al pagar nos pides acceder ya y aceptas que, en
           cuanto entras en la Comunidad o empiezas a ver las clases, pierdes el derecho de
           desistimiento (art. 103.m del Texto Refundido de la Ley General para la Defensa de los
-          Consumidores y Usuarios). Por eso la página de pago te pide marcar esa casilla.
+          Consumidores y Usuarios). Al marcar, antes de pagar, que aceptas estas condiciones de compra,
+          nos das ese consentimiento expreso.
         </p>
         <p>
           Si desistes de The Perfect Model cuando ya ha empezado tu formación porque nos lo pediste
