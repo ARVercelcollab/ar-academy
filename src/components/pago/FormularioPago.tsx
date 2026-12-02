@@ -8,7 +8,8 @@ import { formatoEuros } from "@/lib/productos";
 
 /**
  * Los datos de la clienta y el botón de pagar de /pagar/<id>. El precio no viaja desde aquí: lo
- * pone el servidor (src/lib/productos.ts). `accesoInmediato` (la Comunidad): la casilla del
+ * pone el servidor (src/lib/productos.ts). Sin Instagram (Carlos, 02-12): nombre, correo y WhatsApp
+ * bastan para el recibo, el acceso y escribirle. `accesoInmediato` (la Comunidad): la casilla del
  * desistimiento es obligatoria (Carlos, 2026-11-07).
  */
 export default function FormularioPago({
@@ -24,7 +25,6 @@ export default function FormularioPago({
   const [email, setEmail] = useState("");
   const [prefijo, setPrefijo] = useState("+34");
   const [telefono, setTelefono] = useState("");
-  const [instagram, setInstagram] = useState("");
   const [terminos, setTerminos] = useState(false);
   const [renuncia, setRenuncia] = useState(false);
   const [error, setError] = useState("");
@@ -58,7 +58,6 @@ export default function FormularioPago({
       nombre: nombre.trim(),
       email: email.trim(),
       telefono: `${prefijo}${telefono.replace(/\s/g, "")}`,
-      instagram: instagram.trim(),
       terminos,
       renuncia,
       pagina: `/pagar/${producto}`,
@@ -92,9 +91,6 @@ export default function FormularioPago({
         </select>
         <input id="telefono" type="tel" inputMode="numeric" className={`${styles.campo} ${mal.telefono ? styles.campoError : ""}`} autoComplete="tel-national" value={telefono} onChange={(e) => setTelefono(e.target.value.replace(/[^0-9\s]/g, ""))} />
       </div>
-
-      <label className={styles.etiqueta} htmlFor="instagram">Tu Instagram (opcional)</label>
-      <input id="instagram" className={styles.campo} placeholder="@" value={instagram} onChange={(e) => setInstagram(e.target.value)} />
 
       <label className={styles.casilla}>
         <input type="checkbox" checked={terminos} onChange={(e) => setTerminos(e.target.checked)} />
