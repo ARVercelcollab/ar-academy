@@ -232,6 +232,25 @@ export const PRODUCTOS: Producto[] = [
       visible: false,
     }),
   ),
+  // Dos pagos sueltos para las llamadas (Carlos, 03-12: «dos enlaces, uno de 700 y otro de 1.000
+  // euros para la academia»). Se descuentan del precio del programa, como las reservas.
+  ...[700, 1000].map(
+    (euros): Producto => ({
+      id: `pago-${euros}`,
+      marca: "AR Academy",
+      nombre: `The Perfect Model · pago a cuenta de ${formatoEuros(euros)}`,
+      concepto: `The Perfect Model · pago a cuenta de ${formatoEuros(euros)}`,
+      euros,
+      resumen:
+        "Un pago a cuenta de The Perfect Model, el que acordaste en tu llamada. Se descuenta del precio del programa.",
+      incluye: [
+        "Tu plaza en The Perfect Model",
+        "Se descuenta del precio del programa",
+      ],
+      foto: "/img/productos/portada-pago-a-cuenta.jpg",
+      visible: false,
+    }),
+  ),
 ];
 
 export function producto(id: string): Producto | null {
