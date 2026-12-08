@@ -25,7 +25,7 @@ import { datosNavegador, puedeIrAMeta, solicitudPlanEnMeta } from "@/lib/meta";
  * DESDE EL 26-11-2026 EL PLAN VUELVE A SER GRATIS (Carlos: «quiero ya quitarlo de que se cobre»;
  * interruptor `PLAN_GRATIS` en src/lib/plan/pagado.ts). Con él, al rellenar el formulario pasa lo
  * que pasaba antes del 7-11 (y del 7 al 26-11, al pagar): `revisar humano`, su tarjeta en la 1 ·
- * Solicita plan (o la 6 · Comunidad si marca menos de 750 €), MailerLite «Plan personalizado» con
+ * Solicita plan, gane lo que gane (hasta el 08-12, la 6 si marcaba menos de 750 €), MailerLite «Plan personalizado» con
  * el enlace de su plan y la solicitud en Meta (SubmitApplication, sin importe, con el mismo
  * event_id que el píxel de /plan/gracias). Lo de abajo es cómo funciona con el plan de pago.
  *

@@ -32,7 +32,8 @@ const API = "https://services.leadconnectorhq.com";
 const PIPELINE_PLAN = "fBlrzlgSgTbZ5mlA9lh8";
 const PIPELINE_CAPTACION = "lPD7Qhnb1Ak8Vlexzml8";
 const ETAPA_SOLICITA_PLAN = "e8d262bf-006e-4e59-93b9-3457d406b8d3";
-const ETAPA_COMUNIDAD = "4984b37b-2c14-40da-8502-72199e22a6f4"; // «6 · Menos de 750 € (ofrecer Comunidad)»
+// «6 · Menos de 750 € (ofrecer workshop)». Desde el 08-12 la web ya no pone a nadie ahí: las mueve la setter.
+export const ETAPA_COMUNIDAD = "4984b37b-2c14-40da-8502-72199e22a6f4";
 export const ETAPA_SIN_PAGAR = "79a8fa0e-4765-4ebb-b8dd-71dbb0cf9080"; // «⚫ 0 · Sin pagar»
 
 export const TAG_PLAN_SIN_PAGAR = "plan · sin pagar";
@@ -240,8 +241,9 @@ export async function planPagadoEnGHL(p: {
 }
 
 /**
- * Plan gratis (desde el 26-11): al rellenar el formulario, su tarjeta en el Plan, como antes del
- * 7-11: la 1 · Solicita plan, o la 6 · Comunidad si marca menos de 750 € (o «todavía nada»).
+ * Plan gratis (desde el 26-11): al rellenar el formulario, su tarjeta en el Plan, en la 1 · Solicita
+ * plan, gane lo que gane. Hasta el 08-12 las de menos de 750 € (o «todavía nada») iban a la 6; Carlos:
+ * «prefiero que entren todas a solicitud de plan… y en caso tal, las setters las mueven al 6».
  *   · Si ya tenía tarjeta en «0 · Sin pagar» (lo rellenó estos días y no pagó), pasa a esa etapa.
  *   · Si ya estaba en otra etapa del Plan, no se mueve: no se la devuelve atrás.
  *   · Si una setter la lleva en Captación, su tarjeta pasa al Plan (como antes del 7-11).
@@ -250,7 +252,7 @@ export async function planPagadoEnGHL(p: {
 export async function planGratisEnGHL(p: {
   contactId: string;
   nombre: string;
-  menosDe750: boolean;
+  menosDe750: boolean; // ya no decide la etapa (08-12); se queda por si vuelve a hacer falta
   etiquetasPrevias: string[];
 }): Promise<void> {
   if (!process.env.GHL_TOKEN || !process.env.GHL_LOCATION_ID || !p.contactId) return;
@@ -260,7 +262,7 @@ export async function planGratisEnGHL(p: {
       const menos = await ghl("DELETE", `/contacts/${id}/tags`, { tags: [TAG_PLAN_SIN_PAGAR] });
       if (!menos.ok) console.error("plan/gratis: quitar «plan · sin pagar» falló", menos.status);
     }
-    const etapa = p.menosDe750 ? ETAPA_COMUNIDAD : ETAPA_SOLICITA_PLAN;
+    const etapa = ETAPA_SOLICITA_PLAN; // todas a la 1 (Carlos, 08-12); la 6 la decide la setter
     const enPlan = await tarjetaAbierta(id, PIPELINE_PLAN);
     if (enPlan) {
       if (enPlan.pipelineStageId !== ETAPA_SIN_PAGAR) return;
