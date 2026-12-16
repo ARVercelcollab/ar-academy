@@ -43,6 +43,14 @@ const nextConfig: NextConfig = {
         destination: "/plan?utm_source=instagram&utm_medium=bio&utm_content=academia",
         permanent: false,
       },
+      // Un enlace corto por vídeo de YouTube (Carlos, 2026-12-16): en la descripción de cada
+      // vídeo va /yt/<id del vídeo>, y por dentro lleva su UTM para saber qué vídeo trae cada
+      // solicitud del plan (en la nota de GHL: «Origen: youtube · utm_content <id>»).
+      {
+        source: "/yt/:id",
+        destination: "/plan?utm_source=youtube&utm_medium=descripcion&utm_content=:id",
+        permanent: false,
+      },
     ];
   },
   // /plan es la landing del plan personalizado. Es un HTML que se basta solo (fuentes,
