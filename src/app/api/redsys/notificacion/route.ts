@@ -1,15 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
-import { verificar, redsysConfigurado } from "@/lib/pagos/redsys";
+import { after, NextRequest, NextResponse } from "next/server";
+import { verificar, redsysConfigurado, redsysEnPruebas } from "@/lib/pagos/redsys";
 import { esPedidoDeEstaWeb } from "@/lib/pagos/pedido";
 import { leerDatos } from "@/lib/pagos/datos-pedido";
 import { producto } from "@/lib/productos";
 import { trasElPago } from "@/lib/pagos/tras-el-pago";
+import { avisarGestion, esPedidoDeGestion, insistirEnLaGestion } from "@/lib/pagos/gestion";
 
 // El aviso de Redsys, servidor a servidor (DS_MERCHANT_MERCHANTURL), cuando termina un pago: llega
 // por POST como un formulario, con Ds_SignatureVersion, Ds_MerchantParameters y Ds_Signature. Es
 // lo único que da un pago por bueno: la vuelta de la clienta a /pago/ok puede no llegar nunca (si
 // cierra la pestaña) y la de /pago/ok no avisa a nadie.
-export const maxDuration = 60;
+// Los 300 segundos son para insistir con la gestión después de haber contestado al banco.
+export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
   if (!redsysConfigurado()) return NextResponse.json({ error: "TPV sin configurar" }, { status: 503 });
@@ -29,6 +31,19 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     console.error("redsys: aviso rechazado", String(e).slice(0, 200));
     return NextResponse.json({ error: "Firma no válida" }, { status: 400 });
+  }
+
+  // Los enlaces de pago de la gestión: se le reenvía el resultado, pagado o no, y es ella quien apunta el
+  // cobro y da de alta a la chica. Con el TPV en pruebas no se le avisa, para no apuntar un cobro
+  // inventado en los libros (salvo REDSYS_PRUEBAS_AVISOS=1, con una gestión de prueba).
+  if (esPedidoDeGestion(r.pedido)) {
+    if (redsysEnPruebas() && process.env.REDSYS_PRUEBAS_AVISOS !== "1") {
+      console.log(`redsys [pruebas]: ${r.pedido} ${r.pagado ? "pagado" : "no pagado"}. Se habría avisado a la gestión.`);
+      return NextResponse.json({ ok: true });
+    }
+    const aviso = await avisarGestion(r);
+    if (!aviso.ok) after(() => insistirEnLaGestion(r, aviso));
+    return NextResponse.json({ ok: aviso.ok }, { status: aviso.ok ? 200 : 500 });
   }
 
   // El mismo terminal cobra la app del estudio, pero cada pago avisa a la URL de su web: aquí solo
