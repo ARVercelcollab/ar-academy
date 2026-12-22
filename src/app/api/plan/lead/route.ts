@@ -102,6 +102,8 @@ const PREGUNTAS: [campo: string, texto: string][] = [
   ["conseguir_2027", "¿Qué te gustaría conseguir en 2027, específicamente?"],
   ["impedimento_2027", "¿Y qué te ha impedido conseguirlo hasta ahora?"],
   ["punto_actual", "¿En qué punto estás hoy?"],
+  ["como_me_conocio", "¿Cómo me conociste?"],
+  ["me_sigue_desde", "¿Desde cuándo me sigues?"],
 ];
 
 function notaFormulario(
@@ -563,6 +565,8 @@ export async function POST(req: Request) {
           tiempo_semana: limpiar(b.tiempo_semana, 60),
           conseguir_2027: limpiar(b.conseguir_2027, 1500),
           impedimento_2027: limpiar(b.impedimento_2027, 1500),
+          como_me_conocio: limpiar(b.como_me_conocio, 60),
+          me_sigue_desde: limpiar(b.me_sigue_desde, 60),
           codigo_plan: limpiar(b.codigo, 6).replace(/\D/g, ""),
         })
           .filter(([k, v]) => v && CAMPO_2027[k as keyof typeof CAMPO_2027])

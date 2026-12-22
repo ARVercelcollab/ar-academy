@@ -25,6 +25,9 @@ export const CAMPO_2027 = {
   tiempo_semana: "AnycZpv9ev8H7Y1o48A8", // Plan 2027 · Tiempo a la semana: las horas de la pregunta 5 (contact.plan_2027__tiempo_a_la_semana)
   conseguir_2027: "zkLWlh3Ui2isGQSWq2lK", // Plan 2027 · Qué quiere conseguir en 2027: la 6 (contact.plan_2027__qu_quiere_conseguir_en_2027)
   impedimento_2027: "ydBSg9Z9GkzSWMvMzXDh", // Plan 2027 · Qué le ha impedido: la 7 (contact.plan_2027__qu_le_ha_impedido)
+  // Cómo conoció a Ari y desde cuándo la sigue (Carlos, 22-12-2026): una pantalla del formulario.
+  como_me_conocio: "4oniIcTj1PpG2g4BgI9X", // contact.como_me_conocio
+  me_sigue_desde: "Y3clVB9u6Z7MopKgaB8a", // contact.me_sigue_desde
   codigo_plan: "CxSaAWQ4E16nsBXgcPo4", // Plan 2027 · Código (contact.plan_2027__cdigo)
   // El texto con su enlace para el workflow de WhatsApp (src/lib/plan/whatsapp-2027.ts). Lo escribe
   // /api/plan/lead junto a plan_url; en GHL: {{contact.plan_2027__mensaje_whatsapp}}.

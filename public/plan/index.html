@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu plan personalizado 2027 · AR Academy</title>
-<meta name="description" content="Responde 9 preguntas y recibe gratis tu plan personalizado 2027 para construir tu marca personal y que las marcas te paguen por tu imagen. +400 alumnas en 19 países.">
+<meta name="description" content="Responde unas preguntas y recibe gratis tu plan personalizado 2027 para construir tu marca personal y que las marcas te paguen por tu imagen. +400 alumnas en 19 países.">
 <meta name="theme-color" content="#831A36">
 <link rel="canonical" href="https://www.ariannyrivasacademy.com/plan">
 <link rel="icon" href="/plan/icono-32.png" sizes="32x32">
@@ -15,13 +15,13 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://www.ariannyrivasacademy.com/plan">
 <meta property="og:title" content="Recibe gratis tu plan personalizado 2027 · AR Academy">
-<meta property="og:description" content="Responde 9 preguntas y recibe gratis tu plan personalizado 2027 para construir tu marca personal y que las marcas te paguen por tu imagen. +400 alumnas en 19 países.">
+<meta property="og:description" content="Responde unas preguntas y recibe gratis tu plan personalizado 2027 para construir tu marca personal y que las marcas te paguen por tu imagen. +400 alumnas en 19 países.">
 <meta property="og:image" content="https://www.ariannyrivasacademy.com/plan/og-plan-gratis.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Recibe gratis tu plan personalizado 2027 · AR Academy">
-<meta name="twitter:description" content="Responde 9 preguntas y recibe gratis tu plan personalizado 2027 para construir tu marca personal y que las marcas te paguen por tu imagen. +400 alumnas en 19 países.">
+<meta name="twitter:description" content="Responde unas preguntas y recibe gratis tu plan personalizado 2027 para construir tu marca personal y que las marcas te paguen por tu imagen. +400 alumnas en 19 países.">
 <meta name="twitter:image" content="https://www.ariannyrivasacademy.com/plan/og-plan-gratis.jpg">
 </head>
 <body>
@@ -498,6 +498,15 @@ h1 .it,h2 .it,.qt .it,.sub .it{font-style:italic;font-weight:300}
 /* 6 · Las opciones del quiz: cuadradas y sobre gris claro, su #EEE. */
 .opt{background:#EEEEEE;border:1px solid rgba(22,22,22,.12)}
 .opt:hover{background:#E4E4E4;border-color:rgba(22,22,22,.28)}
+/* La elegida, en granate (Carlos, 22-12): el gris de arriba la tapaba. */
+.opt.sel,.opt.sel:hover{background:#831A36;border-color:#831A36;color:#fff}
+/* La pantalla de «cómo me conociste»: dos preguntas con botones cortos. */
+.og-t{font-size:15px;font-weight:500;margin:18px 0 10px}
+.og{display:flex;flex-wrap:wrap;gap:8px}
+.og-b{font:inherit;font-size:14px;min-height:44px;padding:10px 14px;border:1px solid rgba(22,22,22,.18);border-radius:0;background:#F6F6F6;color:inherit;cursor:pointer}
+.og-b:focus-visible{outline:1px solid rgba(22,22,22,.7);outline-offset:2px}
+.og-b.sel{background:#831A36;border-color:#831A36;color:#fff}
+.og+.cta-wrap{margin-top:26px}
 
 /* 7 · Piezas que siguen viviendo encima de foto o vídeo. */
 .frametag,.cd .sh{color:rgba(255,255,255,.66);border-color:rgba(255,255,255,.22)}
@@ -1253,6 +1262,14 @@ var S=[
    "Estoy activamente buscando la forma de generar ingresos con mi imagen y quiero empezar cuanto antes",
    "Solo estoy curioseando y no creo que lo vaya a aplicar"],c:corto},
 
+ /* Carlos, 22-12: cómo conoció a Ari y desde cuándo la sigue, para saber qué contenido y qué anuncios
+    traen a cada chica (la UTM solo dice por dónde entró al plan). Después del filtro y las dos en una
+    pantalla. ans[8] = [cómo, desde cuándo]; van a sus dos campos de GHL y a la nota. */
+ {t:"Ya casi está",h:"Dos cosas para conocerte mejor.",k:"origen",g:[
+   {t:"¿Cómo me conociste?",o:["Por un anuncio","Por un reel","Por YouTube","Por TikTok","Me recomendó alguien","De otra forma"]},
+   {t:"¿Desde cuándo me sigues?",o:["Menos de un mes","De 1 a 6 meses","De 6 meses a un año","Más de un año","Todavía no te sigo"]}],
+  c:function(v){return v.filter(Boolean).join(' · ')}},
+
  {t:"¿Dónde te mando tu plan personalizado 2027?",k:"datos"}
 ];
 
@@ -1306,6 +1323,17 @@ function draw(){
     h+='<div class="fld"><textarea id="tx" placeholder="'+esc(s.ph||'Escríbeme lo que quieras.')+'">'+(ans[i]||'')+'</textarea></div>';
     h+='<div class="meter"><span id="ml">Cuéntame un poco más</span><span class="mbar"><i id="mb"></i></span></div>';
     h+='<div class="cta-wrap"><button class="pillbtn solid big full" data-n>Continuar</button></div>';
+  } else if(s.k==='origen'){
+    var ya=ans[i]||[];
+    s.g.forEach(function(gr,gi){
+      h+='<p class="og-t" id="og'+gi+'">'+esc(gr.t)+'</p><div class="og" role="group" aria-labelledby="og'+gi+'">';
+      gr.o.forEach(function(op,oi){
+        var si=ya[gi]===op;
+        h+='<button type="button" class="og-b'+(si?' sel':'')+'" aria-pressed="'+si+'" data-g="'+gi+'" data-go="'+oi+'">'+esc(op)+'</button>';
+      });
+      h+='</div>';
+    });
+    h+='<div class="cta-wrap"><button class="pillbtn solid big full" data-n>Continuar</button></div>';
   } else if(s.k==='datos'){
     /* autocomplete: en el móvil se rellenan solos nombre, correo y teléfono. El
        teléfono va como «tel» (con su +): normalizarTel saca el país del prefijo.
@@ -1328,7 +1356,7 @@ function draw(){
   } else {
     h+='<div class="opts" id="op">';
     for(var k=0;k<s.o.length;k++)
-      h+='<button class="opt" data-o="'+k+'" style="transition-delay:'+(k*42)+'ms"><span class="k">'+(k+1)+'</span><span>'+esc(s.o[k])+'</span><span class="ar">&rarr;</span></button>';
+      h+='<button class="opt'+(ans[i]===s.o[k]?' sel':'')+'" data-o="'+k+'" style="transition-delay:'+(k*42)+'ms"><span class="k">'+(k+1)+'</span><span>'+esc(s.o[k])+'</span><span class="ar">&rarr;</span></button>';
     h+='</div><p class="kbd">Presiona <b>1</b>–<b>'+s.o.length+'</b> para elegir</p>';
   }
   qb.innerHTML=h;
@@ -1371,6 +1399,16 @@ function draw(){
 }
 
 qb.addEventListener('click',function(e){
+  var gb=e.target.closest('[data-go]');
+  if(gb){
+    var gi=+gb.dataset.g, par=(ans[i]||['','']).slice();
+    par[gi]=S[i].g[gi].o[+gb.dataset.go]; ans[i]=par;
+    [].forEach.call(gb.parentNode.children,function(x){
+      x.classList.toggle('sel',x===gb); x.setAttribute('aria-pressed',x===gb);
+    });
+    var av=document.getElementById('qerr'); if(av&&par[0]&&par[1]) av.remove();
+    return;
+  }
   var o=e.target.closest('[data-o]');
   if(o){
     var idx=+o.dataset.o;
@@ -1386,6 +1424,7 @@ qb.addEventListener('click',function(e){
   }
   if(e.target.closest('[data-n]')){
     if(S[i].k==='texto' && !textoOk()) return;
+    if(S[i].k==='origen' && !origenOk()) return;
     if(S[i].k==='datos' && !recogerDatos()) return;
     vel+=3.2*dir; advance();
   }
@@ -1394,6 +1433,19 @@ qb.addEventListener('click',function(e){
 /* Las preguntas de texto nunca bloquean (Carlos, 30-11: «que no se vayan por no rellenarlo»): se
    puede seguir con la caja vacía o a medias. El medidor se queda, como ánimo. */
 function textoOk(){ return true; }
+
+/* La de «cómo me conociste»: una opción en cada pregunta. */
+function origenOk(){
+  var v=ans[i]||[];
+  if(v[0]&&v[1]) return true;
+  if(!document.getElementById('qerr')){
+    var av=document.createElement('p'); av.id='qerr'; av.setAttribute('role','alert');
+    av.style.cssText='color:#D9436B;font-size:12.5px;margin:10px 0 0';
+    av.textContent='Elige una opción en cada pregunta.';
+    qb.appendChild(av);
+  }
+  return false;
+}
 
 var DATOS={};
 function recogerDatos(){
@@ -1457,7 +1509,7 @@ addEventListener('keydown',function(e){
     var k=+e.key-1;
     if(k<s.o.length){ var b=qb.querySelector('[data-o="'+k+'"]'); if(b) b.click(); }
   }
-  if(e.key==='Enter' && !s.o){ var n=qb.querySelector('[data-n]'); if(n && document.activeElement.tagName!=='TEXTAREA') n.click(); }
+  if(e.key==='Enter' && !s.o && !(document.activeElement.closest&&document.activeElement.closest('.og'))){ var n=qb.querySelector('[data-n]'); if(n && document.activeElement.tagName!=='TEXTAREA') n.click(); }
 });
 
 /* El adelanto de /plan/gracias: tres líneas con lo que marcó, en segunda persona. */
@@ -1510,6 +1562,8 @@ function enviarCRM(eid,codigo){
     conseguir_2027:ans[5]||'',
     impedimento_2027:ans[6]||'',
     punto_actual:ans[7]||'',  // solo para la nota: aquí siempre llega «activamente buscando…»
+    como_me_conocio:(ans[8]||[])[0]||'',
+    me_sigue_desde:(ans[8]||[])[1]||'',
     codigo:codigo||'',        // el del mensaje de WhatsApp: une su WhatsApp con su ficha
     version:'2027'
   };
