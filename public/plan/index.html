@@ -500,6 +500,8 @@ h1 .it,h2 .it,.qt .it,.sub .it{font-style:italic;font-weight:300}
 .opt:hover{background:#E4E4E4;border-color:rgba(22,22,22,.28)}
 /* La elegida, en granate (Carlos, 22-12): el gris de arriba la tapaba. */
 .opt.sel,.opt.sel:hover{background:#831A36;border-color:#831A36;color:#fff}
+/* Al instante: con el retraso de entrada de cada opción, la pantalla pasaba antes de que se viera. */
+.opt.sel{transition-delay:0s!important;transition-duration:.08s!important}
 /* La pantalla de «cómo me conociste»: dos preguntas con botones cortos. */
 .og-t{font-size:15px;font-weight:500;margin:18px 0 10px}
 .og{display:flex;flex-wrap:wrap;gap:8px}
@@ -1256,7 +1258,7 @@ var S=[
   c:function(){return 'Lo que te frena ✓'}},
 
  /* filtro:1 → la opción 1 (curiosear) manda a la pantalla de descalificación. */
- {t:"Una última pregunta antes de armar tu plan personalizado 2027",
+ {t:"Antes de armar tu plan personalizado 2027",
   h:"Preparamos tu plan personalizado 2027 con mucho detalle. Teniendo eso en cuenta, ¿en qué punto estás hoy?",
   filtro:1,o:[
    "Estoy activamente buscando la forma de generar ingresos con mi imagen y quiero empezar cuanto antes",
