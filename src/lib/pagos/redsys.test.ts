@@ -47,17 +47,17 @@ test("los datos del pedido van y vuelven, con acentos, y nunca pasan de 1024", (
   assert.equal(leerDatos("basura"), null);
 });
 
-test("los precios: redondos, salvo la Comunidad (Carlos, 01-12)", () => {
+test("los precios: los normales redondos (Carlos, 01-12) y con beca 2.697 € y 3.997 € (24-12)", () => {
   const euros = (id: string) => producto(id)?.euros;
   assert.equal(euros("comunidad"), 199);
   assert.equal(euros("the-perfect-model-grupal"), 3000);
-  assert.equal(euros("the-perfect-model-grupal-beca"), 2500);
-  assert.equal(euros("the-perfect-model-grupal-2-cuotas"), 1325);
-  assert.equal(euros("the-perfect-model-grupal-3-cuotas"), 942);
+  assert.equal(euros("the-perfect-model-grupal-beca"), 2697);
+  assert.equal(euros("the-perfect-model-grupal-2-cuotas"), 1430);
+  assert.equal(euros("the-perfect-model-grupal-3-cuotas"), 1016);
   assert.equal(euros("the-perfect-model-1a1"), 4500);
-  assert.equal(euros("the-perfect-model-1a1-beca"), 4000);
-  assert.equal(euros("the-perfect-model-1a1-2-cuotas"), 2100);
-  assert.equal(euros("the-perfect-model-1a1-3-cuotas"), 1500);
+  assert.equal(euros("the-perfect-model-1a1-beca"), 3997);
+  assert.equal(euros("the-perfect-model-1a1-2-cuotas"), 2099);
+  assert.equal(euros("the-perfect-model-1a1-3-cuotas"), 1499);
   assert.deepEqual(PRODUCTOS.filter((p) => p.id.startsWith("reserva")).map((p) => p.euros), [200, 300, 500]);
   assert.deepEqual(PRODUCTOS.filter((p) => p.visible).map((p) => p.id), ["comunidad", "the-perfect-model-grupal", "the-perfect-model-1a1", "estudio-2-horas"]);
   assert.equal(producto("estudio-2-horas")?.marca, "AR Studio");

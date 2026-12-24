@@ -112,12 +112,13 @@ export const PRODUCTOS: Producto[] = [
     ...tpm1a1,
   },
 
-  // Los enlaces de las closers y las setters (no salen en /productos).
+  // Los enlaces de las closers y las setters (no salen en /productos). Con beca, 2.697 € y 3.997 €
+  // (Carlos, 24-12: es lo que ofrece Ari); las cuotas van sobre el precio con beca.
   {
     id: "the-perfect-model-grupal-beca",
     nombre: "The Perfect Model · Grupal, con beca",
     concepto: "The Perfect Model Grupal con beca · pago único",
-    euros: 2500,
+    euros: 2697,
     desde: "3.000 €",
     visible: false,
     ...tpmGrupal,
@@ -125,8 +126,8 @@ export const PRODUCTOS: Producto[] = [
   {
     id: "the-perfect-model-grupal-2-cuotas",
     nombre: "The Perfect Model · Grupal, en 2 cuotas",
-    concepto: "The Perfect Model Grupal · cuota (2 cuotas de 1.325 €)",
-    euros: 1325,
+    concepto: "The Perfect Model Grupal · cuota (2 cuotas de 1.430 €)",
+    euros: 1430,
     cuotas: 2,
     visible: false,
     ...tpmGrupal,
@@ -134,8 +135,8 @@ export const PRODUCTOS: Producto[] = [
   {
     id: "the-perfect-model-grupal-3-cuotas",
     nombre: "The Perfect Model · Grupal, en 3 cuotas",
-    concepto: "The Perfect Model Grupal · cuota (3 cuotas de 942 €)",
-    euros: 942,
+    concepto: "The Perfect Model Grupal · cuota (3 cuotas de 1.016 €)",
+    euros: 1016,
     cuotas: 3,
     visible: false,
     ...tpmGrupal,
@@ -144,7 +145,7 @@ export const PRODUCTOS: Producto[] = [
     id: "the-perfect-model-1a1-beca",
     nombre: "The Perfect Model · 1 a 1, con beca",
     concepto: "The Perfect Model 1 a 1 con beca · pago único",
-    euros: 4000,
+    euros: 3997,
     desde: "4.500 €",
     visible: false,
     ...tpm1a1,
@@ -152,8 +153,8 @@ export const PRODUCTOS: Producto[] = [
   {
     id: "the-perfect-model-1a1-2-cuotas",
     nombre: "The Perfect Model · 1 a 1, en 2 cuotas",
-    concepto: "The Perfect Model 1 a 1 · cuota (2 cuotas de 2.100 €)",
-    euros: 2100,
+    concepto: "The Perfect Model 1 a 1 · cuota (2 cuotas de 2.099 €)",
+    euros: 2099,
     cuotas: 2,
     visible: false,
     ...tpm1a1,
@@ -161,8 +162,8 @@ export const PRODUCTOS: Producto[] = [
   {
     id: "the-perfect-model-1a1-3-cuotas",
     nombre: "The Perfect Model · 1 a 1, en 3 cuotas",
-    concepto: "The Perfect Model 1 a 1 · cuota (3 cuotas de 1.500 €)",
-    euros: 1500,
+    concepto: "The Perfect Model 1 a 1 · cuota (3 cuotas de 1.499 €)",
+    euros: 1499,
     cuotas: 3,
     visible: false,
     ...tpm1a1,
