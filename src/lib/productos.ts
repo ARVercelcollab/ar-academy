@@ -99,7 +99,7 @@ export const PRODUCTOS: Producto[] = [
     id: "the-perfect-model-grupal",
     nombre: "The Perfect Model · Grupal",
     concepto: "The Perfect Model Grupal · pago único",
-    euros: 3000,
+    euros: 3200,
     visible: true,
     ...tpmGrupal,
   },
@@ -112,22 +112,22 @@ export const PRODUCTOS: Producto[] = [
     ...tpm1a1,
   },
 
-  // Los enlaces de las closers y las setters (no salen en /productos). Con beca, 2.697 € y 3.997 €
-  // (Carlos, 24-12: es lo que ofrece Ari); las cuotas van sobre el precio con beca.
+  // Los enlaces de las closers y las setters (no salen en /productos). Con beca, 2.897 € y 3.997 €
+  // (Carlos, 24-12: es lo que ofrece Ari; el grupal normal, 3.200 €); las cuotas van sobre el precio con beca.
   {
     id: "the-perfect-model-grupal-beca",
     nombre: "The Perfect Model · Grupal, con beca",
     concepto: "The Perfect Model Grupal con beca · pago único",
-    euros: 2697,
-    desde: "3.000 €",
+    euros: 2897,
+    desde: "3.200 €",
     visible: false,
     ...tpmGrupal,
   },
   {
     id: "the-perfect-model-grupal-2-cuotas",
     nombre: "The Perfect Model · Grupal, en 2 cuotas",
-    concepto: "The Perfect Model Grupal · cuota (2 cuotas de 1.430 €)",
-    euros: 1430,
+    concepto: "The Perfect Model Grupal · cuota (2 cuotas de 1.536 €)",
+    euros: 1536,
     cuotas: 2,
     visible: false,
     ...tpmGrupal,
@@ -135,8 +135,8 @@ export const PRODUCTOS: Producto[] = [
   {
     id: "the-perfect-model-grupal-3-cuotas",
     nombre: "The Perfect Model · Grupal, en 3 cuotas",
-    concepto: "The Perfect Model Grupal · cuota (3 cuotas de 1.016 €)",
-    euros: 1016,
+    concepto: "The Perfect Model Grupal · cuota (3 cuotas de 1.092 €)",
+    euros: 1092,
     cuotas: 3,
     visible: false,
     ...tpmGrupal,
