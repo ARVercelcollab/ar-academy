@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { OBJETIVO, OCUPACION, PROBLEMA } from "./contenido";
-import { EJEMPLOS, armarPlan2027 } from "./plan-2027";
+import { EJEMPLOS, armarPlan2027, VIDEO_CARLOS_2027 } from "./plan-2027";
 import { mensajeWhatsApp2027, pasoDeInicio2027 } from "./whatsapp-2027";
 
 
@@ -73,7 +73,9 @@ test("la cita es la 7, o la 6 si la 7 está vacía; las reglas miran las dos", (
   const sinNada = armarPlan2027({ ...f, texto2027: "", impedimento2027: "" }, "", { previa: true, demo: true, huecos: false });
   assert.equal(sinNada.cita, "");
   assert.equal(sinNada.citaRespuesta, "");
-  assert.equal(sinNada.clases.length, 3);
+  // Cuatro: la mentalidad, la de Carlos (siempre la segunda), la de su problema y el caso.
+  assert.equal(sinNada.clases.length, 4);
+  assert.equal(sinNada.clases[1].yt, VIDEO_CARLOS_2027);
   // Las reglas miran la 6 y la 7 juntas: da igual en cuál de las dos esté cada palabra.
   const caso = (p: ReturnType<typeof armarPlan2027>) => p.clases[p.clases.length - 1].yt;
   const todoEn6 = armarPlan2027({ ...f, texto2027: `${f.texto2027} ${f.impedimento2027}`, impedimento2027: "" }, "", { previa: true, demo: true, huecos: false });

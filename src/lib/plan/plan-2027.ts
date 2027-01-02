@@ -45,11 +45,10 @@ import {
 
 // El vídeo de Ari de arriba del plan (Bunny). Vacío: todavía no está grabado.
 export const VIDEO_ARI_2027 = "";
-// La clase de Carlos «Tu marca personal en 2027» (id de YouTube, oculto), montada con fragmentos del
-// módulo de marca personal. Vacío: en montaje, y su tarjeta NO sale en ningún plan (ni en producción ni
-// en la preview). En cuanto se pone aquí el id, aparece sola en todos los planes 2027, la segunda
-// (Carlos, 30-11).
-export const VIDEO_CARLOS_2027 = "";
+// La clase de Carlos «Cómo construir tu marca personal en 2027» (id de YouTube, oculto, 16 min), montada
+// con fragmentos del módulo de marca personal. Sale la segunda en todos los planes 2027 (Carlos, 30-11;
+// subida el 2-1-2027). Si se deja vacío, su tarjeta desaparece de todos.
+export const VIDEO_CARLOS_2027 = "a3L4VCHj_qk";
 
 // ── Las imágenes de las clases ──────────────────────────────────────────────────────────────
 // En el plan que recibe cada chica, la portada de YouTube de cada vídeo con el play grande en el centro,
@@ -111,11 +110,11 @@ const CASO_AVANZADA = caso(
 // La tarjeta de la clase de Carlos (sin id: se pone VIDEO_CARLOS_2027).
 const CLASE_CARLOS: Clase2027 = {
   yt: "",
-  titulo: "Tu marca personal en 2027 · con Carlos",
+  titulo: "Cómo construir tu marca personal en 2027",
   etiqueta: "Solo en tu plan",
   porQueTitulo: "Por qué:",
   porQue:
-    "lo esencial para construir tu marca personal: tu personaje, a quién le hablas, con qué marcas quieres trabajar y tu puente hacia ellas.",
+    "lo esencial para construir tu marca personal: tu personaje, quién te elige y qué mira, y un ejemplo real con Ari.",
   imagen: "/plan/2027/carlos-marca-personal.jpg",
 };
 
@@ -573,7 +572,7 @@ export function armarPlan2027(
       porQueTitulo: "Por qué la primera:",
       porQue: "la cabeza va antes que la técnica. Es el paso 1 de tu hoja de ruta, y el que casi todas se saltan.",
     },
-    // La de Carlos, solo cuando tenga vídeo (VIDEO_CARLOS_2027): mientras tanto no sale.
+    // La de Carlos, la segunda. Sin id en VIDEO_CARLOS_2027, no sale.
     ...(VIDEO_CARLOS_2027 ? [{ ...CLASE_CARLOS, yt: VIDEO_CARLOS_2027 }] : []),
     // Una clase por lo que pidió o contó, y después una alumna que empezó donde ella (Carlos, 30-11:
     // el orden del plan de antes; sin la de posado).
